@@ -144,7 +144,7 @@ function Physics3DTestDemo:onEnter()
             end
 
             if #touches > 0 then
-                local location = touches[1]:getLocationInView()
+                local location = touches[1]:getScreenLocation()
                 local nearP = ax.vec3(location.x, location.y, -1.0)
                 local farP = ax.vec3(location.x, location.y, 1.0)
                 nearP = self._camera:unproject(nearP)
@@ -255,7 +255,7 @@ function Joint3DDemo:onPickBegan(touches)
         return false
     end
 
-    local location = touches[1]:getLocationInView()
+    local location = touches[1]:getScreenLocation()
     local nearP = ax.vec3(location.x, location.y, 0.0)
     local farP = ax.vec3(location.x, location.y, 1.0)
 
@@ -291,7 +291,7 @@ function Joint3DDemo:extend()
 
     listener:registerScriptHandler(function(touches, event)
         if self._constraint ~= nil and #touches > 0 then
-            local location = touches[1]:getLocationInView()
+            local location = touches[1]:getScreenLocation()
             local nearP = ax.vec3(location.x, location.y, 0.0)
             local farP = ax.vec3(location.x, location.y, 1.0)
 
@@ -330,7 +330,7 @@ function Joint3DDemo:extend()
         end
 
         if #touches > 0 then
-            local location = touches[1]:getLocationInView()
+            local location = touches[1]:getScreenLocation()
             local nearP = ax.vec3(location.x, location.y, -1.0)
             local farP = ax.vec3(location.x, location.y, 1.0)
             nearP = self._camera:unproject(nearP)

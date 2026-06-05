@@ -47,6 +47,11 @@ static void* s_ctx                         = nullptr;
 
 static std::string s_apkPath;
 
+namespace ax
+{
+extern void _axmolPerformFrameBoundaryTasks();
+}
+
 using namespace ax;
 
 extern "C" {
@@ -94,11 +99,9 @@ JNIEXPORT void JNICALL Java_dev_axmol_lib_AxmolEngine_nativeSetEditTextDialogRes
     }
 }
 
-JNIEXPORT void JNICALL Java_dev_axmol_lib_AxmolEngine_nativeCall0(JNIEnv* env, jclass, jlong op, jlong param)
+JNIEXPORT void JNICALL Java_dev_axmol_lib_AxmolEngine_nativePerformFrameBoundaryTasks(JNIEnv* env, jclass)
 {
-    auto operation = reinterpret_cast<AsyncOperation>(static_cast<uintptr_t>(op));
-    if (operation)
-        operation(reinterpret_cast<void*>(static_cast<uintptr_t>(param)));
+    _axmolPerformFrameBoundaryTasks();
 }
 
 JNIEXPORT int JNICALL Java_dev_axmol_lib_AxmolEngine_nativeGetRenderAPI(JNIEnv* env, jclass)
@@ -114,7 +117,7 @@ JNIEXPORT void JNICALL Java_dev_axmol_lib_AxmolEngine_nativeRunOnAxmolThread(JNI
         void operator()(jobject_type* __ptr) const _NOEXCEPT { JniHelper::getEnv()->DeleteGlobalRef(__ptr); }
     };
 
-    ax::Director::getInstance()->getScheduler()->runOnAxmolThread(
+    ax::Director::getInstance()->postTask(
         [wrap = std::make_shared<std::unique_ptr<jobject_type, jobject_delete>>(env->NewGlobalRef(runnable))] {
         auto curEnv = JniHelper::getEnv();
 

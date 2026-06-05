@@ -47,11 +47,11 @@ namespace ax
 {
 
 class Event;
-class EventTouch;
-class EventMouse;
+class PointerEvent;
 class Node;
 class EventCustom;
 class EventListenerCustom;
+class PointerEventListener;
 
 /** @class EventDispatcher
 * @brief This class manages event listener subscriptions
@@ -280,13 +280,9 @@ protected:
      */
     void updateListeners(Event* event);
 
-    /** Touch event needs to be processed different with other events since it needs support ALL_AT_ONCE and ONE_BY_NONE
+    /** Pointer event needs to be processed different with other events since it needs support ALL_AT_ONCE and ONE_BY_NONE
      * mode. */
-    void dispatchTouchEvent(EventTouch* event);
-
-    /** Mouse Scroll event needs to be processed different with other events since it needs support ALL_AT_ONCE and
-     * ONE_BY_NONE mode. */
-    void dispatchMouseEvent(EventMouse* event);
+    void dispatchPointerEvent(PointerEvent* event);
 
     /** Associates node with event listener */
     void associateNodeAndEventListener(Node* node, EventListener* listener);
@@ -305,7 +301,7 @@ protected:
      *      to 3D world space is different by different camera.
      *  When listener process touch event, can get current camera by Camera::getVisitingCamera().
      */
-    void dispatchTouchEventToListeners(EventListenerVector* listeners,
+    void dispatchPointerEventToListeners(EventListenerVector* listeners,
                                        const std::function<bool(EventListener*)>& onEvent);
 
     void releaseListener(EventListener* listener);
@@ -336,13 +332,15 @@ protected:
     tlx::string_map<DirtyFlag> _priorityDirtyFlagMap;
 
     /** The map of node and event listeners */
-    std::unordered_map<Node*, std::vector<EventListener*>*> _nodeListenersMap;
+    tlx::hash_map<Node*, std::vector<EventListener*>*> _nodeListenersMap;
 
     /** The map of node and its event priority */
-    std::unordered_map<Node*, int> _nodePriorityMap;
+    tlx::hash_map<Node*, int> _nodePriorityMap;
 
     /** key: Global Z Order, value: Sorted Nodes */
-    std::unordered_map<float, std::vector<Node*>> _globalZOrderNodeMap;
+    tlx::hash_map<float, std::vector<Node*>> _globalZOrderNodeMap;
+
+    tlx::hash_map<intptr_t, PointerEventListener*> _capturedPointerListeners;
 
     /** The listeners to be added after dispatching event */
     std::vector<EventListener*> _toAddedListeners;

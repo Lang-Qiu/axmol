@@ -598,7 +598,7 @@ bool ShaderRetroEffect::init()
 void ShaderRetroEffect::update(float dt)
 {
     _accum += dt;
-    int letterCount = _label->getStringLength();
+    int letterCount = _label->getCharCount();
     for (int i = 0; i < letterCount; ++i)
     {
         auto sprite = _label->getLetter(i);
@@ -714,8 +714,8 @@ ui::Slider* ShaderMultiTexture::createSliderCtl()
     slider->setPosition(Vec2(screenSize.width / 2.0f, screenSize.height / 3.0f));
     addChild(slider);
 
-    slider->addEventListener([&](Object* sender, ui::Slider::EventType type) {
-        if (type == ui::Slider::EventType::ON_PERCENTAGE_CHANGED)
+    slider->addEventListener([&](Object* sender, ui::WidgetEvent type) {
+        if (type == ui::WidgetEvent::SliderPercentChanged)
         {
             ui::Slider* slider = dynamic_cast<ui::Slider*>(sender);
             float p            = slider->getPercent() / 100.0f;

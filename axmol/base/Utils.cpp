@@ -202,7 +202,7 @@ void captureScreen(std::function<void(bool, std::string_view)> afterCap, std::st
         Director::getInstance()->getJobSystem()->enqueue(
             [_afterCap = std::move(_afterCap), image = std::move(image), _outfile = std::move(_outfile)]() mutable {
             bool ok = image->saveToFile(_outfile);
-            Director::getInstance()->getScheduler()->runOnAxmolThread(
+            Director::getInstance()->postTask(
                 [ok, _afterCap = std::move(_afterCap), _outfile = std::move(_outfile)] { _afterCap(ok, _outfile); });
         });
     });

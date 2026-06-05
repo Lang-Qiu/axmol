@@ -79,7 +79,7 @@ void ClippingRectangleNode::onBeforeVisitScissor()
         }
 
         const Point pos        = convertToWorldSpace(Point(_clippingRegion.origin.x, _clippingRegion.origin.y));
-        RenderView* renderView = _director->getRenderView();
+        auto renderView = _director->getRenderView();
         renderView->setScissorInPoints(pos.x, pos.y, _clippingRegion.size.width * scaleX,
                                        _clippingRegion.size.height * scaleY);
     }

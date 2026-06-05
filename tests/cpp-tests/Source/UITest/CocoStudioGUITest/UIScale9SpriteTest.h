@@ -23,8 +23,7 @@
  THE SOFTWARE.
  ****************************************************************************/
 
-#ifndef __cocos2d_tests__UIScale9SpriteTest__
-#define __cocos2d_tests__UIScale9SpriteTest__
+#pragma once
 #include "UIScene.h"
 
 DEFINE_TEST_SUITE(UIScale9SpriteTests);
@@ -314,9 +313,7 @@ class UIS9GrayStateOpacityTest : public UIScene
 {
 public:
     CREATE_FUNC(UIS9GrayStateOpacityTest);
-    void sliderEvent(ax::Object* sender, ax::ui::Slider::EventType type);
+    void sliderEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
     virtual bool init() override;
 };
-
-#endif /* defined(__cocos2d_tests__UIScale9SpriteTest__) */

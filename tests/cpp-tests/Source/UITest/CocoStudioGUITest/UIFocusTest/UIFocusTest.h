@@ -22,16 +22,7 @@
  THE SOFTWARE.
  ****************************************************************************/
 
-//
-//  UIFocusTest.h
-//  cocos2d_tests
-//
-//  Created by guanghui on 5/4/14.
-//
-//
-
-#ifndef __cocos2d_tests__UIFocusTest__
-#define __cocos2d_tests__UIFocusTest__
+#pragma once
 
 #include "../UIScene.h"
 
@@ -144,5 +135,3 @@ protected:
     ax::ui::Layout* _verticalLayout;
     ax::ui::Text* _loopText;
 };
-
-#endif /* defined(__cocos2d_tests__UIFocusTest__) */

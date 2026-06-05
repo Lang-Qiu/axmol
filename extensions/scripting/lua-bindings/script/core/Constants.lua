@@ -197,7 +197,7 @@ ax.UNIFORM_SAMPLER_S    = 'AX_Texture0'
 ax.UNIFORM_SIN_TIME_S   = 'AX_SinTime'
 ax.UNIFORM_TIME_S   = 'AX_Time'
 
--- refer to: ApplicationBase.h: enum class Platform
+-- refer to: ApplicationCore.h: enum class Platform
 ax.PLATFORM_UNKNOWN   = 0
 ax.PLATFORM_WIN32     = 1
 ax.PLATFORM_WINUWP    = 2

@@ -27,7 +27,7 @@
 #define __TestCpp__UIListViewTest__
 
 #include "../UIScene.h"
-#include "axmol/ui/UIScrollView.h"
+#include "axmol/ui/ScrollView.h"
 
 DEFINE_TEST_SUITE(UIListViewTests);
 
@@ -40,8 +40,8 @@ public:
     ~UIListViewTest_Vertical();
 
     virtual bool init() override;
-    void selectedItemEvent(ax::Object* sender, ax::ui::ListView::EventType type);
-    void selectedItemEventScrollView(ax::Object* sender, ax::ui::ScrollView::EventType type);
+    void selectedItemEvent(ax::Object* sender, ax::ui::WidgetEvent type);
+    void selectedItemEventScrollView(ax::Object* sender, ax::ui::WidgetEvent type);
     virtual void update(float dt) override;
 
 protected:
@@ -78,7 +78,7 @@ public:
     ~UIListViewTest_Horizontal();
 
     virtual bool init() override;
-    void selectedItemEvent(ax::Object* sender, ax::ui::ListView::EventType type);
+    void selectedItemEvent(ax::Object* sender, ax::ui::WidgetEvent type);
     virtual void update(float dt) override;
 
 protected:
@@ -191,7 +191,7 @@ protected:
     virtual bool init() override;
     virtual ax::ui::ScrollView::Direction getListViewDirection() const = 0;
 
-    void sliderEvent(ax::Object* pSender, ax::ui::Slider::EventType type);
+    void sliderEvent(ax::Object* pSender, ax::ui::WidgetEvent type);
 
     ax::ui::ListView* _listView;
     ax::ui::Text* _titleLabel;

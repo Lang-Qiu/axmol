@@ -24,11 +24,11 @@
 
 #include "sceneio/WidgetReader/LayoutReader/LayoutReader.h"
 
-#include "axmol/ui/UILayout.h"
+#include "axmol/ui/Layout.h"
 #include "sceneext/CocoLoader.h"
-#include "axmol/ui/UIScrollView.h"
-#include "axmol/ui/UIPageView.h"
-#include "axmol/ui/UIListView.h"
+#include "axmol/ui/ScrollView.h"
+#include "axmol/ui/PageView.h"
+#include "axmol/ui/ListView.h"
 #include "sceneio/CSParseBinary_generated.h"
 #include "sceneio/FlatBuffersSerialize.h"
 #include "axmol/base/Director.h"
@@ -729,7 +729,7 @@ void LayoutReader::setPropsWithFlatBuffers(ax::Node* node, const flatbuffers::Ta
     }
     else
     {
-        if (!panel->isIgnoreContentAdaptWithSize())
+        if (!panel->isAutoSize())
         {
             Size contentSize(widgetOptions->size()->width(), widgetOptions->size()->height());
             panel->setContentSize(contentSize);

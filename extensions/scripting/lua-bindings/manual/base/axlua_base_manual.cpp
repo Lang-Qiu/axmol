@@ -51,7 +51,7 @@
 #include "axmol/2d/FastTMXTiledMap.h"
 #include "axmol/2d/RenderTexture.h"
 #include "axmol/base/EventDispatcher.h"
-#include "axmol/base/EventListenerKeyboard.h"
+#include "axmol/base/KeyboardEventListener.h"
 #include "axmol/base/EventListenerMouse.h"
 #include "axmol/base/EventListenerTouch.h"
 #include "axmol/base/Properties.h"
@@ -3833,7 +3833,7 @@ static int toaxlua_EventListenerKeyboard_create(lua_State* tolua_S)
     int argc = 0;
 #if _AX_DEBUG >= 1
     tolua_Error tolua_err;
-    if (!tolua_isusertable(tolua_S, 1, "ax.EventListenerKeyboard", 0, &tolua_err))
+    if (!tolua_isusertable(tolua_S, 1, "ax.KeyboardEventListener", 0, &tolua_err))
         goto tolua_lerror;
 #endif
 
@@ -3841,18 +3841,18 @@ static int toaxlua_EventListenerKeyboard_create(lua_State* tolua_S)
 
     if (argc == 0)
     {
-        ax::EventListenerKeyboard* tolua_ret = ax::EventListenerKeyboard::create();
+        ax::KeyboardEventListener* tolua_ret = ax::KeyboardEventListener::create();
         if (nullptr == tolua_ret)
             return 0;
 
         int ID     = (tolua_ret) ? (int)tolua_ret->_ID : -1;
         int* luaID = (tolua_ret) ? &tolua_ret->_luaID : NULL;
-        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)tolua_ret, "ax.EventListenerKeyboard");
+        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)tolua_ret, "ax.KeyboardEventListener");
 
         return 1;
     }
 
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n", "ax.EventListenerKeyboard:create",
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n", "ax.KeyboardEventListener:create",
                argc, 1);
     return 0;
 
@@ -3863,8 +3863,8 @@ tolua_lerror:
 #endif
 }
 
-static void cloneKeyboardHandler(const EventListenerKeyboard* src,
-                                 EventListenerKeyboard* dst,
+static void cloneKeyboardHandler(const KeyboardEventListener* src,
+                                 KeyboardEventListener* dst,
                                  ScriptHandlerMgr::HandlerType type)
 {
     if (nullptr == src || nullptr == dst)
@@ -3881,7 +3881,7 @@ static void cloneKeyboardHandler(const EventListenerKeyboard* src,
         {
         case ScriptHandlerMgr::HandlerType::EVENT_KEYBOARD_PRESSED:
         {
-            dst->onKeyPressed = [=](EventKeyboard::KeyCode keyCode, Event* event) {
+            dst->onKeyPressed = [=](KeyboardEvent::KeyCode keyCode, Event* event) {
                 LuaEventKeyboarData listenerData((int)keyCode, event);
                 BasicScriptData data((void*)dst, (void*)&listenerData);
                 LuaEngine::getInstance()->handleEvent(type, (void*)&data);
@@ -3890,7 +3890,7 @@ static void cloneKeyboardHandler(const EventListenerKeyboard* src,
         break;
         case ScriptHandlerMgr::HandlerType::EVENT_KEYBOARD_RELEASED:
         {
-            dst->onKeyReleased = [=](EventKeyboard::KeyCode keyCode, Event* event) {
+            dst->onKeyReleased = [=](KeyboardEvent::KeyCode keyCode, Event* event) {
                 LuaEventKeyboarData listenerData((int)keyCode, event);
                 BasicScriptData data((void*)dst, (void*)&listenerData);
                 LuaEngine::getInstance()->handleEvent(type, (void*)&data);
@@ -3909,14 +3909,14 @@ static int toaxlua_EventListenerKeyboard_clone(lua_State* tolua_S)
         return 0;
 
     int argc                    = 0;
-    EventListenerKeyboard* self = nullptr;
+    KeyboardEventListener* self = nullptr;
 #if _AX_DEBUG >= 1
     tolua_Error tolua_err;
-    if (!tolua_isusertype(tolua_S, 1, "ax.EventListenerKeyboard", 0, &tolua_err))
+    if (!tolua_isusertype(tolua_S, 1, "ax.KeyboardEventListener", 0, &tolua_err))
         goto tolua_lerror;
 #endif
 
-    self = static_cast<EventListenerKeyboard*>(tolua_tousertype(tolua_S, 1, 0));
+    self = static_cast<KeyboardEventListener*>(tolua_tousertype(tolua_S, 1, 0));
 #if _AX_DEBUG >= 1
     if (nullptr == self)
     {
@@ -3929,7 +3929,7 @@ static int toaxlua_EventListenerKeyboard_clone(lua_State* tolua_S)
 
     if (argc == 0)
     {
-        ax::EventListenerKeyboard* tolua_ret = ax::EventListenerKeyboard::create();
+        ax::KeyboardEventListener* tolua_ret = ax::KeyboardEventListener::create();
         if (nullptr == tolua_ret)
             return 0;
 
@@ -3938,12 +3938,12 @@ static int toaxlua_EventListenerKeyboard_clone(lua_State* tolua_S)
 
         int ID     = (tolua_ret) ? (int)tolua_ret->_ID : -1;
         int* luaID = (tolua_ret) ? &tolua_ret->_luaID : NULL;
-        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)tolua_ret, "ax.EventListenerKeyboard");
+        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)tolua_ret, "ax.KeyboardEventListener");
 
         return 1;
     }
 
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n", "ax.EventListenerKeyboard:clone",
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n", "ax.KeyboardEventListener:clone",
                argc, 0);
     return 0;
 
@@ -3960,14 +3960,14 @@ static int toaxlua_EventListenerKeyboard_registerScriptHandler(lua_State* tolua_
         return 0;
 
     int argc                    = 0;
-    EventListenerKeyboard* self = nullptr;
+    KeyboardEventListener* self = nullptr;
 #if _AX_DEBUG >= 1
     tolua_Error tolua_err;
-    if (!tolua_isusertype(tolua_S, 1, "ax.EventListenerKeyboard", 0, &tolua_err))
+    if (!tolua_isusertype(tolua_S, 1, "ax.KeyboardEventListener", 0, &tolua_err))
         goto tolua_lerror;
 #endif
 
-    self = static_cast<EventListenerKeyboard*>(tolua_tousertype(tolua_S, 1, 0));
+    self = static_cast<KeyboardEventListener*>(tolua_tousertype(tolua_S, 1, 0));
 #if _AX_DEBUG >= 1
     if (nullptr == self)
     {
@@ -3996,7 +3996,7 @@ static int toaxlua_EventListenerKeyboard_registerScriptHandler(lua_State* tolua_
         case ScriptHandlerMgr::HandlerType::EVENT_KEYBOARD_PRESSED:
         {
             ScriptHandlerMgr::getInstance()->addObjectHandler((void*)self, handler, type);
-            self->onKeyPressed = [=](EventKeyboard::KeyCode keyCode, Event* event) {
+            self->onKeyPressed = [=](KeyboardEvent::KeyCode keyCode, Event* event) {
                 LuaEventKeyboarData listenerData((int)keyCode, event);
                 BasicScriptData data((void*)self, (void*)&listenerData);
                 LuaEngine::getInstance()->handleEvent(type, (void*)&data);
@@ -4006,7 +4006,7 @@ static int toaxlua_EventListenerKeyboard_registerScriptHandler(lua_State* tolua_
         case ScriptHandlerMgr::HandlerType::EVENT_KEYBOARD_RELEASED:
         {
             ScriptHandlerMgr::getInstance()->addObjectHandler((void*)self, handler, type);
-            self->onKeyReleased = [=](EventKeyboard::KeyCode keyCode, Event* event) {
+            self->onKeyReleased = [=](KeyboardEvent::KeyCode keyCode, Event* event) {
                 LuaEventKeyboarData listenerData((int)keyCode, event);
                 BasicScriptData data((void*)self, (void*)&listenerData);
                 LuaEngine::getInstance()->handleEvent(type, (void*)&data);
@@ -4021,7 +4021,7 @@ static int toaxlua_EventListenerKeyboard_registerScriptHandler(lua_State* tolua_
     }
 
     luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n",
-               "ax.EventListenerKeyboard:registerScriptHandler", argc, 2);
+               "ax.KeyboardEventListener:registerScriptHandler", argc, 2);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -4033,7 +4033,7 @@ tolua_lerror:
 
 static void extendEventListenerKeyboard(lua_State* tolua_S)
 {
-    lua_pushstring(tolua_S, "ax.EventListenerKeyboard");
+    lua_pushstring(tolua_S, "ax.KeyboardEventListener");
     lua_rawget(tolua_S, LUA_REGISTRYINDEX);
     if (lua_istable(tolua_S, -1))
     {

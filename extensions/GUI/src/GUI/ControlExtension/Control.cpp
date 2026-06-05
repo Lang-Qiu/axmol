@@ -32,10 +32,9 @@
 #include "Control.h"
 #include "axmol/base/Director.h"
 #include "axmol/2d/Menu.h"
-#include "axmol/base/Touch.h"
 #include "Invocation.h"
 #include "axmol/base/EventDispatcher.h"
-#include "axmol/base/EventListenerTouch.h"
+#include "axmol/base/PointerEventListener.h"
 
 NS_AX_EXT_BEGIN
 
@@ -74,12 +73,12 @@ bool Control::init()
         setHighlighted(false);
 
         auto dispatcher    = Director::getInstance()->getEventDispatcher();
-        auto touchListener = EventListenerTouchOneByOne::create();
-        touchListener->setSwallowTouches(true);
-        touchListener->onTouchBegan     = AX_CALLBACK_2(Control::onTouchBegan, this);
-        touchListener->onTouchMoved     = AX_CALLBACK_2(Control::onTouchMoved, this);
-        touchListener->onTouchEnded     = AX_CALLBACK_2(Control::onTouchEnded, this);
-        touchListener->onTouchCancelled = AX_CALLBACK_2(Control::onTouchCancelled, this);
+        auto touchListener = PointerEventListener::create();
+        touchListener->setSwallowEvents(true);
+        touchListener->onPointerDown   = AX_CALLBACK_1(Control::onPointerDown, this);
+        touchListener->onPointerMove   = AX_CALLBACK_1(Control::onPointerMove, this);
+        touchListener->onPointerUp     = AX_CALLBACK_1(Control::onPointerUp, this);
+        touchListener->onPointerCancel = AX_CALLBACK_1(Control::onPointerCancel, this);
 
         dispatcher->addEventListenerWithSceneGraphPriority(touchListener, this);
 
@@ -237,7 +236,7 @@ bool Control::isOpacityModifyRGB() const
     return _isOpacityModifyRGB;
 }
 
-Vec2 Control::getTouchLocation(Touch* touch)
+Vec2 Control::getTouchLocation(ax::PointerEvent* touch)
 {
     Vec2 touchLocation = touch->getLocation();                     // Get the touch position
     touchLocation      = this->convertToNodeSpace(touchLocation);  // Convert to the node space of this class
@@ -245,18 +244,21 @@ Vec2 Control::getTouchLocation(Touch* touch)
     return touchLocation;
 }
 
-bool Control::onTouchBegan(Touch* /*touch*/, Event* /*event*/)
+bool Control::onPointerDown(ax::PointerEvent* /*touch*/)
 {
     return false;
 }
 
-void Control::onTouchMoved(Touch* /*touch*/, Event* /*event*/) {}
+bool Control::onPointerMove(ax::PointerEvent* /*touch*/)
+{
+    return false;
+}
 
-void Control::onTouchEnded(Touch* /*touch*/, Event* /*event*/) {}
+void Control::onPointerUp(ax::PointerEvent* /*touch*/) { _isPressed = false; }
 
-void Control::onTouchCancelled(Touch* /*touch*/, Event* /*event*/) {}
+void Control::onPointerCancel(ax::PointerEvent* /*touch*/) { _isPressed = false; }
 
-bool Control::isTouchInside(Touch* touch)
+bool Control::isTouchInside(ax::PointerEvent* touch)
 {
     Vec2 touchLocation = touch->getLocation();  // Get the touch position
     touchLocation      = this->getParent()->convertToNodeSpace(touchLocation);

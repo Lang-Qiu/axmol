@@ -181,7 +181,7 @@ bool UIRadioButtonTwoGroupsTest::init()
             if (type == 0)
             {
                 _radioButtonGroups[type]->addEventListener(
-                    AX_CALLBACK_3(UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup1, this));
+                    AX_CALLBACK_2(UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup1, this));
                 normalImage   = "cocosui/radio_button_off.png";
                 selectedImage = "cocosui/radio_button_on.png";
                 posYAdjust    = 35;
@@ -189,7 +189,7 @@ bool UIRadioButtonTwoGroupsTest::init()
             else
             {
                 _radioButtonGroups[type]->addEventListener(
-                    AX_CALLBACK_3(UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup2, this));
+                    AX_CALLBACK_2(UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup2, this));
                 normalImage   = "cocosui/UIEditorTest/2.1/Button/button_common_box03_003 copy 221.png";
                 selectedImage = "cocosui/UIEditorTest/2.1/Button/button_common_box03_001.png";
                 posYAdjust    = -15;
@@ -234,42 +234,40 @@ bool UIRadioButtonTwoGroupsTest::init()
     return false;
 }
 
-void UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup1(RadioButton* radioButton,
-                                                            int index,
-                                                            ax::ui::RadioButtonGroup::EventType type)
+void UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup1(Object* sender,
+                                                            ax::ui::WidgetEvent type)
 {
-    AXASSERT(index == _radioButtonGroups[0]->getSelectedButtonIndex(), "The two indexes must match!");
+    auto index = _radioButtonGroups[0]->getSelectedButtonIndex();
     auto text = fmt::format("RadioButtonGroup1 : {}", index);
     _groupEventLabel->setString(text);
     addLog(text);
 }
 
-void UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup2(RadioButton* radioButton,
-                                                            int index,
-                                                            ax::ui::RadioButtonGroup::EventType type)
+void UIRadioButtonTwoGroupsTest::onChangedRadioButtonGroup2(Object* sender,
+                                                            ax::ui::WidgetEvent type)
 {
-    AXASSERT(index == _radioButtonGroups[1]->getSelectedButtonIndex(), "The two indexes must match!");
+    auto index = _radioButtonGroups[1]->getSelectedButtonIndex();
     auto text = fmt::format("RadioButtonGroup2 : {}", index);
     _groupEventLabel->setString(text);
     addLog(text);
 }
 
-void UIRadioButtonTwoGroupsTest::onChangedRadioButtonSelect(RadioButton* radioButton, RadioButton::EventType type)
+void UIRadioButtonTwoGroupsTest::onChangedRadioButtonSelect(Object* sender, WidgetEvent event)
 {
-    if (radioButton == nullptr)
+    if (sender == nullptr)
     {
         return;
     }
-    auto text = fmt::format("RadioButton {} : ", radioButton->getTag());
-    switch (type)
+    auto text = fmt::format("RadioButton {} : ", static_cast<RadioButton*>(sender)->getTag());
+    switch (event.kind)
     {
-    case RadioButton::EventType::SELECTED:
+    case WidgetEvent::Selected:
     {
         text.append("Selected");
         break;
     }
 
-    case RadioButton::EventType::UNSELECTED:
+    case WidgetEvent::Unselected:
     {
         text.append("Unselected");
         break;

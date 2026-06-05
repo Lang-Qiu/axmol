@@ -28,8 +28,8 @@ THE SOFTWARE.
 #include "axmol/2d/Menu.h"
 #include "axmol/scene/Camera.h"
 #include "axmol/base/Director.h"
-#include "axmol/base/Touch.h"
-#include "axmol/base/EventListenerTouch.h"
+#include "axmol/base/PointerEvent.h"
+#include "axmol/base/PointerEventListener.h"
 #include "axmol/base/EventDispatcher.h"
 #include "axmol/base/text_utils.h"
 #include "axmol/platform/StdC.h"
@@ -142,15 +142,15 @@ bool Menu::initWithArray(const Vector<MenuItem*>& arrayOfItems)
         // enable cascade color and opacity on menus
         setCascadeColorEnabled(true);
 
-        auto touchListener = EventListenerTouchOneByOne::create();
-        touchListener->setSwallowTouches(true);
+        auto pointerEventListener = PointerEventListener::create();
+        pointerEventListener->setSwallowEvents(true);
 
-        touchListener->onTouchBegan     = AX_CALLBACK_2(Menu::onTouchBegan, this);
-        touchListener->onTouchMoved     = AX_CALLBACK_2(Menu::onTouchMoved, this);
-        touchListener->onTouchEnded     = AX_CALLBACK_2(Menu::onTouchEnded, this);
-        touchListener->onTouchCancelled = AX_CALLBACK_2(Menu::onTouchCancelled, this);
+        pointerEventListener->onPointerDown     = AX_CALLBACK_1(Menu::onPointerDown, this);
+        pointerEventListener->onPointerMove     = AX_CALLBACK_1(Menu::onPointerMove, this);
+        pointerEventListener->onPointerUp     = AX_CALLBACK_1(Menu::onPointerUp, this);
+        pointerEventListener->onPointerCancel = AX_CALLBACK_1(Menu::onPointerCancel, this);
 
-        _eventDispatcher->addEventListenerWithSceneGraphPriority(touchListener, this);
+        _eventDispatcher->addEventListenerWithSceneGraphPriority(pointerEventListener, this);
 
         return true;
     }
@@ -217,7 +217,7 @@ void Menu::removeChild(Node* child, bool cleanup)
 
 // Menu - Events
 
-bool Menu::onTouchBegan(Touch* touch, Event* /*event*/)
+bool Menu::onPointerDown(PointerEvent* event)
 {
     auto camera = Camera::getVisitingCamera();
     if (_state != Menu::State::WAITING || !_visible || !_enabled || !camera)
@@ -227,12 +227,12 @@ bool Menu::onTouchBegan(Touch* touch, Event* /*event*/)
 
     for (Node* c = this->_parent; c != nullptr; c = c->getParent())
     {
-        if (c->isVisible() == false)
+        if (!c->isVisible())
         {
             return false;
         }
     }
-    _selectedItem = this->getItemForTouch(touch, camera);
+    _selectedItem = this->hitTestItem(event, camera);
 
     if (_selectedItem)
     {
@@ -246,7 +246,7 @@ bool Menu::onTouchBegan(Touch* touch, Event* /*event*/)
     return false;
 }
 
-void Menu::onTouchEnded(Touch* /*touch*/, Event* /*event*/)
+void Menu::onPointerUp(PointerEvent*)
 {
     AXASSERT(_state == Menu::State::TRACKING_TOUCH, "[Menu ccTouchEnded] -- invalid state");
     this->retain();
@@ -260,7 +260,7 @@ void Menu::onTouchEnded(Touch* /*touch*/, Event* /*event*/)
     this->release();
 }
 
-void Menu::onTouchCancelled(Touch* /*touch*/, Event* /*event*/)
+void Menu::onPointerCancel(PointerEvent* /*event*/)
 {
     AXASSERT(_state == Menu::State::TRACKING_TOUCH, "[Menu ccTouchCancelled] -- invalid state");
     this->retain();
@@ -272,10 +272,11 @@ void Menu::onTouchCancelled(Touch* /*touch*/, Event* /*event*/)
     this->release();
 }
 
-void Menu::onTouchMoved(Touch* touch, Event* /*event*/)
+bool Menu::onPointerMove(PointerEvent* event)
 {
-    AXASSERT(_state == Menu::State::TRACKING_TOUCH, "[Menu ccTouchMoved] -- invalid state");
-    MenuItem* currentItem = this->getItemForTouch(touch, _selectedWithCamera);
+    if (_state != Menu::State::TRACKING_TOUCH)
+        return false;
+    MenuItem* currentItem = this->hitTestItem(event, _selectedWithCamera);
     if (currentItem != _selectedItem)
     {
         if (_selectedItem)
@@ -288,6 +289,7 @@ void Menu::onTouchMoved(Touch* touch, Event* /*event*/)
             _selectedItem->selected();
         }
     }
+    return true;
 }
 
 // Menu - Alignment
@@ -526,19 +528,19 @@ void Menu::alignItemsInRowsWithArray(const ValueVector& columns)
     }
 }
 
-MenuItem* Menu::getItemForTouch(Touch* touch, const Camera* camera)
+MenuItem* Menu::hitTestItem(PointerEvent* event, const Camera* camera)
 {
-    Vec2 touchLocation = touch->getLocation();
+    Vec2 touchLocation = event->getLocation();
     for (const auto& item : _children)
     {
         MenuItem* child = dynamic_cast<MenuItem*>(item);
-        if (nullptr == child || false == child->isVisible() || false == child->isEnabled())
+        if (!child || !child->isVisible() || !child->isEnabled())
         {
             continue;
         }
         Rect rect;
         rect.size = child->getContentSize();
-        if (isScreenPointInRect(touchLocation, camera, child->getWorldToNodeTransform(), rect, nullptr))
+        if (camera->isWorldPointInRect(touchLocation, child->getWorldToNodeTransform(), rect))
         {
             return child;
         }

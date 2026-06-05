@@ -589,7 +589,7 @@ void TableView::scrollViewDidScroll(ScrollView* /*view*/)
     }
 }
 
-void TableView::onTouchEnded(Touch* pTouch, Event* pEvent)
+void TableView::onPointerUp(PointerEvent* pTouch)
 {
     if (!this->isVisible())
     {
@@ -610,10 +610,10 @@ void TableView::onTouchEnded(Touch* pTouch, Event* pEvent)
         _touchedCell = nullptr;
     }
 
-    ScrollView::onTouchEnded(pTouch, pEvent);
+    ScrollView::onPointerUp(pTouch);
 }
 
-bool TableView::onTouchBegan(Touch* pTouch, Event* pEvent)
+bool TableView::onPointerDown(PointerEvent* pTouch)
 {
     for (Node* c = this; c != nullptr; c = c->getParent())
     {
@@ -623,14 +623,14 @@ bool TableView::onTouchBegan(Touch* pTouch, Event* pEvent)
         }
     }
 
-    bool touchResult = ScrollView::onTouchBegan(pTouch, pEvent);
+    bool touchResult = ScrollView::onPointerDown(pTouch);
 
     if (_touches.size() == 1)
     {
         ssize_t index;
         Vec2 point;
 
-        point = this->getContainer()->convertTouchToNodeSpace(pTouch);
+        point = this->getContainer()->convertPointerToNodeSpace(pTouch);
 
         index = this->_indexFromOffset(point);
         if (index == AX_INVALID_INDEX)
@@ -660,9 +660,9 @@ bool TableView::onTouchBegan(Touch* pTouch, Event* pEvent)
     return touchResult;
 }
 
-void TableView::onTouchMoved(Touch* pTouch, Event* pEvent)
+bool TableView::onPointerMove(PointerEvent* pTouch)
 {
-    ScrollView::onTouchMoved(pTouch, pEvent);
+    ScrollView::onPointerMove(pTouch);
 
     if (_touchedCell && isTouchMoved())
     {
@@ -672,12 +672,14 @@ void TableView::onTouchMoved(Touch* pTouch, Event* pEvent)
         }
 
         _touchedCell = nullptr;
+        return true;
     }
+    return false;
 }
 
-void TableView::onTouchCancelled(Touch* pTouch, Event* pEvent)
+void TableView::onPointerCancel(PointerEvent* pTouch)
 {
-    ScrollView::onTouchCancelled(pTouch, pEvent);
+    ScrollView::onPointerCancel(pTouch);
 
     if (_touchedCell)
     {

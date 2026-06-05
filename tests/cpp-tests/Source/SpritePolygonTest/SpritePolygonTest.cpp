@@ -162,14 +162,16 @@ void SpritePolygonTestDemo::initTouches()
 {
     if (_polygonSprite)
     {
-        auto touchListener          = EventListenerTouchOneByOne::create();
-        touchListener->onTouchBegan = [&](Touch* touch, Event* event) { return true; };
-        touchListener->onTouchMoved = [&](Touch* touch, Event* event) {
-            auto pos       = touch->getDelta();
+        auto touchListener          = PointerEventListener::create();
+        touchListener->onPointerDown = [&](PointerEvent* event) { return true; };
+        touchListener->onPointerMove = [&](PointerEvent* event) {
+            auto pos       = event->getDelta();
             float newScale = clampf(_polygonSprite->getScale() + pos.x * 0.01f, 0.1f, 2.f);
             _polygonSprite->setScale(newScale);
             _normalSprite->setScale(newScale);
             updateDrawNode();
+            
+            return true;
         };
         _eventDispatcher->addEventListenerWithSceneGraphPriority(touchListener, this);
     }
@@ -328,9 +330,9 @@ void SpritePolygonTestSlider::makeSprites(const std::string* list, const int cou
     }
 }
 
-void SpritePolygonTestSlider::changeEpsilon(ax::Object* pSender, ax::ui::Slider::EventType type)
+void SpritePolygonTestSlider::changeEpsilon(ax::Object* pSender, ax::ui::WidgetEvent type)
 {
-    if (type == ax::ui::Slider::EventType::ON_PERCENTAGE_CHANGED)
+    if (type == ax::ui::WidgetEvent::SliderPercentChanged)
     {
         ax::ui::Slider* slider = dynamic_cast<ax::ui::Slider*>(pSender);
         float epsilon          = powf(slider->getPercent() / 100.0, 2) * 19.0f + 1.0f;
@@ -445,10 +447,10 @@ bool SpritePolygonTest5::init()
 
 void SpritePolygonTest5::initTouch()
 {
-    auto touchListener          = EventListenerTouchOneByOne::create();
-    touchListener->onTouchBegan = [&](Touch* touch, Event* event) { return true; };
-    touchListener->onTouchEnded = [&](Touch* touch, Event* event) {
-        auto pos = touch->getLocation();
+    auto touchListener          = PointerEventListener::create();
+    touchListener->onPointerDown = [&](PointerEvent* event) { return true; };
+    touchListener->onPointerUp = [&](PointerEvent* event) {
+        auto pos = event->getLocation();
         addSpritePolygon(pos);
     };
     _eventDispatcher->addEventListenerWithSceneGraphPriority(touchListener, this);

@@ -510,7 +510,7 @@ void RenderTexture::onSaveToFile(std::string filename, bool isRGBA, bool forceNo
                     [self = RefPtr<RenderTexture>(this), image, _filename, isRGBA, forceNonPMA]() {
                     image->reversePremultipliedAlpha();
 
-                    Director::getInstance()->getScheduler()->runOnAxmolThread([self, image, _filename, isRGBA] {
+                    Director::getInstance()->postTask([self, image, _filename, isRGBA] {
                         image->saveToFile(_filename, !isRGBA);
                         if (self->_saveFileCallback)
                         {

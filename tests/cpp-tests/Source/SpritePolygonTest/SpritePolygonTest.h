@@ -22,10 +22,10 @@
  THE SOFTWARE.
  ****************************************************************************/
 
-#ifndef __cocos2d_tests__SpritePolygonTest__
+#pragma once
 
-#    include "../BaseTest.h"
-#    include "axmol/ui/CocosGUI.h"
+#include "../BaseTest.h"
+#include "axmol/ui/CocosGUI.h"
 
 DEFINE_TEST_SUITE(SpritePolygonTest);
 
@@ -84,7 +84,7 @@ protected:
     void initSliders();
     virtual void initSprites() {};
     void makeSprites(const std::string* list, const int count, const float y);
-    void changeEpsilon(Object* pSender, ax::ui::Slider::EventType type);
+    void changeEpsilon(Object* pSender, ax::ui::WidgetEvent type);
     void updateLabel(const ax::Sprite* sp, const ax::PolygonInfo& pinfo);
 };
 
@@ -260,5 +260,3 @@ protected:
     Ticker _contFast          = Ticker(2);
     Ticker _around30fps       = Ticker(60 * 3);
 };
-
-#endif /* defined(__cocos2d_tests__SpritePolygonTest__) */

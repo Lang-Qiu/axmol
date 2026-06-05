@@ -208,7 +208,7 @@ function TerrainWalkThru:init()
     listener:registerScriptHandler(function (touches, event)
 
         local touch = touches[1]
-        local location = touch:getLocationInView()
+        local location = touch:getScreenLocation()
         if self._camera ~= nil then
             if self._player ~= nil then
                 local nearP = ax.vec3(location.x, location.y, 0.0)

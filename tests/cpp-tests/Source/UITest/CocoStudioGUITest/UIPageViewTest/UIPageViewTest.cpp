@@ -115,11 +115,11 @@ bool UIPageViewTest::init()
     return false;
 }
 
-void UIPageViewTest::pageViewEvent(Object* pSender, PageView::EventType type)
+void UIPageViewTest::pageViewEvent(Object* pSender, WidgetEvent event)
 {
-    switch (type)
+    switch (event.kind)
     {
-    case PageView::EventType::TURNING:
+    case WidgetEvent::PageViewTurning:
     {
         PageView* pageView = dynamic_cast<PageView*>(pSender);
 
@@ -205,8 +205,7 @@ bool UIPageViewButtonTest::init()
 
         pageView->removeItem(0);
 
-        pageView->addEventListener(
-            (PageView::ccPageViewCallback)AX_CALLBACK_2(UIPageViewButtonTest::pageViewEvent, this));
+        pageView->addEventListener(AX_CALLBACK_2(UIPageViewButtonTest::pageViewEvent, this));
 
         _uiLayer->addChild(pageView);
 
@@ -223,11 +222,11 @@ void UIPageViewButtonTest::onButtonClicked(Object* sender, Widget::TouchEventTyp
     }
 }
 
-void UIPageViewButtonTest::pageViewEvent(Object* pSender, PageView::EventType type)
+void UIPageViewButtonTest::pageViewEvent(Object* pSender, WidgetEvent event)
 {
-    switch (type)
+    switch (event.kind)
     {
-    case PageView::EventType::TURNING:
+    case WidgetEvent::PageViewTurning:
     {
         PageView* pageView = dynamic_cast<PageView*>(pSender);
 
@@ -309,8 +308,7 @@ bool UIPageViewTouchPropagationTest::init()
             pageView->insertCustomItem(outerBox, i);
         }
 
-        pageView->addEventListener(
-            (PageView::ccPageViewCallback)AX_CALLBACK_2(UIPageViewTouchPropagationTest::pageViewEvent, this));
+        pageView->addEventListener(AX_CALLBACK_2(UIPageViewTouchPropagationTest::pageViewEvent, this));
         pageView->setName("pageView");
         pageView->addTouchEventListener([](Object* sender, Widget::TouchEventType type) {
             if (type == Widget::TouchEventType::BEGAN)
@@ -364,8 +362,8 @@ bool UIPageViewTouchPropagationTest::init()
         checkBox2->setName("swallow");
         _uiLayer->addChild(checkBox2);
 
-        auto eventListener          = EventListenerTouchOneByOne::create();
-        eventListener->onTouchBegan = [](Touch* touch, Event* event) -> bool {
+        auto eventListener          = PointerEventListener::create();
+        eventListener->onPointerDown = [](PointerEvent* event) -> bool {
             AXLOGD("layout receives touches");
             return true;
         };
@@ -387,24 +385,24 @@ void UIPageViewTouchPropagationTest::onButtonClicked(Object* pSender, Widget::To
     {
         if (ck1->isSelected())
         {
-            btn->setPropagateTouchEvents(true);
-            pageView->setPropagateTouchEvents(true);
+            btn->setPropagatePointerEvents(true);
+            pageView->setPropagatePointerEvents(true);
         }
         else
         {
-            btn->setPropagateTouchEvents(false);
-            pageView->setPropagateTouchEvents(false);
+            btn->setPropagatePointerEvents(false);
+            pageView->setPropagatePointerEvents(false);
         }
 
         if (ck2->isSelected())
         {
-            btn->setSwallowTouches(true);
-            pageView->setSwallowTouches(true);
+            btn->setSwallowPointerEvents(true);
+            pageView->setSwallowPointerEvents(true);
         }
         else
         {
-            btn->setSwallowTouches(false);
-            pageView->setSwallowTouches(false);
+            btn->setSwallowPointerEvents(false);
+            pageView->setSwallowPointerEvents(false);
         }
     }
     if (type == Widget::TouchEventType::ENDED)
@@ -413,11 +411,11 @@ void UIPageViewTouchPropagationTest::onButtonClicked(Object* pSender, Widget::To
     }
 }
 
-void UIPageViewTouchPropagationTest::pageViewEvent(Object* pSender, PageView::EventType type)
+void UIPageViewTouchPropagationTest::pageViewEvent(Object* pSender, WidgetEvent event)
 {
-    switch (type)
+    switch (event.kind)
     {
-    case PageView::EventType::TURNING:
+    case WidgetEvent::PageViewTurning:
     {
         PageView* pageView = dynamic_cast<PageView*>(pSender);
 
@@ -501,8 +499,7 @@ bool UIPageViewDynamicAddAndRemoveTest::init()
             pageView->insertCustomItem(outerBox, i);
         }
 
-        pageView->addEventListener(
-            (PageView::ccPageViewCallback)AX_CALLBACK_2(UIPageViewDynamicAddAndRemoveTest::pageViewEvent, this));
+        pageView->addEventListener(AX_CALLBACK_2(UIPageViewDynamicAddAndRemoveTest::pageViewEvent, this));
         pageView->setName("pageView");
         _uiLayer->addChild(pageView);
 
@@ -590,11 +587,11 @@ bool UIPageViewDynamicAddAndRemoveTest::init()
     return false;
 }
 
-void UIPageViewDynamicAddAndRemoveTest::pageViewEvent(Object* pSender, PageView::EventType type)
+void UIPageViewDynamicAddAndRemoveTest::pageViewEvent(Object* pSender, WidgetEvent ev)
 {
-    switch (type)
+    switch (ev.kind)
     {
-    case PageView::EventType::TURNING:
+    case WidgetEvent::PageViewTurning:
     {
         PageView* pageView = dynamic_cast<PageView*>(pSender);
 
@@ -761,8 +758,7 @@ bool UIPageViewVerticalTest::init()
             pageView->insertCustomItem(layout, i);
         }
 
-        pageView->addEventListener(
-            (PageView::ccPageViewCallback)AX_CALLBACK_2(UIPageViewVerticalTest::pageViewEvent, this));
+        pageView->addEventListener(AX_CALLBACK_2(UIPageViewVerticalTest::pageViewEvent, this));
 
         _uiLayer->addChild(pageView);
 
@@ -771,11 +767,11 @@ bool UIPageViewVerticalTest::init()
     return false;
 }
 
-void UIPageViewVerticalTest::pageViewEvent(Object* pSender, PageView::EventType type)
+void UIPageViewVerticalTest::pageViewEvent(Object* pSender, WidgetEvent ev)
 {
-    switch (type)
+    switch (ev.kind)
     {
-    case PageView::EventType::TURNING:
+    case WidgetEvent::PageViewTurning:
     {
         PageView* pageView = dynamic_cast<PageView*>(pSender);
 
@@ -910,8 +906,7 @@ bool UIPageViewChildSizeTest::init()
             pageView->insertCustomItem(imageView, i);
         }
 
-        pageView->addEventListener(
-            (PageView::ccPageViewCallback)AX_CALLBACK_2(UIPageViewChildSizeTest::pageViewEvent, this));
+        pageView->addEventListener(AX_CALLBACK_2(UIPageViewChildSizeTest::pageViewEvent, this));
 
         _uiLayer->addChild(pageView);
 
@@ -920,11 +915,11 @@ bool UIPageViewChildSizeTest::init()
     return false;
 }
 
-void UIPageViewChildSizeTest::pageViewEvent(Object* pSender, PageView::EventType type)
+void UIPageViewChildSizeTest::pageViewEvent(Object* pSender, WidgetEvent ev)
 {
-    switch (type)
+    switch (ev.kind)
     {
-    case PageView::EventType::TURNING:
+    case WidgetEvent::PageViewTurning:
     {
         PageView* pageView = dynamic_cast<PageView*>(pSender);
 

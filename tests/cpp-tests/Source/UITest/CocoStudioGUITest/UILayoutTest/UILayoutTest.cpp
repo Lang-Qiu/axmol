@@ -94,7 +94,7 @@ bool UILayoutTest::init()
 
         Button* button_scale9 = Button::create("cocosui/button.png", "cocosui/buttonHighlighted.png");
         button_scale9->setScale9Enabled(true);
-        button_scale9->setContentSize(Size(100.0f, button_scale9->getVirtualRendererSize().height));
+        button_scale9->setContentSize(Size(100.0f, button_scale9->getPreferredSize().height));
         button_scale9->setPosition(Vec2(layout->getContentSize().width - button_scale9->getContentSize().width / 2.0f,
                                         button_scale9->getContentSize().height / 2.0f));
 
@@ -155,7 +155,7 @@ bool UILayoutTest_Color::init()
 
         Button* button_scale9 = Button::create("cocosui/button.png", "cocosui/buttonHighlighted.png");
         button_scale9->setScale9Enabled(true);
-        button_scale9->setContentSize(Size(100.0f, button_scale9->getVirtualRendererSize().height));
+        button_scale9->setContentSize(Size(100.0f, button_scale9->getPreferredSize().height));
         button_scale9->setPosition(Vec2(layout->getContentSize().width - button_scale9->getContentSize().width / 2.0f,
                                         button_scale9->getContentSize().height / 2.0f));
 
@@ -215,7 +215,7 @@ bool UILayoutTest_Gradient::init()
 
         Button* button_scale9 = Button::create("cocosui/button.png", "cocosui/buttonHighlighted.png");
         button_scale9->setScale9Enabled(true);
-        button_scale9->setContentSize(Size(100.0f, button_scale9->getVirtualRendererSize().height));
+        button_scale9->setContentSize(Size(100.0f, button_scale9->getPreferredSize().height));
         button_scale9->setPosition(Vec2(layout->getContentSize().width - button_scale9->getContentSize().width / 2.0f,
                                         button_scale9->getContentSize().height / 2.0f));
 
@@ -273,7 +273,7 @@ bool UILayoutTest_BackGroundImage::init()
 
         Button* button_scale9 = Button::create("cocosui/button.png", "cocosui/buttonHighlighted.png");
         button_scale9->setScale9Enabled(true);
-        button_scale9->setContentSize(Size(100.0f, button_scale9->getVirtualRendererSize().height));
+        button_scale9->setContentSize(Size(100.0f, button_scale9->getPreferredSize().height));
         button_scale9->setPosition(Vec2(layout->getContentSize().width - button_scale9->getContentSize().width / 2.0f,
                                         button_scale9->getContentSize().height / 2.0f));
 
@@ -350,7 +350,7 @@ bool UILayoutTest_BackGroundImage_Scale9::init()
 
         Button* button_scale9 = Button::create("cocosui/button.png", "cocosui/buttonHighlighted.png");
         button_scale9->setScale9Enabled(true);
-        button_scale9->setContentSize(Size(100.0f, button_scale9->getVirtualRendererSize().height));
+        button_scale9->setContentSize(Size(100.0f, button_scale9->getPreferredSize().height));
         button_scale9->setPosition(Vec2(layout->getContentSize().width - button_scale9->getContentSize().width / 2.0f,
                                         button_scale9->getContentSize().height / 2.0f));
         layout->addChild(button_scale9);
@@ -414,7 +414,7 @@ bool UILayoutTest_Layout_Linear_Vertical::init()
 
         Button* button_scale9 = Button::create("cocosui/button.png", "cocosui/buttonHighlighted.png");
         button_scale9->setScale9Enabled(true);
-        button_scale9->setContentSize(Size(100.0f, button_scale9->getVirtualRendererSize().height));
+        button_scale9->setContentSize(Size(100.0f, button_scale9->getPreferredSize().height));
         layout->addChild(button_scale9);
 
         LinearLayoutParameter* lp3 = LinearLayoutParameter::create();
@@ -482,7 +482,7 @@ bool UILayoutTest_Layout_Linear_Horizontal::init()
 
         Button* button_scale9 = Button::create("cocosui/button.png", "cocosui/buttonHighlighted.png");
         button_scale9->setScale9Enabled(true);
-        button_scale9->setContentSize(Size(100.0f, button_scale9->getVirtualRendererSize().height));
+        button_scale9->setContentSize(Size(100.0f, button_scale9->getPreferredSize().height));
         layout->addChild(button_scale9);
 
         LinearLayoutParameter* lp3 = LinearLayoutParameter::create();
@@ -968,7 +968,7 @@ bool UILayoutComponent_Berth_Stretch_Test::init()
     if (UILayoutComponentTest::init())
     {
         ImageView* leftTopSprite = ImageView::create("cocosui/CloseSelected.png");
-        leftTopSprite->ignoreContentAdaptWithSize(false);
+        leftTopSprite->setAutoSize(true);
         LayoutComponent* leftTop = LayoutComponent::bindLayoutComponent(leftTopSprite);
         leftTop->setHorizontalEdge(LayoutComponent::HorizontalEdge::Left);
         leftTop->setVerticalEdge(LayoutComponent::VerticalEdge::Top);
@@ -980,7 +980,7 @@ bool UILayoutComponent_Berth_Stretch_Test::init()
         leftTop->setTopMargin(0);
 
         ImageView* leftBottomSprite = ImageView::create("cocosui/CloseSelected.png");
-        leftBottomSprite->ignoreContentAdaptWithSize(false);
+        leftBottomSprite->setAutoSize(true);
         LayoutComponent* leftBottom = LayoutComponent::bindLayoutComponent(leftBottomSprite);
         leftBottom->setHorizontalEdge(LayoutComponent::HorizontalEdge::Left);
         leftBottom->setVerticalEdge(LayoutComponent::VerticalEdge::Bottom);
@@ -992,7 +992,7 @@ bool UILayoutComponent_Berth_Stretch_Test::init()
         leftBottom->setBottomMargin(0);
 
         ImageView* rightTopSprite = ImageView::create("cocosui/CloseSelected.png");
-        rightTopSprite->ignoreContentAdaptWithSize(false);
+        rightTopSprite->setAutoSize(true);
         LayoutComponent* rightTop = LayoutComponent::bindLayoutComponent(rightTopSprite);
         rightTop->setHorizontalEdge(LayoutComponent::HorizontalEdge::Right);
         rightTop->setVerticalEdge(LayoutComponent::VerticalEdge::Top);
@@ -1004,7 +1004,7 @@ bool UILayoutComponent_Berth_Stretch_Test::init()
         rightTop->setRightMargin(0);
 
         ImageView* rightBottomSprite = ImageView::create("cocosui/CloseSelected.png");
-        rightBottomSprite->ignoreContentAdaptWithSize(false);
+        rightBottomSprite->setAutoSize(true);
         LayoutComponent* rightBottom = LayoutComponent::bindLayoutComponent(rightBottomSprite);
         rightBottom->setHorizontalEdge(LayoutComponent::HorizontalEdge::Right);
         rightBottom->setVerticalEdge(LayoutComponent::VerticalEdge::Bottom);

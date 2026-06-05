@@ -376,7 +376,7 @@ void ControlSwitch::setEnabled(bool enabled)
     }
 }
 
-Vec2 ControlSwitch::locationFromTouch(Touch* pTouch)
+Vec2 ControlSwitch::locationFromTouch(PointerEvent* pTouch)
 {
     Vec2 touchLocation = pTouch->getLocation();                    // Get the touch position
     touchLocation      = this->convertToNodeSpace(touchLocation);  // Convert to the node space of this class
@@ -384,7 +384,7 @@ Vec2 ControlSwitch::locationFromTouch(Touch* pTouch)
     return touchLocation;
 }
 
-bool ControlSwitch::onTouchBegan(Touch* pTouch, Event* /*pEvent*/)
+bool ControlSwitch::onPointerDown(PointerEvent* pTouch)
 {
     if (!isTouchInside(pTouch) || !isEnabled() || !isVisible())
     {
@@ -400,20 +400,27 @@ bool ControlSwitch::onTouchBegan(Touch* pTouch, Event* /*pEvent*/)
     _switchSprite->getThumbSprite()->setColor(Color32::GRAY);
     _switchSprite->needsLayout();
 
+    _isPressed = true;
+
     return true;
 }
 
-void ControlSwitch::onTouchMoved(Touch* pTouch, Event* /*pEvent*/)
+bool ControlSwitch::onPointerMove(PointerEvent* event)
 {
-    Vec2 location = this->locationFromTouch(pTouch);
+    if (!_isPressed)
+        return false;
+
+    Vec2 location = this->locationFromTouch(event);
     location      = Vec2(location.x - _initialTouchXPosition, 0.0f);
 
     _moved = true;
 
     _switchSprite->setSliderXPosition(location.x);
+
+    return true;
 }
 
-void ControlSwitch::onTouchEnded(Touch* pTouch, Event* /*pEvent*/)
+void ControlSwitch::onPointerUp(PointerEvent* pTouch)
 {
     Vec2 location = this->locationFromTouch(pTouch);
 
@@ -427,9 +434,11 @@ void ControlSwitch::onTouchEnded(Touch* pTouch, Event* /*pEvent*/)
     {
         setOn(!_on, true);
     }
+
+    _isPressed = false;
 }
 
-void ControlSwitch::onTouchCancelled(Touch* pTouch, Event* /*pEvent*/)
+void ControlSwitch::onPointerCancel(PointerEvent* pTouch)
 {
     Vec2 location = this->locationFromTouch(pTouch);
 

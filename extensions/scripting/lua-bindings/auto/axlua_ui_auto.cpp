@@ -2813,7 +2813,7 @@ int lua_ax_ui_Widget_getLayoutParameter(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_ui_Widget_ignoreContentAdaptWithSize(lua_State* tolua_S)
+int lua_ax_ui_Widget_getRenderNode(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::Widget* obj = nullptr;
@@ -2833,57 +2833,7 @@ int lua_ax_ui_Widget_ignoreContentAdaptWithSize(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_ignoreContentAdaptWithSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.Widget:ignoreContentAdaptWithSize");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_ignoreContentAdaptWithSize'", nullptr);
-            return 0;
-        }
-        obj->ignoreContentAdaptWithSize(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:ignoreContentAdaptWithSize",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_ignoreContentAdaptWithSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_Widget_isIgnoreContentAdaptWithSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::Widget* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.Widget",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::Widget*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_isIgnoreContentAdaptWithSize'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_getRenderNode'", nullptr);
         return 0;
     }
 #endif
@@ -2893,71 +2843,24 @@ int lua_ax_ui_Widget_isIgnoreContentAdaptWithSize(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_isIgnoreContentAdaptWithSize'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_getRenderNode'", nullptr);
             return 0;
         }
-        auto&& ret = obj->isIgnoreContentAdaptWithSize();
-        tolua_pushboolean(tolua_S,(bool)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:isIgnoreContentAdaptWithSize",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_isIgnoreContentAdaptWithSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_Widget_getVirtualRenderer(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::Widget* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.Widget",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::Widget*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_getVirtualRenderer'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_getVirtualRenderer'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getVirtualRenderer();
+        auto&& ret = obj->getRenderNode();
         object_to_luaval<ax::Node>(tolua_S, "ax.Node",(ax::Node*)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:getVirtualRenderer",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:getRenderNode",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_getVirtualRenderer'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_getRenderNode'.",&tolua_err);
 #endif
 
     return 0;
 }
-int lua_ax_ui_Widget_getVirtualRendererSize(lua_State* tolua_S)
+int lua_ax_ui_Widget_getPreferredSize(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::Widget* obj = nullptr;
@@ -2977,7 +2880,7 @@ int lua_ax_ui_Widget_getVirtualRendererSize(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_getVirtualRendererSize'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_getPreferredSize'", nullptr);
         return 0;
     }
 #endif
@@ -2987,19 +2890,19 @@ int lua_ax_ui_Widget_getVirtualRendererSize(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_getVirtualRendererSize'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_getPreferredSize'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getVirtualRendererSize();
+        auto&& ret = obj->getPreferredSize();
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:getVirtualRendererSize",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:getPreferredSize",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_getVirtualRendererSize'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_getPreferredSize'.",&tolua_err);
 #endif
 
     return 0;
@@ -3784,7 +3687,7 @@ int lua_ax_ui_Widget_requestFocus(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_ui_Widget_setUnifySizeEnabled(lua_State* tolua_S)
+int lua_ax_ui_Widget_setAutoSize(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::Widget* obj = nullptr;
@@ -3804,7 +3707,7 @@ int lua_ax_ui_Widget_setUnifySizeEnabled(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_setUnifySizeEnabled'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_setAutoSize'", nullptr);
         return 0;
     }
 #endif
@@ -3814,27 +3717,27 @@ int lua_ax_ui_Widget_setUnifySizeEnabled(lua_State* tolua_S)
     {
         bool arg0;
 
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.Widget:setUnifySizeEnabled");
+        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.Widget:setAutoSize");
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_setUnifySizeEnabled'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_setAutoSize'", nullptr);
             return 0;
         }
-        obj->setUnifySizeEnabled(arg0);
+        obj->setAutoSize(arg0);
         lua_settop(tolua_S, 1);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:setUnifySizeEnabled",argc, 1);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:setAutoSize",argc, 1);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_setUnifySizeEnabled'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_setAutoSize'.",&tolua_err);
 #endif
 
     return 0;
 }
-int lua_ax_ui_Widget_isUnifySizeEnabled(lua_State* tolua_S)
+int lua_ax_ui_Widget_isAutoSize(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::Widget* obj = nullptr;
@@ -3854,7 +3757,7 @@ int lua_ax_ui_Widget_isUnifySizeEnabled(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_isUnifySizeEnabled'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Widget_isAutoSize'", nullptr);
         return 0;
     }
 #endif
@@ -3864,19 +3767,19 @@ int lua_ax_ui_Widget_isUnifySizeEnabled(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_isUnifySizeEnabled'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Widget_isAutoSize'", nullptr);
             return 0;
         }
-        auto&& ret = obj->isUnifySizeEnabled();
+        auto&& ret = obj->isAutoSize();
         tolua_pushboolean(tolua_S,(bool)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:isUnifySizeEnabled",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Widget:isAutoSize",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_isUnifySizeEnabled'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Widget_isAutoSize'.",&tolua_err);
 #endif
 
     return 0;
@@ -4584,10 +4487,8 @@ int lua_register_ax_ui_Widget(lua_State* tolua_S)
         tolua_function(tolua_S,"onMouseScroll",lua_ax_ui_Widget_onMouseScroll);
         tolua_function(tolua_S,"setLayoutParameter",lua_ax_ui_Widget_setLayoutParameter);
         tolua_function(tolua_S,"getLayoutParameter",lua_ax_ui_Widget_getLayoutParameter);
-        tolua_function(tolua_S,"ignoreContentAdaptWithSize",lua_ax_ui_Widget_ignoreContentAdaptWithSize);
-        tolua_function(tolua_S,"isIgnoreContentAdaptWithSize",lua_ax_ui_Widget_isIgnoreContentAdaptWithSize);
-        tolua_function(tolua_S,"getVirtualRenderer",lua_ax_ui_Widget_getVirtualRenderer);
-        tolua_function(tolua_S,"getVirtualRendererSize",lua_ax_ui_Widget_getVirtualRendererSize);
+        tolua_function(tolua_S,"getRenderNode",lua_ax_ui_Widget_getRenderNode);
+        tolua_function(tolua_S,"getPreferredSize",lua_ax_ui_Widget_getPreferredSize);
         tolua_function(tolua_S,"clone",lua_ax_ui_Widget_clone);
         tolua_function(tolua_S,"updateSizeAndPosition",lua_ax_ui_Widget_updateSizeAndPosition);
         tolua_function(tolua_S,"setActionTag",lua_ax_ui_Widget_setActionTag);
@@ -4604,8 +4505,8 @@ int lua_register_ax_ui_Widget(lua_State* tolua_S)
         tolua_function(tolua_S,"setFocusEnabled",lua_ax_ui_Widget_setFocusEnabled);
         tolua_function(tolua_S,"findNextFocusedWidget",lua_ax_ui_Widget_findNextFocusedWidget);
         tolua_function(tolua_S,"requestFocus",lua_ax_ui_Widget_requestFocus);
-        tolua_function(tolua_S,"setUnifySizeEnabled",lua_ax_ui_Widget_setUnifySizeEnabled);
-        tolua_function(tolua_S,"isUnifySizeEnabled",lua_ax_ui_Widget_isUnifySizeEnabled);
+        tolua_function(tolua_S,"setAutoSize",lua_ax_ui_Widget_setAutoSize);
+        tolua_function(tolua_S,"isAutoSize",lua_ax_ui_Widget_isAutoSize);
         tolua_function(tolua_S,"setCallbackName",lua_ax_ui_Widget_setCallbackName);
         tolua_function(tolua_S,"getCallbackName",lua_ax_ui_Widget_getCallbackName);
         tolua_function(tolua_S,"setCallbackType",lua_ax_ui_Widget_setCallbackType);
@@ -7238,6 +7139,56 @@ int lua_ax_ui_Button_setPressedActionEnabled(lua_State* tolua_S)
 
     return 0;
 }
+int lua_ax_ui_Button_resolvePreferredSize(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::Button* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.Button",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::Button*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Button_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.Button:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Button_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Button:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Button_resolvePreferredSize'.",&tolua_err);
+#endif
+
+    return 0;
+}
 int lua_ax_ui_Button_getTitleRenderer(lua_State* tolua_S)
 {
     int argc = 0;
@@ -8701,6 +8652,7 @@ int lua_register_ax_ui_Button(lua_State* tolua_S)
         tolua_function(tolua_S,"setScale9Enabled",lua_ax_ui_Button_setScale9Enabled);
         tolua_function(tolua_S,"isScale9Enabled",lua_ax_ui_Button_isScale9Enabled);
         tolua_function(tolua_S,"setPressedActionEnabled",lua_ax_ui_Button_setPressedActionEnabled);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_Button_resolvePreferredSize);
         tolua_function(tolua_S,"getTitleRenderer",lua_ax_ui_Button_getTitleRenderer);
         tolua_function(tolua_S,"setTitleText",lua_ax_ui_Button_setTitleText);
         tolua_function(tolua_S,"getTitleText",lua_ax_ui_Button_getTitleText);
@@ -9254,6 +9206,56 @@ int lua_ax_ui_AbstractCheckButton_setSelected(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     tolua_lerror:
     tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_AbstractCheckButton_setSelected'.",&tolua_err);
+#endif
+
+    return 0;
+}
+int lua_ax_ui_AbstractCheckButton_resolvePreferredSize(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::AbstractCheckButton* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.AbstractCheckButton",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::AbstractCheckButton*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_AbstractCheckButton_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.AbstractCheckButton:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_AbstractCheckButton_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.AbstractCheckButton:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_AbstractCheckButton_resolvePreferredSize'.",&tolua_err);
 #endif
 
     return 0;
@@ -9936,6 +9938,7 @@ int lua_register_ax_ui_AbstractCheckButton(lua_State* tolua_S)
         tolua_function(tolua_S,"loadTextureFrontCrossDisabled",lua_ax_ui_AbstractCheckButton_loadTextureFrontCrossDisabled);
         tolua_function(tolua_S,"isSelected",lua_ax_ui_AbstractCheckButton_isSelected);
         tolua_function(tolua_S,"setSelected",lua_ax_ui_AbstractCheckButton_setSelected);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_AbstractCheckButton_resolvePreferredSize);
         tolua_function(tolua_S,"setZoomScale",lua_ax_ui_AbstractCheckButton_setZoomScale);
         tolua_function(tolua_S,"getZoomScale",lua_ax_ui_AbstractCheckButton_getZoomScale);
         tolua_function(tolua_S,"getRendererBackground",lua_ax_ui_AbstractCheckButton_getRendererBackground);
@@ -11545,6 +11548,56 @@ int lua_ax_ui_ImageView_getBlendFunc(lua_State* tolua_S)
 
     return 0;
 }
+int lua_ax_ui_ImageView_resolvePreferredSize(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::ImageView* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.ImageView",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::ImageView*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_ImageView_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.ImageView:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_ImageView_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.ImageView:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_ImageView_resolvePreferredSize'.",&tolua_err);
+#endif
+
+    return 0;
+}
 int lua_ax_ui_ImageView_getRenderFile(lua_State* tolua_S)
 {
     int argc = 0;
@@ -11809,6 +11862,7 @@ int lua_register_ax_ui_ImageView(lua_State* tolua_S)
         tolua_function(tolua_S,"getCapInsets",lua_ax_ui_ImageView_getCapInsets);
         tolua_function(tolua_S,"setBlendFunc",lua_ax_ui_ImageView_setBlendFunc);
         tolua_function(tolua_S,"getBlendFunc",lua_ax_ui_ImageView_getBlendFunc);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_ImageView_resolvePreferredSize);
         tolua_function(tolua_S,"getRenderFile",lua_ax_ui_ImageView_getRenderFile);
         tolua_function(tolua_S,"init",lua_ax_ui_ImageView_init);
         tolua_function(tolua_S,"createInstance", lua_ax_ui_ImageView_createInstance);
@@ -11917,7 +11971,7 @@ int lua_ax_ui_Text_getString(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_ui_Text_getStringLength(lua_State* tolua_S)
+int lua_ax_ui_Text_getCharCount(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::Text* obj = nullptr;
@@ -11937,7 +11991,7 @@ int lua_ax_ui_Text_getStringLength(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Text_getStringLength'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Text_getCharCount'", nullptr);
         return 0;
     }
 #endif
@@ -11947,19 +12001,19 @@ int lua_ax_ui_Text_getStringLength(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Text_getStringLength'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Text_getCharCount'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getStringLength();
+        auto&& ret = obj->getCharCount();
         tolua_pushnumber(tolua_S,(lua_Number)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Text:getStringLength",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Text:getCharCount",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Text_getStringLength'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Text_getCharCount'.",&tolua_err);
 #endif
 
     return 0;
@@ -12298,6 +12352,56 @@ int lua_ax_ui_Text_isTouchScaleChangeEnabled(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     tolua_lerror:
     tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Text_isTouchScaleChangeEnabled'.",&tolua_err);
+#endif
+
+    return 0;
+}
+int lua_ax_ui_Text_resolvePreferredSize(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::Text* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.Text",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::Text*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Text_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.Text:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Text_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Text:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Text_resolvePreferredSize'.",&tolua_err);
 #endif
 
     return 0;
@@ -13670,7 +13774,7 @@ int lua_register_ax_ui_Text(lua_State* tolua_S)
         tolua_function(tolua_S,"new",lua_ax_ui_Text_constructor);
         tolua_function(tolua_S,"setString",lua_ax_ui_Text_setString);
         tolua_function(tolua_S,"getString",lua_ax_ui_Text_getString);
-        tolua_function(tolua_S,"getStringLength",lua_ax_ui_Text_getStringLength);
+        tolua_function(tolua_S,"getCharCount",lua_ax_ui_Text_getCharCount);
         tolua_function(tolua_S,"setFontSize",lua_ax_ui_Text_setFontSize);
         tolua_function(tolua_S,"getFontSize",lua_ax_ui_Text_getFontSize);
         tolua_function(tolua_S,"setFontName",lua_ax_ui_Text_setFontName);
@@ -13678,6 +13782,7 @@ int lua_register_ax_ui_Text(lua_State* tolua_S)
         tolua_function(tolua_S,"getType",lua_ax_ui_Text_getType);
         tolua_function(tolua_S,"setTouchScaleChangeEnabled",lua_ax_ui_Text_setTouchScaleChangeEnabled);
         tolua_function(tolua_S,"isTouchScaleChangeEnabled",lua_ax_ui_Text_isTouchScaleChangeEnabled);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_Text_resolvePreferredSize);
         tolua_function(tolua_S,"getAutoRenderSize",lua_ax_ui_Text_getAutoRenderSize);
         tolua_function(tolua_S,"setTextAreaSize",lua_ax_ui_Text_setTextAreaSize);
         tolua_function(tolua_S,"getTextAreaSize",lua_ax_ui_Text_getTextAreaSize);
@@ -13870,7 +13975,7 @@ int lua_ax_ui_TextAtlas_getString(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_ui_TextAtlas_getStringLength(lua_State* tolua_S)
+int lua_ax_ui_TextAtlas_getCharCount(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::TextAtlas* obj = nullptr;
@@ -13890,7 +13995,7 @@ int lua_ax_ui_TextAtlas_getStringLength(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextAtlas_getStringLength'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextAtlas_getCharCount'", nullptr);
         return 0;
     }
 #endif
@@ -13900,24 +14005,24 @@ int lua_ax_ui_TextAtlas_getStringLength(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextAtlas_getStringLength'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextAtlas_getCharCount'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getStringLength();
+        auto&& ret = obj->getCharCount();
         tolua_pushnumber(tolua_S,(lua_Number)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextAtlas:getStringLength",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextAtlas:getCharCount",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextAtlas_getStringLength'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextAtlas_getCharCount'.",&tolua_err);
 #endif
 
     return 0;
 }
-int lua_ax_ui_TextAtlas_adaptRenderers(lua_State* tolua_S)
+int lua_ax_ui_TextAtlas_resolvePreferredSize(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::TextAtlas* obj = nullptr;
@@ -13937,7 +14042,57 @@ int lua_ax_ui_TextAtlas_adaptRenderers(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextAtlas_adaptRenderers'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextAtlas_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.TextAtlas:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextAtlas_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextAtlas:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextAtlas_resolvePreferredSize'.",&tolua_err);
+#endif
+
+    return 0;
+}
+int lua_ax_ui_TextAtlas_updateLayout(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::TextAtlas* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.TextAtlas",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::TextAtlas*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextAtlas_updateLayout'", nullptr);
         return 0;
     }
 #endif
@@ -13947,19 +14102,19 @@ int lua_ax_ui_TextAtlas_adaptRenderers(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextAtlas_adaptRenderers'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextAtlas_updateLayout'", nullptr);
             return 0;
         }
-        obj->adaptRenderers();
+        obj->updateLayout();
         lua_settop(tolua_S, 1);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextAtlas:adaptRenderers",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextAtlas:updateLayout",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextAtlas_adaptRenderers'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextAtlas_updateLayout'.",&tolua_err);
 #endif
 
     return 0;
@@ -14153,8 +14308,9 @@ int lua_register_ax_ui_TextAtlas(lua_State* tolua_S)
         tolua_function(tolua_S,"setProperty",lua_ax_ui_TextAtlas_setProperty);
         tolua_function(tolua_S,"setString",lua_ax_ui_TextAtlas_setString);
         tolua_function(tolua_S,"getString",lua_ax_ui_TextAtlas_getString);
-        tolua_function(tolua_S,"getStringLength",lua_ax_ui_TextAtlas_getStringLength);
-        tolua_function(tolua_S,"adaptRenderers",lua_ax_ui_TextAtlas_adaptRenderers);
+        tolua_function(tolua_S,"getCharCount",lua_ax_ui_TextAtlas_getCharCount);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_TextAtlas_resolvePreferredSize);
+        tolua_function(tolua_S,"updateLayout",lua_ax_ui_TextAtlas_updateLayout);
         tolua_function(tolua_S,"getRenderFile",lua_ax_ui_TextAtlas_getRenderFile);
         tolua_function(tolua_S,"createInstance", lua_ax_ui_TextAtlas_createInstance);
         tolua_function(tolua_S,"create", lua_ax_ui_TextAtlas_create);
@@ -14620,6 +14776,56 @@ int lua_ax_ui_LoadingBar_getCapInsets(lua_State* tolua_S)
 
     return 0;
 }
+int lua_ax_ui_LoadingBar_resolvePreferredSize(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::LoadingBar* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.LoadingBar",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::LoadingBar*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_LoadingBar_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.LoadingBar:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_LoadingBar_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.LoadingBar:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_LoadingBar_resolvePreferredSize'.",&tolua_err);
+#endif
+
+    return 0;
+}
 int lua_ax_ui_LoadingBar_getRenderFile(lua_State* tolua_S)
 {
     int argc = 0;
@@ -14851,6 +15057,7 @@ int lua_register_ax_ui_LoadingBar(lua_State* tolua_S)
         tolua_function(tolua_S,"isScale9Enabled",lua_ax_ui_LoadingBar_isScale9Enabled);
         tolua_function(tolua_S,"setCapInsets",lua_ax_ui_LoadingBar_setCapInsets);
         tolua_function(tolua_S,"getCapInsets",lua_ax_ui_LoadingBar_getCapInsets);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_LoadingBar_resolvePreferredSize);
         tolua_function(tolua_S,"getRenderFile",lua_ax_ui_LoadingBar_getRenderFile);
         tolua_function(tolua_S,"createInstance", lua_ax_ui_LoadingBar_createInstance);
         tolua_function(tolua_S,"create", lua_ax_ui_LoadingBar_create);
@@ -21513,6 +21720,56 @@ int lua_ax_ui_Slider_addEventListener(lua_State* tolua_S)
 
     return 0;
 }
+int lua_ax_ui_Slider_resolvePreferredSize(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::Slider* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.Slider",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::Slider*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Slider_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.Slider:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Slider_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Slider:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Slider_resolvePreferredSize'.",&tolua_err);
+#endif
+
+    return 0;
+}
 int lua_ax_ui_Slider_setZoomScale(lua_State* tolua_S)
 {
     int argc = 0;
@@ -22200,6 +22457,7 @@ int lua_register_ax_ui_Slider(lua_State* tolua_S)
         tolua_function(tolua_S,"setMaxPercent",lua_ax_ui_Slider_setMaxPercent);
         tolua_function(tolua_S,"getMaxPercent",lua_ax_ui_Slider_getMaxPercent);
         tolua_function(tolua_S,"addEventListener",lua_ax_ui_Slider_addEventListener);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_Slider_resolvePreferredSize);
         tolua_function(tolua_S,"setZoomScale",lua_ax_ui_Slider_setZoomScale);
         tolua_function(tolua_S,"getZoomScale",lua_ax_ui_Slider_getZoomScale);
         tolua_function(tolua_S,"getSlidBallNormalRenderer",lua_ax_ui_Slider_getSlidBallNormalRenderer);
@@ -22217,2384 +22475,6 @@ int lua_register_ax_ui_Slider(lua_State* tolua_S)
     auto typeName = typeid(ax::ui::Slider).name(); // rtti is literal storage
     g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "axui.Slider";
     g_typeCast[typeName] = "axui.Slider";
-    return 1;
-}
-
-int lua_ax_ui_TextField_setTouchSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setTouchSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        ax::Vec2 arg0;
-
-        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.TextField:setTouchSize");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setTouchSize'", nullptr);
-            return 0;
-        }
-        obj->setTouchSize(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setTouchSize",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setTouchSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getTouchSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getTouchSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getTouchSize'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getTouchSize();
-        vec2_to_luaval(tolua_S, ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getTouchSize",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getTouchSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setTouchAreaEnabled(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setTouchAreaEnabled'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setTouchAreaEnabled");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setTouchAreaEnabled'", nullptr);
-            return 0;
-        }
-        obj->setTouchAreaEnabled(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setTouchAreaEnabled",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setTouchAreaEnabled'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setPlaceHolder(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setPlaceHolder'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        std::string_view arg0;
-
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "axui.TextField:setPlaceHolder");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setPlaceHolder'", nullptr);
-            return 0;
-        }
-        obj->setPlaceHolder(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setPlaceHolder",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setPlaceHolder'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getPlaceHolder(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getPlaceHolder'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getPlaceHolder'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getPlaceHolder();
-        lua_pushlstring(tolua_S,ret.data(),ret.length());
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getPlaceHolder",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getPlaceHolder'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getPlaceHolderColor(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getPlaceHolderColor'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getPlaceHolderColor'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getPlaceHolderColor();
-        color32_to_luaval(tolua_S, ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getPlaceHolderColor",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getPlaceHolderColor'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setPlaceHolderColor(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setPlaceHolderColor'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        ax::Color32 arg0;
-
-        ok &=luaval_to_color32(tolua_S, 2, &arg0, "axui.TextField:setPlaceHolderColor");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setPlaceHolderColor'", nullptr);
-            return 0;
-        }
-        obj->setPlaceHolderColor(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setPlaceHolderColor",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setPlaceHolderColor'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getTextColor(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getTextColor'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getTextColor'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getTextColor();
-        color32_to_luaval(tolua_S, ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getTextColor",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getTextColor'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setTextColor(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setTextColor'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        ax::Color32 arg0;
-
-        ok &=luaval_to_color32(tolua_S, 2, &arg0, "axui.TextField:setTextColor");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setTextColor'", nullptr);
-            return 0;
-        }
-        obj->setTextColor(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setTextColor",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setTextColor'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setFontSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setFontSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        int arg0;
-
-        ok &= luaval_to_int(tolua_S, 2, &arg0, "axui.TextField:setFontSize");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setFontSize'", nullptr);
-            return 0;
-        }
-        obj->setFontSize(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setFontSize",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setFontSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getFontSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getFontSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getFontSize'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getFontSize();
-        tolua_pushnumber(tolua_S,(lua_Number)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getFontSize",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getFontSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setFontName(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setFontName'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        std::string_view arg0;
-
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "axui.TextField:setFontName");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setFontName'", nullptr);
-            return 0;
-        }
-        obj->setFontName(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setFontName",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setFontName'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getFontName(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getFontName'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getFontName'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getFontName();
-        lua_pushlstring(tolua_S,ret.data(),ret.length());
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getFontName",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getFontName'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_didNotSelectSelf(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_didNotSelectSelf'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_didNotSelectSelf'", nullptr);
-            return 0;
-        }
-        obj->didNotSelectSelf();
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:didNotSelectSelf",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_didNotSelectSelf'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setString(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setString'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        std::string_view arg0;
-
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "axui.TextField:setString");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setString'", nullptr);
-            return 0;
-        }
-        obj->setString(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setString",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setString'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getString(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getString'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getString'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getString();
-        lua_pushlstring(tolua_S,ret.data(),ret.length());
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getString",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getString'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setMaxLengthEnabled(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setMaxLengthEnabled'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setMaxLengthEnabled");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setMaxLengthEnabled'", nullptr);
-            return 0;
-        }
-        obj->setMaxLengthEnabled(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setMaxLengthEnabled",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setMaxLengthEnabled'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_isMaxLengthEnabled(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_isMaxLengthEnabled'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_isMaxLengthEnabled'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->isMaxLengthEnabled();
-        tolua_pushboolean(tolua_S,(bool)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:isMaxLengthEnabled",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_isMaxLengthEnabled'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setMaxLength(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setMaxLength'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        int arg0;
-
-        ok &= luaval_to_int(tolua_S, 2, &arg0, "axui.TextField:setMaxLength");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setMaxLength'", nullptr);
-            return 0;
-        }
-        obj->setMaxLength(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setMaxLength",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setMaxLength'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getMaxLength(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getMaxLength'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getMaxLength'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getMaxLength();
-        tolua_pushnumber(tolua_S,(lua_Number)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getMaxLength",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getMaxLength'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getStringLength(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getStringLength'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getStringLength'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getStringLength();
-        tolua_pushnumber(tolua_S,(lua_Number)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getStringLength",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getStringLength'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setPasswordEnabled(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setPasswordEnabled'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setPasswordEnabled");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setPasswordEnabled'", nullptr);
-            return 0;
-        }
-        obj->setPasswordEnabled(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setPasswordEnabled",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setPasswordEnabled'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_isPasswordEnabled(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_isPasswordEnabled'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_isPasswordEnabled'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->isPasswordEnabled();
-        tolua_pushboolean(tolua_S,(bool)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:isPasswordEnabled",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_isPasswordEnabled'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setPasswordStyleText(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setPasswordStyleText'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        std::string_view arg0;
-
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "axui.TextField:setPasswordStyleText");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setPasswordStyleText'", nullptr);
-            return 0;
-        }
-        obj->setPasswordStyleText(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setPasswordStyleText",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setPasswordStyleText'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getPasswordStyleText(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getPasswordStyleText'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getPasswordStyleText'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getPasswordStyleText();
-        lua_pushlstring(tolua_S,ret.data(),ret.length());
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getPasswordStyleText",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getPasswordStyleText'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getAttachWithIME(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getAttachWithIME'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getAttachWithIME'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getAttachWithIME();
-        tolua_pushboolean(tolua_S,(bool)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getAttachWithIME",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getAttachWithIME'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setAttachWithIME(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setAttachWithIME'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setAttachWithIME");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setAttachWithIME'", nullptr);
-            return 0;
-        }
-        obj->setAttachWithIME(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setAttachWithIME",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setAttachWithIME'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getDetachWithIME(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getDetachWithIME'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getDetachWithIME'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getDetachWithIME();
-        tolua_pushboolean(tolua_S,(bool)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getDetachWithIME",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getDetachWithIME'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setDetachWithIME(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setDetachWithIME'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setDetachWithIME");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setDetachWithIME'", nullptr);
-            return 0;
-        }
-        obj->setDetachWithIME(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setDetachWithIME",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setDetachWithIME'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getInsertText(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getInsertText'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getInsertText'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getInsertText();
-        tolua_pushboolean(tolua_S,(bool)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getInsertText",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getInsertText'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setInsertText(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setInsertText'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setInsertText");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setInsertText'", nullptr);
-            return 0;
-        }
-        obj->setInsertText(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setInsertText",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setInsertText'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getDeleteBackward(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getDeleteBackward'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getDeleteBackward'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getDeleteBackward();
-        tolua_pushboolean(tolua_S,(bool)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getDeleteBackward",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getDeleteBackward'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setDeleteBackward(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setDeleteBackward'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setDeleteBackward");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setDeleteBackward'", nullptr);
-            return 0;
-        }
-        obj->setDeleteBackward(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setDeleteBackward",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setDeleteBackward'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_addEventListener(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_addEventListener'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        std::function<void (ax::Object *, ax::ui::TextField::EventType)> arg0;
-
-        do {
-        	// Lambda binding for lua is not supported.
-            assert(false);
-        } while(0)
-        ;
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_addEventListener'", nullptr);
-            return 0;
-        }
-        obj->addEventListener(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:addEventListener",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_addEventListener'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getAutoRenderSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getAutoRenderSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getAutoRenderSize'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getAutoRenderSize();
-        vec2_to_luaval(tolua_S, ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getAutoRenderSize",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getAutoRenderSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_attachWithIME(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_attachWithIME'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_attachWithIME'", nullptr);
-            return 0;
-        }
-        obj->attachWithIME();
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:attachWithIME",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_attachWithIME'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_detachWithIME(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_detachWithIME'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_detachWithIME'", nullptr);
-            return 0;
-        }
-        obj->detachWithIME();
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:detachWithIME",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_detachWithIME'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setTextAreaSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setTextAreaSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        ax::Vec2 arg0;
-
-        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.TextField:setTextAreaSize");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setTextAreaSize'", nullptr);
-            return 0;
-        }
-        obj->setTextAreaSize(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setTextAreaSize",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setTextAreaSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setTextHorizontalAlignment(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setTextHorizontalAlignment'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        ax::TextHAlignment arg0;
-
-        ok &= luaval_to_int(tolua_S, 2, &arg0, "axui.TextField:setTextHorizontalAlignment");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setTextHorizontalAlignment'", nullptr);
-            return 0;
-        }
-        obj->setTextHorizontalAlignment(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setTextHorizontalAlignment",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setTextHorizontalAlignment'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getTextHorizontalAlignment(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getTextHorizontalAlignment'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getTextHorizontalAlignment'", nullptr);
-            return 0;
-        }
-        int ret = (int)obj->getTextHorizontalAlignment();
-        tolua_pushnumber(tolua_S,(lua_Number)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getTextHorizontalAlignment",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getTextHorizontalAlignment'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setTextVerticalAlignment(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setTextVerticalAlignment'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        ax::TextVAlignment arg0;
-
-        ok &= luaval_to_int(tolua_S, 2, &arg0, "axui.TextField:setTextVerticalAlignment");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setTextVerticalAlignment'", nullptr);
-            return 0;
-        }
-        obj->setTextVerticalAlignment(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setTextVerticalAlignment",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setTextVerticalAlignment'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_getTextVerticalAlignment(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_getTextVerticalAlignment'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_getTextVerticalAlignment'", nullptr);
-            return 0;
-        }
-        int ret = (int)obj->getTextVerticalAlignment();
-        tolua_pushnumber(tolua_S,(lua_Number)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:getTextVerticalAlignment",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_getTextVerticalAlignment'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setCursorEnabled(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setCursorEnabled'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        bool arg0;
-
-        ok &= luaval_to_boolean(tolua_S, 2, &arg0, "axui.TextField:setCursorEnabled");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setCursorEnabled'", nullptr);
-            return 0;
-        }
-        obj->setCursorEnabled(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setCursorEnabled",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setCursorEnabled'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setCursorChar(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setCursorChar'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        int32_t arg0;
-
-        ok &= luaval_to_int(tolua_S, 2, &arg0, "axui.TextField:setCursorChar");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setCursorChar'", nullptr);
-            return 0;
-        }
-        obj->setCursorChar(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setCursorChar",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setCursorChar'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_setCursorFromPoint(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::TextField*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextField_setCursorFromPoint'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 2)
-    {
-        ax::Vec2 arg0;
-        const ax::Camera* arg1;
-
-        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.TextField:setCursorFromPoint");
-
-        ok &= luaval_to_object<const ax::Camera>(tolua_S, 3, "ax.Camera",&arg1, "axui.TextField:setCursorFromPoint");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_setCursorFromPoint'", nullptr);
-            return 0;
-        }
-        obj->setCursorFromPoint(arg0, arg1);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:setCursorFromPoint",argc, 2);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_setCursorFromPoint'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_TextField_createInstance(lua_State* tolua_S)
-{
-    int argc = 0;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertable(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    argc = lua_gettop(tolua_S) - 1;
-
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_createInstance'", nullptr);
-            return 0;
-        }
-        auto&& ret = ax::ui::TextField::createInstance();
-        object_to_luaval<ax::Object>(tolua_S, "ax.Object",(ax::Object*)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "axui.TextField:createInstance",argc, 0);
-    return 0;
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_createInstance'.",&tolua_err);
-#endif
-    return 0;
-}
-int lua_ax_ui_TextField_create(lua_State* tolua_S)
-{
-    int argc = 0;
-    bool ok  = true;
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertable(tolua_S,1,"axui.TextField",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-
-    do {
-        if (argc == 3)
-        {
-            std::string_view arg0;
-            ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "axui.TextField:create");
-            if (!ok) { break; }
-            std::string_view arg1;
-            ok &= luaval_to_std_string_view(tolua_S, 3,&arg1, "axui.TextField:create");
-            if (!ok) { break; }
-            int arg2;
-            ok &= luaval_to_int(tolua_S, 4, &arg2, "axui.TextField:create");
-            if (!ok) { break; }
-            ax::ui::TextField* ret = ax::ui::TextField::create(arg0, arg1, arg2);
-            object_to_luaval<ax::ui::TextField>(tolua_S, "axui.TextField",(ax::ui::TextField*)ret);
-            return 1;
-        }
-    } while (0);
-    ok  = true;
-    do {
-        if (argc == 0)
-        {
-            ax::ui::TextField* ret = ax::ui::TextField::create();
-            object_to_luaval<ax::ui::TextField>(tolua_S, "axui.TextField",(ax::ui::TextField*)ret);
-            return 1;
-        }
-    } while (0);
-    ok  = true;
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d", "axui.TextField:create",argc, 0);
-    return 0;
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_create'.",&tolua_err);
-#endif
-    return 0;
-}
-int lua_ax_ui_TextField_constructor(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::TextField* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextField_constructor'", nullptr);
-            return 0;
-        }
-        obj = new ax::ui::TextField();
-        obj->autorelease();
-        int ID =  (int)obj->_ID ;
-        int* luaID =  &obj->_luaID ;
-        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)obj,"axui.TextField");
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextField:TextField",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextField_constructor'.",&tolua_err);
-#endif
-
-    return 0;
-}
-
-static int lua_ax_ui_TextField_finalize(lua_State* tolua_S)
-{
-    AXLOGV("luabindings: finalizing LUA object (TextField)");
-    return 0;
-}
-
-int lua_register_ax_ui_TextField(lua_State* tolua_S)
-{
-    tolua_usertype(tolua_S,"axui.TextField");
-    tolua_cclass(tolua_S,"TextField","axui.TextField","axui.Widget",nullptr);
-
-    tolua_beginmodule(tolua_S,"TextField");
-        tolua_function(tolua_S,"new",lua_ax_ui_TextField_constructor);
-        tolua_function(tolua_S,"setTouchSize",lua_ax_ui_TextField_setTouchSize);
-        tolua_function(tolua_S,"getTouchSize",lua_ax_ui_TextField_getTouchSize);
-        tolua_function(tolua_S,"setTouchAreaEnabled",lua_ax_ui_TextField_setTouchAreaEnabled);
-        tolua_function(tolua_S,"setPlaceHolder",lua_ax_ui_TextField_setPlaceHolder);
-        tolua_function(tolua_S,"getPlaceHolder",lua_ax_ui_TextField_getPlaceHolder);
-        tolua_function(tolua_S,"getPlaceHolderColor",lua_ax_ui_TextField_getPlaceHolderColor);
-        tolua_function(tolua_S,"setPlaceHolderColor",lua_ax_ui_TextField_setPlaceHolderColor);
-        tolua_function(tolua_S,"getTextColor",lua_ax_ui_TextField_getTextColor);
-        tolua_function(tolua_S,"setTextColor",lua_ax_ui_TextField_setTextColor);
-        tolua_function(tolua_S,"setFontSize",lua_ax_ui_TextField_setFontSize);
-        tolua_function(tolua_S,"getFontSize",lua_ax_ui_TextField_getFontSize);
-        tolua_function(tolua_S,"setFontName",lua_ax_ui_TextField_setFontName);
-        tolua_function(tolua_S,"getFontName",lua_ax_ui_TextField_getFontName);
-        tolua_function(tolua_S,"didNotSelectSelf",lua_ax_ui_TextField_didNotSelectSelf);
-        tolua_function(tolua_S,"setString",lua_ax_ui_TextField_setString);
-        tolua_function(tolua_S,"getString",lua_ax_ui_TextField_getString);
-        tolua_function(tolua_S,"setMaxLengthEnabled",lua_ax_ui_TextField_setMaxLengthEnabled);
-        tolua_function(tolua_S,"isMaxLengthEnabled",lua_ax_ui_TextField_isMaxLengthEnabled);
-        tolua_function(tolua_S,"setMaxLength",lua_ax_ui_TextField_setMaxLength);
-        tolua_function(tolua_S,"getMaxLength",lua_ax_ui_TextField_getMaxLength);
-        tolua_function(tolua_S,"getStringLength",lua_ax_ui_TextField_getStringLength);
-        tolua_function(tolua_S,"setPasswordEnabled",lua_ax_ui_TextField_setPasswordEnabled);
-        tolua_function(tolua_S,"isPasswordEnabled",lua_ax_ui_TextField_isPasswordEnabled);
-        tolua_function(tolua_S,"setPasswordStyleText",lua_ax_ui_TextField_setPasswordStyleText);
-        tolua_function(tolua_S,"getPasswordStyleText",lua_ax_ui_TextField_getPasswordStyleText);
-        tolua_function(tolua_S,"getAttachWithIME",lua_ax_ui_TextField_getAttachWithIME);
-        tolua_function(tolua_S,"setAttachWithIME",lua_ax_ui_TextField_setAttachWithIME);
-        tolua_function(tolua_S,"getDetachWithIME",lua_ax_ui_TextField_getDetachWithIME);
-        tolua_function(tolua_S,"setDetachWithIME",lua_ax_ui_TextField_setDetachWithIME);
-        tolua_function(tolua_S,"getInsertText",lua_ax_ui_TextField_getInsertText);
-        tolua_function(tolua_S,"setInsertText",lua_ax_ui_TextField_setInsertText);
-        tolua_function(tolua_S,"getDeleteBackward",lua_ax_ui_TextField_getDeleteBackward);
-        tolua_function(tolua_S,"setDeleteBackward",lua_ax_ui_TextField_setDeleteBackward);
-        tolua_function(tolua_S,"addEventListener",lua_ax_ui_TextField_addEventListener);
-        tolua_function(tolua_S,"getAutoRenderSize",lua_ax_ui_TextField_getAutoRenderSize);
-        tolua_function(tolua_S,"attachWithIME",lua_ax_ui_TextField_attachWithIME);
-        tolua_function(tolua_S,"detachWithIME",lua_ax_ui_TextField_detachWithIME);
-        tolua_function(tolua_S,"setTextAreaSize",lua_ax_ui_TextField_setTextAreaSize);
-        tolua_function(tolua_S,"setTextHorizontalAlignment",lua_ax_ui_TextField_setTextHorizontalAlignment);
-        tolua_function(tolua_S,"getTextHorizontalAlignment",lua_ax_ui_TextField_getTextHorizontalAlignment);
-        tolua_function(tolua_S,"setTextVerticalAlignment",lua_ax_ui_TextField_setTextVerticalAlignment);
-        tolua_function(tolua_S,"getTextVerticalAlignment",lua_ax_ui_TextField_getTextVerticalAlignment);
-        tolua_function(tolua_S,"setCursorEnabled",lua_ax_ui_TextField_setCursorEnabled);
-        tolua_function(tolua_S,"setCursorChar",lua_ax_ui_TextField_setCursorChar);
-        tolua_function(tolua_S,"setCursorFromPoint",lua_ax_ui_TextField_setCursorFromPoint);
-        tolua_function(tolua_S,"createInstance", lua_ax_ui_TextField_createInstance);
-        tolua_function(tolua_S,"create", lua_ax_ui_TextField_create);
-    tolua_endmodule(tolua_S);
-    auto typeName = typeid(ax::ui::TextField).name(); // rtti is literal storage
-    g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "axui.TextField";
-    g_typeCast[typeName] = "axui.TextField";
     return 1;
 }
 
@@ -24745,7 +22625,7 @@ int lua_ax_ui_TextBMFont_getString(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_ui_TextBMFont_getStringLength(lua_State* tolua_S)
+int lua_ax_ui_TextBMFont_getCharCount(lua_State* tolua_S)
 {
     int argc = 0;
     ax::ui::TextBMFont* obj = nullptr;
@@ -24765,7 +22645,7 @@ int lua_ax_ui_TextBMFont_getStringLength(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextBMFont_getStringLength'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextBMFont_getCharCount'", nullptr);
         return 0;
     }
 #endif
@@ -24775,19 +22655,69 @@ int lua_ax_ui_TextBMFont_getStringLength(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextBMFont_getStringLength'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextBMFont_getCharCount'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getStringLength();
+        auto&& ret = obj->getCharCount();
         tolua_pushnumber(tolua_S,(lua_Number)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextBMFont:getStringLength",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextBMFont:getCharCount",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextBMFont_getStringLength'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextBMFont_getCharCount'.",&tolua_err);
+#endif
+
+    return 0;
+}
+int lua_ax_ui_TextBMFont_resolvePreferredSize(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::ui::TextBMFont* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"axui.TextBMFont",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::ui::TextBMFont*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_TextBMFont_resolvePreferredSize'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 1)
+    {
+        ax::Vec2 arg0;
+
+        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.TextBMFont:resolvePreferredSize");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_TextBMFont_resolvePreferredSize'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->resolvePreferredSize(arg0);
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.TextBMFont:resolvePreferredSize",argc, 1);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_TextBMFont_resolvePreferredSize'.",&tolua_err);
 #endif
 
     return 0;
@@ -25019,7 +22949,8 @@ int lua_register_ax_ui_TextBMFont(lua_State* tolua_S)
         tolua_function(tolua_S,"setFntFile",lua_ax_ui_TextBMFont_setFntFile);
         tolua_function(tolua_S,"setString",lua_ax_ui_TextBMFont_setString);
         tolua_function(tolua_S,"getString",lua_ax_ui_TextBMFont_getString);
-        tolua_function(tolua_S,"getStringLength",lua_ax_ui_TextBMFont_getStringLength);
+        tolua_function(tolua_S,"getCharCount",lua_ax_ui_TextBMFont_getCharCount);
+        tolua_function(tolua_S,"resolvePreferredSize",lua_ax_ui_TextBMFont_resolvePreferredSize);
         tolua_function(tolua_S,"getRenderFile",lua_ax_ui_TextBMFont_getRenderFile);
         tolua_function(tolua_S,"resetRender",lua_ax_ui_TextBMFont_resetRender);
         tolua_function(tolua_S,"createInstance", lua_ax_ui_TextBMFont_createInstance);
@@ -26921,7 +24852,7 @@ int lua_ax_ui_Helper_restrictCapInsetRect(lua_State* tolua_S)
 #endif
     return 0;
 }
-int lua_ax_ui_Helper_convertBoundingBoxToScreen(lua_State* tolua_S)
+int lua_ax_ui_Helper_getNodeNativeWindowRect(lua_State* tolua_S)
 {
     int argc = 0;
     bool ok  = true;
@@ -26939,21 +24870,21 @@ int lua_ax_ui_Helper_convertBoundingBoxToScreen(lua_State* tolua_S)
     if (argc == 1)
     {
         ax::Node* arg0;
-        ok &= luaval_to_object<ax::Node>(tolua_S, 2, "ax.Node",&arg0, "axui.Helper:convertBoundingBoxToScreen");
+        ok &= luaval_to_object<ax::Node>(tolua_S, 2, "ax.Node",&arg0, "axui.Helper:getNodeNativeWindowRect");
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Helper_convertBoundingBoxToScreen'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Helper_getNodeNativeWindowRect'", nullptr);
             return 0;
         }
-        auto&& ret = ax::ui::Helper::convertBoundingBoxToScreen(arg0);
+        auto&& ret = ax::ui::Helper::getNodeNativeWindowRect(arg0);
         rect_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "axui.Helper:convertBoundingBoxToScreen",argc, 1);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "axui.Helper:getNodeNativeWindowRect",argc, 1);
     return 0;
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Helper_convertBoundingBoxToScreen'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Helper_getNodeNativeWindowRect'.",&tolua_err);
 #endif
     return 0;
 }
@@ -26975,7 +24906,7 @@ int lua_register_ax_ui_Helper(lua_State* tolua_S)
         tolua_function(tolua_S,"doLayout", lua_ax_ui_Helper_doLayout);
         tolua_function(tolua_S,"changeLayoutSystemActiveState", lua_ax_ui_Helper_changeLayoutSystemActiveState);
         tolua_function(tolua_S,"restrictCapInsetRect", lua_ax_ui_Helper_restrictCapInsetRect);
-        tolua_function(tolua_S,"convertBoundingBoxToScreen", lua_ax_ui_Helper_convertBoundingBoxToScreen);
+        tolua_function(tolua_S,"getNodeNativeWindowRect", lua_ax_ui_Helper_getNodeNativeWindowRect);
     tolua_endmodule(tolua_S);
     auto typeName = typeid(ax::ui::Helper).name(); // rtti is literal storage
     g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "axui.Helper";
@@ -32629,103 +30560,6 @@ int lua_ax_ui_Scale9Sprite_getOriginalSize(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_ui_Scale9Sprite_setPreferredSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::Scale9Sprite* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.Scale9Sprite",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::Scale9Sprite*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Scale9Sprite_setPreferredSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 1)
-    {
-        ax::Vec2 arg0;
-
-        ok &= luaval_to_vec2(tolua_S, 2, &arg0, "axui.Scale9Sprite:setPreferredSize");
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Scale9Sprite_setPreferredSize'", nullptr);
-            return 0;
-        }
-        obj->setPreferredSize(arg0);
-        lua_settop(tolua_S, 1);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Scale9Sprite:setPreferredSize",argc, 1);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Scale9Sprite_setPreferredSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
-int lua_ax_ui_Scale9Sprite_getPreferredSize(lua_State* tolua_S)
-{
-    int argc = 0;
-    ax::ui::Scale9Sprite* obj = nullptr;
-    bool ok  = true;
-
-#if _AX_DEBUG >= 1
-    tolua_Error tolua_err;
-#endif
-
-
-#if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"axui.Scale9Sprite",0,&tolua_err)) goto tolua_lerror;
-#endif
-
-    obj = (ax::ui::Scale9Sprite*)tolua_tousertype(tolua_S,1,0);
-
-#if _AX_DEBUG >= 1
-    if (!obj)
-    {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_ui_Scale9Sprite_getPreferredSize'", nullptr);
-        return 0;
-    }
-#endif
-
-    argc = lua_gettop(tolua_S)-1;
-    if (argc == 0)
-    {
-        if(!ok)
-        {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_ui_Scale9Sprite_getPreferredSize'", nullptr);
-            return 0;
-        }
-        auto&& ret = obj->getPreferredSize();
-        vec2_to_luaval(tolua_S, ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "axui.Scale9Sprite:getPreferredSize",argc, 0);
-    return 0;
-
-#if _AX_DEBUG >= 1
-    tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_ui_Scale9Sprite_getPreferredSize'.",&tolua_err);
-#endif
-
-    return 0;
-}
 int lua_ax_ui_Scale9Sprite_setInsetLeft(lua_State* tolua_S)
 {
     int argc = 0;
@@ -33798,8 +31632,6 @@ int lua_register_ax_ui_Scale9Sprite(lua_State* tolua_S)
         tolua_function(tolua_S,"setState",lua_ax_ui_Scale9Sprite_setState);
         tolua_function(tolua_S,"getState",lua_ax_ui_Scale9Sprite_getState);
         tolua_function(tolua_S,"getOriginalSize",lua_ax_ui_Scale9Sprite_getOriginalSize);
-        tolua_function(tolua_S,"setPreferredSize",lua_ax_ui_Scale9Sprite_setPreferredSize);
-        tolua_function(tolua_S,"getPreferredSize",lua_ax_ui_Scale9Sprite_getPreferredSize);
         tolua_function(tolua_S,"setInsetLeft",lua_ax_ui_Scale9Sprite_setInsetLeft);
         tolua_function(tolua_S,"getInsetLeft",lua_ax_ui_Scale9Sprite_getInsetLeft);
         tolua_function(tolua_S,"setInsetTop",lua_ax_ui_Scale9Sprite_setInsetTop);
@@ -41018,7 +38850,6 @@ TOLUA_API int register_all_ax_ui(lua_State* tolua_S)
     lua_register_ax_ui_ScrollView(tolua_S);
     lua_register_ax_ui_ListView(tolua_S);
     lua_register_ax_ui_Slider(tolua_S);
-    lua_register_ax_ui_TextField(tolua_S);
     lua_register_ax_ui_TextBMFont(tolua_S);
     lua_register_ax_ui_PageView(tolua_S);
     lua_register_ax_ui_Helper(tolua_S);

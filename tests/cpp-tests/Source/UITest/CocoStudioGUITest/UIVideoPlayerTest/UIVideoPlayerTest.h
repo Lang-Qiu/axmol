@@ -50,9 +50,9 @@ public:
     void menuHintCallback(ax::Object* sender);
     void menuLoopCallback(ax::Object* sender);
 
-    void sliderCallback(ax::Object* sender, ax::ui::Slider::EventType eventType);
+    void sliderCallback(ax::Object* sender, ax::ui::WidgetEvent eventType);
 
-    void videoEventCallback(ax::Object* sender, ax::ui::VideoPlayer::EventType eventType);
+    void videoEventCallback(ax::Object* sender, ax::ui::WidgetEvent eventType);
 
     void onEnter() override;
     void onExit() override;

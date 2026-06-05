@@ -348,14 +348,14 @@ int LuaEngine::handleKeypadEvent(void* data)
     if (0 == handler)
         return 0;
 
-    EventKeyboard::KeyCode action = keypadScriptData->actionType;
+    KeyboardEvent::KeyCode action = keypadScriptData->actionType;
 
     switch (action)
     {
-    case EventKeyboard::KeyCode::KEY_ESCAPE:
+    case KeyboardEvent::KeyCode::KEY_ESCAPE:
         _stack->pushString("backClicked");
         break;
-    case EventKeyboard::KeyCode::KEY_MENU:
+    case KeyboardEvent::KeyCode::KEY_MENU:
         _stack->pushString("menuClicked");
         break;
     default:
@@ -459,7 +459,7 @@ int LuaEngine::handleTouchEvent(void* data)
     Touch* touch = touchScriptData->touch;
     if (nullptr != touch)
     {
-        const ax::Vec2 pt = Director::getInstance()->screenToWorld(touch->getLocationInView());
+        const ax::Vec2 pt = Director::getInstance()->screenToWorld(touch->getScreenLocation());
         _stack->pushFloat(pt.x);
         _stack->pushFloat(pt.y);
         ret = _stack->executeFunctionByHandler(handler, 3);
@@ -513,7 +513,7 @@ int LuaEngine::handleTouchesEvent(void* data)
     int i = 1;
     for (auto& touch : touchesScriptData->touches)
     {
-        ax::Vec2 pt = pDirector->screenToWorld(touch->getLocationInView());
+        ax::Vec2 pt = pDirector->screenToWorld(touch->getScreenLocation());
         lua_pushnumber(L, pt.x);
         lua_rawseti(L, -2, i++);
         lua_pushnumber(L, pt.y);

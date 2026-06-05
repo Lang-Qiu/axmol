@@ -620,10 +620,10 @@ bool LabelFNTMultiLineAlignment::init()
         return false;
     }
 
-    auto listener            = EventListenerTouchAllAtOnce::create();
-    listener->onTouchesBegan = AX_CALLBACK_2(LabelFNTMultiLineAlignment::onTouchesBegan, this);
-    listener->onTouchesMoved = AX_CALLBACK_2(LabelFNTMultiLineAlignment::onTouchesMoved, this);
-    listener->onTouchesEnded = AX_CALLBACK_2(LabelFNTMultiLineAlignment::onTouchesEnded, this);
+    auto listener            = PointerEventListener::create();
+    listener->onPointerDown = AX_CALLBACK_1(LabelFNTMultiLineAlignment::onPointerDown, this);
+    listener->onPointerMove = AX_CALLBACK_1(LabelFNTMultiLineAlignment::onPointerMove, this);
+    listener->onPointerUp = AX_CALLBACK_1(LabelFNTMultiLineAlignment::onPointerUp, this);
 
     _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
     // ask director the the window size
@@ -783,19 +783,22 @@ void LabelFNTMultiLineAlignment::alignmentChanged(ax::Object* sender)
     this->snapArrowsToEdge();
 }
 
-void LabelFNTMultiLineAlignment::onTouchesBegan(const std::vector<Touch*>& touches, ax::Event* event)
+bool LabelFNTMultiLineAlignment::onPointerDown(ax::PointerEvent* event)
 {
-    auto touch    = touches[0];
-    auto location = touch->getLocationInView();
+    auto location = event->getScreenLocation();
 
     if (this->_arrows->getBoundingBox().containsPoint(location))
     {
         _drag = true;
         this->_arrowsBar->setVisible(true);
+
+        return true;
     }
+
+    return false;
 }
 
-void LabelFNTMultiLineAlignment::onTouchesEnded(const std::vector<Touch*>& touches, ax::Event* event)
+void LabelFNTMultiLineAlignment::onPointerUp(ax::PointerEvent* event)
 {
     _drag = false;
     this->snapArrowsToEdge();
@@ -803,15 +806,13 @@ void LabelFNTMultiLineAlignment::onTouchesEnded(const std::vector<Touch*>& touch
     this->_arrowsBar->setVisible(false);
 }
 
-void LabelFNTMultiLineAlignment::onTouchesMoved(const std::vector<Touch*>& touches, ax::Event* event)
+bool LabelFNTMultiLineAlignment::onPointerMove(ax::PointerEvent* event)
 {
     if (!_drag)
-    {
-        return;
-    }
+        return false;
 
-    auto touch    = touches[0];
-    auto location = touch->getLocationInView();
+    auto touch    = event;
+    auto location = touch->getScreenLocation();
 
     auto canvasSize = Director::getInstance()->getCanvasSize();
 
@@ -821,6 +822,8 @@ void LabelFNTMultiLineAlignment::onTouchesMoved(const std::vector<Touch*>& touch
     float labelWidth = fabs(this->_arrows->getPosition().x - this->_label->getPosition().x) * 2;
 
     this->_label->setMaxLineWidth(labelWidth);
+
+    return true;
 }
 
 void LabelFNTMultiLineAlignment::snapArrowsToEdge()
@@ -1405,8 +1408,8 @@ LabelTTFSDF::LabelTTFSDF()
     _labelSDF->setTTFConfig(config);
 
     initToggleLabel("enableItalics", Vec2(size.width * 0.15, size.height * 0.25),
-                    [=, this](Object* obj, ax::ui::CheckBox::EventType type) {
-        if (type == ax::ui::CheckBox::EventType::SELECTED)
+                    [=, this](Object* obj, ax::ui::WidgetEvent type) {
+        if (type == ax::ui::WidgetEvent::Selected)
         {
             _labelSDF->enableItalics();
             _labelNormal->enableItalics();
@@ -1418,8 +1421,8 @@ LabelTTFSDF::LabelTTFSDF()
         }
     });
     initToggleLabel("enableShadow", Vec2(size.width * 0.15, size.height * 0.35),
-                    [=, this](Object* obj, ax::ui::CheckBox::EventType type) {
-        if (type == ax::ui::CheckBox::EventType::SELECTED)
+                    [=, this](Object* obj, ax::ui::WidgetEvent type) {
+        if (type == ax::ui::WidgetEvent::Selected)
         {
             _labelSDF->enableShadow(Color32::YELLOW, Vec2(-1, -1));
             _labelNormal->enableShadow(Color32::YELLOW, Vec2(-1, -1));
@@ -1431,8 +1434,8 @@ LabelTTFSDF::LabelTTFSDF()
         }
     });
     initToggleLabel("enableBold", Vec2(size.width * 0.15, size.height * 0.45),
-                    [=, this](Object* obj, ax::ui::CheckBox::EventType type) {
-        if (type == ax::ui::CheckBox::EventType::SELECTED)
+                    [=, this](Object* obj, ax::ui::WidgetEvent type) {
+        if (type == ax::ui::WidgetEvent::Selected)
         {
             _labelSDF->enableBold();
             _labelNormal->enableBold();
@@ -1445,7 +1448,7 @@ LabelTTFSDF::LabelTTFSDF()
     });
 
     initSlider("Size", Vec2(size.width * 0.5, size.height * 0.20),
-               [=, this](Object* obj, ax::ui::Slider::EventType type) {
+               [=, this](Object* obj, ax::ui::WidgetEvent type) {
         Slider* slider   = (Slider*)obj;
         float size       = 20 + slider->getPercent() / 5.f;
         TTFConfig config = _labelSDF->getTTFConfig();
@@ -1456,14 +1459,14 @@ LabelTTFSDF::LabelTTFSDF()
         _labelNormal->setTTFConfig(config);
     });
     initSlider("Scale", Vec2(size.width * 0.5, size.height * 0.25),
-               [=, this](Object* obj, ax::ui::Slider::EventType type) {
+               [=, this](Object* obj, ax::ui::WidgetEvent type) {
         Slider* slider = (Slider*)obj;
         float scale    = 1 + slider->getPercent() / 50.f;
         _labelSDF->setScale(scale);
         _labelNormal->setScale(scale);
     });
     _sliderOutline = initSlider("Outline", Vec2(size.width * 0.5, size.height * 0.30),
-                                [=, this](Object* obj, ui::Slider::EventType type) {
+                                [=, this](Object* obj, ui::WidgetEvent type) {
         Slider* slider = (Slider*)obj;
         float size     = 1 + slider->getPercent() / 10.0f;
         if (!slider->isEnabled())
@@ -1475,7 +1478,7 @@ LabelTTFSDF::LabelTTFSDF()
     _sliderOutline->setOpacity(100);
 
     _sliderGlow = initSlider("Glow", Vec2(size.width * 0.5, size.height * 0.35),
-                             [=, this](Object* obj, ui::Slider::EventType type) {
+                             [=, this](Object* obj, ui::WidgetEvent type) {
         Slider* slider = (Slider*)obj;
         float size     = 1 + slider->getPercent() / 10.0f;
         if (!slider->isEnabled())
@@ -1489,7 +1492,7 @@ LabelTTFSDF::LabelTTFSDF()
 }
 ui::Slider* LabelTTFSDF::initSlider(std::string content,
                                     Vec2 pos,
-                                    std::function<void(Object*, ui::Slider::EventType)> callback)
+                                    std::function<void(Object*, ui::WidgetEvent)> callback)
 {
 
     auto slider2 = ui::Slider::create();
@@ -1543,14 +1546,14 @@ void LabelTTFSDF::initToggleCheckboxes()
         this->addChild(label);
     }
 }
-void LabelTTFSDF::onChangedRadioButtonSelect(RadioButton* radioButton, RadioButton::EventType type)
+void LabelTTFSDF::onChangedRadioButtonSelect(Object* sender, WidgetEvent ev)
 {
-    if (radioButton == nullptr)
+    if (!sender)
     {
         return;
     }
 
-    if (type != RadioButton::EventType::SELECTED)
+    if (ev != WidgetEvent::Selected)
         return;
     _labelNormal->disableEffect(LabelEffect::OUTLINE);
     _labelNormal->disableEffect(LabelEffect::GLOW);
@@ -1563,7 +1566,7 @@ void LabelTTFSDF::onChangedRadioButtonSelect(RadioButton* radioButton, RadioButt
     _sliderGlow->setEnabled(false);
     _sliderGlow->setOpacity(100);
     _sliderGlow->setPercent(0);
-    switch (radioButton->getTag())
+    switch (static_cast<RadioButton*>(sender)->getTag())
     {
     case 0:
 
@@ -1586,7 +1589,7 @@ void LabelTTFSDF::onChangedRadioButtonSelect(RadioButton* radioButton, RadioButt
 }
 void LabelTTFSDF::initToggleLabel(std::string content,
                                   ax::Vec2 pos,
-                                  std::function<void(Object*, ax::ui::CheckBox::EventType)> callback)
+                                  std::function<void(Object*, ax::ui::WidgetEvent)> callback)
 {
     auto label = Label::createWithSystemFont(content + ":", "Arial", 10);
     label->setColor(Color32::WHITE);
@@ -1736,9 +1739,9 @@ void LabelShadowTest::onEnter()
     addChild(shadowLabelBMFont);
 }
 
-void LabelShadowTest::sliderEvent(Object* pSender, ui::Slider::EventType type)
+void LabelShadowTest::sliderEvent(Object* pSender, ui::WidgetEvent ev)
 {
-    if (type == Slider::EventType::ON_PERCENTAGE_CHANGED)
+    if (ev == WidgetEvent::SliderPercentChanged)
     {
         Slider* slider  = (Slider*)this->getChildByTag(1);
         Slider* slider2 = (Slider*)this->getChildByTag(2);
@@ -2045,7 +2048,7 @@ LabelIssue4428Test::LabelIssue4428Test()
     label->setAnchorPoint(Vec2::ANCHOR_BOTTOM_LEFT);
     addChild(label);
 
-    int len = label->getStringLength();
+    int len = label->getCharCount();
     for (int i = 0; i < len; ++i)
     {
         auto sprite = label->getLetter(i);
@@ -2109,9 +2112,9 @@ LabelLineHeightTest::LabelLineHeightTest()
     addChild(slider);
 }
 
-void LabelLineHeightTest::sliderEvent(Object* sender, ui::Slider::EventType type)
+void LabelLineHeightTest::sliderEvent(Object* sender, ui::WidgetEvent type)
 {
-    if (type == Slider::EventType::ON_PERCENTAGE_CHANGED)
+    if (type == WidgetEvent::SliderPercentChanged)
     {
         Slider* slider = (Slider*)sender;
         label->setLineHeight(slider->getPercent());
@@ -2153,9 +2156,9 @@ LabelAdditionalKerningTest::LabelAdditionalKerningTest()
     addChild(slider);
 }
 
-void LabelAdditionalKerningTest::sliderEvent(Object* sender, ui::Slider::EventType type)
+void LabelAdditionalKerningTest::sliderEvent(Object* sender, ui::WidgetEvent type)
 {
-    if (type == Slider::EventType::ON_PERCENTAGE_CHANGED)
+    if (type == WidgetEvent::SliderPercentChanged)
     {
         Slider* slider = (Slider*)sender;
         label->setAdditionalKerning(slider->getPercent());
@@ -2336,7 +2339,7 @@ LabelIssue11576Test::LabelIssue11576Test()
     auto center = VisibleRect::center();
 
     auto label = Label::createWithTTF("abcdefg", "fonts/arial.ttf", 24);
-    for (int index = 0; index < label->getStringLength(); ++index)
+    for (int index = 0; index < label->getCharCount(); ++index)
     {
         label->getLetter(index);
     }
@@ -2615,8 +2618,8 @@ void LabelLayoutBaseTest::initWrapOption(const ax::Size& size)
     checkBox->setSelected(true);
     checkBox->setName("toggleWrap");
 
-    checkBox->addEventListener([this](Object* /*sender*/, CheckBox::EventType event) {
-        if (event == CheckBox::EventType::SELECTED)
+    checkBox->addEventListener([this](Object* /*sender*/, WidgetEvent event) {
+        if (event == WidgetEvent::Selected)
         {
             _label->enableWrap(true);
         }
@@ -2646,10 +2649,10 @@ void LabelLayoutBaseTest::initToggleLabelTypeOption(const ax::Size& size)
 
     auto stepper = (ControlStepper*)this->getChildByName("stepper");
 
-    checkBox->addEventListener([this, stepper](Object* /*sender*/, CheckBox::EventType event) {
+    checkBox->addEventListener([this, stepper](Object* /*sender*/, WidgetEvent event) {
         float fontSize = stepper->getValue();
 
-        if (event == CheckBox::EventType::SELECTED)
+        if (event == WidgetEvent::Selected)
         {
             _labelType         = 0;
             auto ttfConfig     = _label->getTTFConfig();
@@ -2758,7 +2761,7 @@ void LabelLayoutBaseTest::initSliders(const ax::Size& size)
 
     auto canvasSize = Director::getInstance()->getVisibleSize();
 
-    slider->addEventListener([this, slider, canvasSize, slider1Label](Object* /*sender*/, Slider::EventType event) {
+    slider->addEventListener([this, slider, canvasSize, slider1Label](Object* /*sender*/, WidgetEvent event) {
         float percent     = slider->getPercent();
         auto labelSize    = _label->getContentSize();
         auto drawNodeSize = Size(percent / 100.0 * canvasSize.width, labelSize.height);
@@ -2777,7 +2780,7 @@ void LabelLayoutBaseTest::initSliders(const ax::Size& size)
         }, 0.0f, "update_font_size");
     });
 
-    slider2->addEventListener([this, slider2, canvasSize, slider2Label](Object* /*sender*/, Slider::EventType event) {
+    slider2->addEventListener([this, slider2, canvasSize, slider2Label](Object* /*sender*/, WidgetEvent event) {
         float percent     = slider2->getPercent();
         auto labelSize    = _label->getContentSize();
         auto drawNodeSize = Size(labelSize.width, percent / 100.0 * canvasSize.height);
@@ -3023,7 +3026,7 @@ LabelResizeTest::LabelResizeTest()
     slider2->setVisible(false);
 
     auto canvasSize = Director::getInstance()->getVisibleSize();
-    slider1->addEventListener([this, slider1, canvasSize](Object* /*sender*/, Slider::EventType event) {
+    slider1->addEventListener([this, slider1, canvasSize](Object* /*sender*/, WidgetEvent event) {
         float percent     = slider1->getPercent();
         auto drawNodeSize = Size(percent / 100.0 * canvasSize.width, _label->getContentSize().height);
         if (drawNodeSize.height <= 0)
@@ -3050,8 +3053,8 @@ LabelResizeTest::LabelResizeTest()
     checkBox->setSelected(false);
     checkBox->setName("LineBreak");
 
-    checkBox->addEventListener([this](Object* /*sender*/, CheckBox::EventType event) {
-        if (event == CheckBox::EventType::SELECTED)
+    checkBox->addEventListener([this](Object* /*sender*/, WidgetEvent event) {
+        if (event == WidgetEvent::Selected)
         {
             _label->setLineBreakWithoutSpace(true);
         }
@@ -3089,7 +3092,7 @@ LabelToggleTypeTest::LabelToggleTypeTest()
     slider2->setVisible(false);
 
     auto canvasSize = Director::getInstance()->getVisibleSize();
-    slider1->addEventListener([this, slider1, canvasSize](Object* /*sender*/, Slider::EventType event) {
+    slider1->addEventListener([this, slider1, canvasSize](Object* /*sender*/, WidgetEvent event) {
         float percent     = slider1->getPercent();
         auto drawNodeSize = Size(percent / 100.0 * canvasSize.width, _label->getContentSize().height);
         if (drawNodeSize.height <= 0)
@@ -3116,8 +3119,8 @@ LabelToggleTypeTest::LabelToggleTypeTest()
     checkBox->setSelected(false);
     checkBox->setName("LineBreak");
 
-    checkBox->addEventListener([this](Object* /*sender*/, CheckBox::EventType event) {
-        if (event == CheckBox::EventType::SELECTED)
+    checkBox->addEventListener([this](Object* /*sender*/, WidgetEvent event) {
+        if (event == WidgetEvent::Selected)
         {
             _label->setLineBreakWithoutSpace(true);
         }
@@ -3175,18 +3178,18 @@ std::string LabelToggleTypeTest::subtitle() const
     return "";
 }
 
-void LabelToggleTypeTest::onChangedRadioButtonSelect(RadioButton* radioButton, RadioButton::EventType type)
+void LabelToggleTypeTest::onChangedRadioButtonSelect(ax::Object* sender, ui::WidgetEvent event)
 {
-    if (radioButton == nullptr)
+    if (sender == nullptr)
     {
         return;
     }
 
-    switch (type)
+    switch (event.kind)
     {
-    case RadioButton::EventType::SELECTED:
+    case WidgetEvent::Selected:
     {
-        switch (radioButton->getTag())
+        switch (static_cast<RadioButton*>(sender)->getTag())
         {
         case 0:
             _label->setOverflow(Label::Overflow::NONE);
@@ -3235,7 +3238,7 @@ LabelSystemFontTest::LabelSystemFontTest()
     auto slider1 = (ui::Slider*)this->getChildByTag(1);
 
     auto canvasSize = Director::getInstance()->getVisibleSize();
-    slider1->addEventListener([this, slider1, canvasSize](Object* /*sender*/, Slider::EventType event) {
+    slider1->addEventListener([this, slider1, canvasSize](Object* /*sender*/, WidgetEvent event) {
         float percent     = slider1->getPercent();
         auto drawNodeSize = Size(percent / 100.0 * canvasSize.width, _label->getContentSize().height);
         if (drawNodeSize.height <= 0)
@@ -3265,8 +3268,8 @@ LabelSystemFontTest::LabelSystemFontTest()
     checkBox->setSelected(false);
     checkBox->setName("LineBreak");
 
-    checkBox->addEventListener([this](Object* /*sender*/, CheckBox::EventType event) {
-        if (event == CheckBox::EventType::SELECTED)
+    checkBox->addEventListener([this](Object* /*sender*/, WidgetEvent event) {
+        if (event == WidgetEvent::Selected)
         {
             _label->setLineBreakWithoutSpace(true);
         }
@@ -3327,16 +3330,16 @@ std::string LabelSystemFontTest::subtitle() const
     return "";
 }
 
-void LabelSystemFontTest::onChangedRadioButtonSelect(RadioButton* radioButton, RadioButton::EventType type)
+void LabelSystemFontTest::onChangedRadioButtonSelect(Object* sender, WidgetEvent event)
 {
-    if (radioButton == nullptr)
+    if (sender == nullptr)
     {
         return;
     }
 
-    switch (type)
-    {
-    case RadioButton::EventType::SELECTED:
+    auto radioButton = static_cast<RadioButton*>(sender);
+
+    if(event == WidgetEvent::Selected)
     {
         switch (radioButton->getTag())
         {
@@ -3355,10 +3358,6 @@ void LabelSystemFontTest::onChangedRadioButtonSelect(RadioButton* radioButton, R
         default:
             break;
         }
-        break;
-    }
-    default:
-        break;
     }
     this->updateDrawNodeSize(_label->getContentSize());
 }
@@ -3423,7 +3422,7 @@ LabelRichText::LabelRichText()
         "Mixing <b>UIRichText</b> with non <i>UIWidget</i> code. For more samples, see the UIRichTextTest.cpp file");
     if (richText2)
     {
-        richText2->ignoreContentAdaptWithSize(false);
+        richText2->setAutoSize(true);
         richText2->setContentSize(Size(400.0f, 400.0f));
         richText2->setPosition(center);
 
@@ -3896,16 +3895,17 @@ std::string LabelLocalizationTest::subtitle() const
     return "Change language selected and see label change";
 }
 
-void LabelLocalizationTest::onChangedRadioButtonSelect(RadioButton* radioButton, RadioButton::EventType type)
+void LabelLocalizationTest::onChangedRadioButtonSelect(Object* sender, WidgetEvent ev)
 {
-    if (radioButton == nullptr)
+    if (!sender)
     {
         return;
     }
 
-    switch (type)
+    auto radioButton = static_cast<ui::RadioButton*>(sender);
+    switch (ev.kind)
     {
-    case RadioButton::EventType::SELECTED:
+    case WidgetEvent::Selected:
     {
         switch (radioButton->getTag())
         {
@@ -4190,7 +4190,7 @@ std::string LabelLetterColorsTest::subtitle() const
 
 void LabelLetterColorsTest::setLetterColors(ax::Label* label, const ax::Color32& color)
 {
-    int n = label->getStringLength();
+    int n = label->getCharCount();
     for (int i = 0; i < n; ++i)
     {
         Sprite* letter = label->getLetter(i);

@@ -118,7 +118,7 @@ bool ScrollView::initWithViewSize(Size size, Node* container /* = nullptr*/)
 
         setTouchEnabled(true);
 
-        _touches.reserve(EventTouch::MAX_TOUCHES);
+        _touches.reserve(4);
 
         _delegate         = nullptr;
         _bounceable       = true;
@@ -188,12 +188,12 @@ void ScrollView::setTouchEnabled(bool enabled)
 
     if (enabled)
     {
-        _touchListener = EventListenerTouchOneByOne::create();
-        _touchListener->setSwallowTouches(true);
-        _touchListener->onTouchBegan     = AX_CALLBACK_2(ScrollView::onTouchBegan, this);
-        _touchListener->onTouchMoved     = AX_CALLBACK_2(ScrollView::onTouchMoved, this);
-        _touchListener->onTouchEnded     = AX_CALLBACK_2(ScrollView::onTouchEnded, this);
-        _touchListener->onTouchCancelled = AX_CALLBACK_2(ScrollView::onTouchCancelled, this);
+        _touchListener = PointerEventListener::create();
+        _touchListener->setSwallowEvents(true);
+        _touchListener->onPointerDown   = AX_CALLBACK_1(ScrollView::onPointerDown, this);
+        _touchListener->onPointerMove   = AX_CALLBACK_1(ScrollView::onPointerMove, this);
+        _touchListener->onPointerUp     = AX_CALLBACK_1(ScrollView::onPointerUp, this);
+        _touchListener->onPointerCancel = AX_CALLBACK_1(ScrollView::onPointerCancel, this);
 
         _eventDispatcher->addEventListenerWithSceneGraphPriority(_touchListener, this);
     }
@@ -209,7 +209,7 @@ void ScrollView::setSwallowTouches(bool needSwallow)
 {
     if (_touchListener != nullptr)
     {
-        _touchListener->setSwallowTouches(needSwallow);
+        _touchListener->setSwallowEvents(needSwallow);
     }
 }
 
@@ -702,7 +702,7 @@ void ScrollView::visit(Renderer* renderer, const Mat4& parentTransform, uint32_t
     director->popMatrix(MATRIX_STACK_TYPE::MATRIX_STACK_MODELVIEW);
 }
 
-bool ScrollView::onTouchBegan(Touch* touch, Event* /*event*/)
+bool ScrollView::onPointerDown(PointerEvent* touch)
 {
     if (!this->isVisible() || !this->hasVisibleParents())
     {
@@ -724,7 +724,7 @@ bool ScrollView::onTouchBegan(Touch* touch, Event* /*event*/)
 
     if (_touches.size() == 1)
     {  // scrolling
-        _touchPoint = this->convertTouchToNodeSpace(touch);
+        _touchPoint = this->convertPointerToNodeSpace(touch);
         _touchMoved = false;
         _dragging   = true;  // dragging started
         _scrollDistance.setZero();
@@ -733,21 +733,21 @@ bool ScrollView::onTouchBegan(Touch* touch, Event* /*event*/)
     else if (_touches.size() == 2)
     {
         _touchPoint =
-            (this->convertTouchToNodeSpace(_touches[0]).getMidpoint(this->convertTouchToNodeSpace(_touches[1])));
+            (this->convertPointerToNodeSpace(_touches[0]).getMidpoint(this->convertPointerToNodeSpace(_touches[1])));
 
-        _touchLength = _container->convertTouchToNodeSpace(_touches[0])
-                           .getDistance(_container->convertTouchToNodeSpace(_touches[1]));
+        _touchLength = _container->convertPointerToNodeSpace(_touches[0])
+                           .getDistance(_container->convertPointerToNodeSpace(_touches[1]));
 
         _dragging = false;
     }
     return true;
 }
 
-void ScrollView::onTouchMoved(Touch* touch, Event* /*event*/)
+bool ScrollView::onPointerMove(PointerEvent* touch)
 {
     if (!this->isVisible())
     {
-        return;
+        return false;
     }
 
     if (std::find(_touches.begin(), _touches.end(), touch) != _touches.end())
@@ -760,7 +760,7 @@ void ScrollView::onTouchMoved(Touch* touch, Event* /*event*/)
 
             frame = getViewRect();
 
-            newPoint     = this->convertTouchToNodeSpace(_touches[0]);
+            newPoint     = this->convertPointerToNodeSpace(_touches[0]);
             moveDistance = newPoint - _touchPoint;
 
             float dis = 0.0f;
@@ -802,7 +802,7 @@ void ScrollView::onTouchMoved(Touch* touch, Event* /*event*/)
             if (!_touchMoved && fabs(convertDistanceFromPointToInch(dis)) < MOVE_INCH)
             {
                 // AXLOGD("Invalid movement, distance = [{}, {}], disInch = {}", moveDistance.x, moveDistance.y);
-                return;
+                return false;
             }
 
             if (!_touchMoved)
@@ -836,14 +836,17 @@ void ScrollView::onTouchMoved(Touch* touch, Event* /*event*/)
         }
         else if (_touches.size() == 2 && !_dragging)
         {
-            const float len = _container->convertTouchToNodeSpace(_touches[0])
-                                  .getDistance(_container->convertTouchToNodeSpace(_touches[1]));
+            const float len = _container->convertPointerToNodeSpace(_touches[0])
+                                  .getDistance(_container->convertPointerToNodeSpace(_touches[1]));
             this->setZoomScale(this->getZoomScale() * len / _touchLength);
         }
+
+        return true;
     }
+    return false;
 }
 
-void ScrollView::onTouchEnded(Touch* touch, Event* /*event*/)
+void ScrollView::onPointerUp(PointerEvent* touch)
 {
     if (!this->isVisible())
     {
@@ -868,7 +871,7 @@ void ScrollView::onTouchEnded(Touch* touch, Event* /*event*/)
     }
 }
 
-void ScrollView::onTouchCancelled(Touch* touch, Event* /*event*/)
+void ScrollView::onPointerCancel(PointerEvent* touch)
 {
     if (!this->isVisible())
     {

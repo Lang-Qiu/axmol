@@ -173,9 +173,9 @@ public:
     virtual std::string subtitle() const override;
     void stringChanged(ax::Object* sender);
     void alignmentChanged(ax::Object* sender);
-    void onTouchesBegan(const std::vector<ax::Touch*>& touches, ax::Event* event);
-    void onTouchesEnded(const std::vector<ax::Touch*>& touches, ax::Event* event);
-    void onTouchesMoved(const std::vector<ax::Touch*>& touches, ax::Event* event);
+    bool onPointerDown(ax::PointerEvent* event);
+    void onPointerUp(ax::PointerEvent* event);
+    bool onPointerMove(ax::PointerEvent* event);
     void selectAlignmentItem(ax::MenuItemFont* item);
     void selectSentenceItem(ax::MenuItemFont* item);
     virtual std::string getItemString(ax::MenuItemFont* item);
@@ -378,12 +378,12 @@ public:
     ax::ui::Slider* _sliderGlow;
     void initToggleLabel(std::string content,
                          ax::Vec2 pos,
-                         std::function<void(Object*, ax::ui::CheckBox::EventType)> callback);
+                         std::function<void(Object*, ax::ui::WidgetEvent)> callback);
     ax::ui::Slider* initSlider(std::string content,
                                ax::Vec2 pos,
-                               std::function<void(Object*, ax::ui::Slider::EventType)> callback);
+                               std::function<void(Object*, ax::ui::WidgetEvent)> callback);
     void initToggleCheckboxes();
-    void onChangedRadioButtonSelect(ax::ui::RadioButton* radioButton, ax::ui::RadioButton::EventType type);
+    void onChangedRadioButtonSelect(ax::Object* sender, ax::ui::WidgetEvent type);
 };
 
 class LabelOutlineAndGlowTest : public AtlasDemoNew
@@ -408,7 +408,7 @@ public:
     virtual std::string title() const override;
     virtual std::string subtitle() const override;
 
-    void sliderEvent(ax::Object* sender, ax::ui::Slider::EventType type);
+    void sliderEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
 private:
     ax::Label* shadowLabelOutline;
@@ -535,7 +535,7 @@ public:
     virtual std::string title() const override;
     virtual std::string subtitle() const override;
 
-    void sliderEvent(ax::Object* sender, ax::ui::Slider::EventType type);
+    void sliderEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
 private:
     ax::Label* label;
@@ -551,7 +551,7 @@ public:
     virtual std::string title() const override;
     virtual std::string subtitle() const override;
 
-    void sliderEvent(ax::Object* sender, ax::ui::Slider::EventType type);
+    void sliderEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
 private:
     ax::Label* label;
@@ -839,7 +839,7 @@ public:
 
     LabelToggleTypeTest();
     void initToggleCheckboxes();
-    void onChangedRadioButtonSelect(ax::ui::RadioButton* radioButton, ax::ui::RadioButton::EventType type);
+    void onChangedRadioButtonSelect(ax::Object* sender, ax::ui::WidgetEvent event);
 
     virtual std::string title() const override;
     virtual std::string subtitle() const override;
@@ -852,7 +852,7 @@ public:
 
     LabelSystemFontTest();
     void initToggleCheckboxes();
-    void onChangedRadioButtonSelect(ax::ui::RadioButton* radioButton, ax::ui::RadioButton::EventType type);
+    void onChangedRadioButtonSelect(ax::Object* sender, ax::ui::WidgetEvent event);
 
     virtual std::string title() const override;
     virtual std::string subtitle() const override;
@@ -974,7 +974,7 @@ public:
     CREATE_FUNC(LabelLocalizationTest);
 
     LabelLocalizationTest();
-    void onChangedRadioButtonSelect(ax::ui::RadioButton* radioButton, ax::ui::RadioButton::EventType type);
+    void onChangedRadioButtonSelect(ax::Object* radioButton, ax::ui::WidgetEvent type);
 
     virtual std::string title() const override;
     virtual std::string subtitle() const override;

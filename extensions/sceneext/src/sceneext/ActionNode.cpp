@@ -25,9 +25,9 @@ THE SOFTWARE.
 
 #include "sceneext/ActionNode.h"
 #include "sceneext/ActionFrameEasing.h"
-#include "axmol/ui/UIWidget.h"
+#include "axmol/ui/Widget.h"
 #include "axmol/ui/UIHelper.h"
-#include "axmol/ui/UILayout.h"
+#include "axmol/ui/Layout.h"
 #include "sceneext/CocoLoader.h"
 #include "axmol/base/Utils.h"
 #include "sceneext/ActionManagerEx.h"

@@ -27,10 +27,9 @@
 #include <algorithm>
 
 #include "axmol/base/EventCustom.h"
-#include "axmol/base/EventListenerTouch.h"
+#include "axmol/base/PointerEventListener.h"
 #include "axmol/base/EventListenerAcceleration.h"
-#include "axmol/base/EventListenerMouse.h"
-#include "axmol/base/EventListenerKeyboard.h"
+#include "axmol/base/KeyboardEventListener.h"
 #include "axmol/base/EventListenerCustom.h"
 #include "axmol/base/EventListenerFocus.h"
 #if (AX_TARGET_PLATFORM == AX_PLATFORM_ANDROID || AX_TARGET_PLATFORM == AX_PLATFORM_IOS || \
@@ -80,16 +79,13 @@ static EventListener::ListenerID __getListenerID(Event* event)
     }
     break;
     case Event::Type::KEYBOARD:
-        ret = EventListenerKeyboard::LISTENER_ID;
-        break;
-    case Event::Type::MOUSE:
-        ret = EventListenerMouse::LISTENER_ID;
+        ret = KeyboardEventListener::LISTENER_ID;
         break;
     case Event::Type::FOCUS:
         ret = EventListenerFocus::LISTENER_ID;
         break;
-    case Event::Type::TOUCH:
-        // Touch listener is very special, it contains two kinds of listeners, EventListenerTouchOneByOne and
+    case Event::Type::POINTER:
+        // Touch listener is very special, it contains two kinds of listeners, PointerEventListener and
         // EventListenerTouchAllAtOnce. return UNKNOWN instead.
         AXASSERT(false, "Don't call this method if the event is for touch.");
         break;
@@ -863,8 +859,8 @@ void EventDispatcher::dispatchEventToListeners(EventListenerVector* listeners,
     }
 }
 
-void EventDispatcher::dispatchTouchEventToListeners(EventListenerVector* listeners,
-                                                    const std::function<bool(EventListener*)>& onEvent)
+void EventDispatcher::dispatchPointerEventToListeners(EventListenerVector* listeners,
+                                                      const std::function<bool(EventListener*)>& onEvent)
 {
     bool shouldStopPropagation       = false;
     auto fixedPriorityListeners      = listeners->getFixedPriorityListeners();
@@ -972,14 +968,9 @@ void EventDispatcher::dispatchEvent(Event* event, bool forced)
 
     DispatchGuard guard(_inDispatch);
 
-    if (event->getType() == Event::Type::TOUCH)
+    if (event->getType() == Event::Type::POINTER)
     {
-        dispatchTouchEvent(static_cast<EventTouch*>(event));
-        return;
-    }
-    else if (event->getType() == Event::Type::MOUSE)
-    {
-        dispatchMouseEvent(static_cast<EventMouse*>(event));
+        dispatchPointerEvent(static_cast<PointerEvent*>(event));
         return;
     }
 
@@ -987,11 +978,6 @@ void EventDispatcher::dispatchEvent(Event* event, bool forced)
 
     sortEventListeners(listenerID);
 
-    auto pfnDispatchEventToListeners = &EventDispatcher::dispatchEventToListeners;
-    if (event->getType() == Event::Type::MOUSE)
-    {
-        pfnDispatchEventToListeners = &EventDispatcher::dispatchTouchEventToListeners;
-    }
     auto iter = _listenerMap.find(listenerID);
     if (iter != _listenerMap.end())
     {
@@ -1003,7 +989,7 @@ void EventDispatcher::dispatchEvent(Event* event, bool forced)
             return event->isStopped();
         };
 
-        (this->*pfnDispatchEventToListeners)(listeners, onEvent);
+        dispatchEventToListeners(listeners, onEvent);
     }
 
     updateListeners(event);
@@ -1021,299 +1007,119 @@ bool EventDispatcher::hasEventListener(std::string_view listenerID) const
     return getListeners(listenerID) != nullptr;
 }
 
-void EventDispatcher::dispatchTouchEvent(EventTouch* event)
+void EventDispatcher::dispatchPointerEvent(PointerEvent* event)
 {
-    sortEventListeners(EventListenerTouchOneByOne::LISTENER_ID);
-    sortEventListeners(EventListenerTouchAllAtOnce::LISTENER_ID);
+    const auto pointerId = event->getPointerId();
+    const auto phase = event->getPhase();
 
-    auto oneByOneListeners  = getListeners(EventListenerTouchOneByOne::LISTENER_ID);
-    auto allAtOnceListeners = getListeners(EventListenerTouchAllAtOnce::LISTENER_ID);
+    // 1. Check if this pointer is currently captured/claimed by a specific UI node
+    auto capturedIter = _capturedPointerListeners.find(pointerId);
+    bool isCaptured = (capturedIter != _capturedPointerListeners.end());
 
-    // If there aren't any touch listeners, return directly.
-    if (nullptr == oneByOneListeners && nullptr == allAtOnceListeners)
-        return;
-
-    struct TouchContext
+    // ============================================================================
+    // TRACK A: FAST PATH (O(1) Direct Routing for Captured Pointers)
+    // Applies to: Dragging sliders, moving joysticks, or swiping locked scrollviews.
+    // ============================================================================
+    if (isCaptured && (phase == InputPhase::PointerMove ||
+                       phase == InputPhase::PointerUp ||
+                       phase == InputPhase::PointerCancel))
     {
-        EventTouch* event;
-        Touch* touch;
-        std::vector<Touch*>* pTouches;
-        std::vector<Touch*> mutableTouches;
-        std::vector<Touch*>::iterator touchesIter;
-        bool isNeedsMutableSet;
-        bool isSwallowed;
-    };
-
-    TouchContext touchContext;
-    touchContext.event             = event;
-    touchContext.isNeedsMutableSet = (oneByOneListeners && allAtOnceListeners);
-
-    const std::vector<Touch*>& originalTouches = event->getTouches();
-    if (!touchContext.isNeedsMutableSet)
-        touchContext.pTouches = const_cast<std::vector<Touch*>*>(&originalTouches);
-    else
-    {
-        touchContext.mutableTouches = originalTouches;
-        touchContext.pTouches       = &touchContext.mutableTouches;
-    }
-
-    //
-    // process the target handlers 1st
-    //
-    if (oneByOneListeners)
-    {
-        touchContext.touchesIter = touchContext.pTouches->begin();
-
-        for (auto&& touch : originalTouches)
+        auto listener = static_cast<PointerEventListener*>(capturedIter->second);
+        
+        // Ensure the listener hasn't been destroyed mid-interaction
+        if (listener && listener->_isRegistered)
         {
-            touchContext.isSwallowed = false;
-            touchContext.touch       = touch;
+            event->setCurrentTarget(listener->getAssociatedNode());
 
-            auto onTouchEvent = [this, &touchContext](EventListener* l) -> bool {  // Return true to break
-                EventListenerTouchOneByOne* listener = static_cast<EventListenerTouchOneByOne*>(l);
+            // Bypass all Scene Graph hit-tests and force-feed the event to the capturer
+            if (phase == InputPhase::PointerMove && listener->onPointerMove)
+                listener->onPointerMove(event);
+            else if (phase == InputPhase::PointerUp && listener->onPointerUp)
+                listener->onPointerUp(event);
+            else if (phase == InputPhase::PointerCancel && listener->onPointerCancel)
+                listener->onPointerCancel(event);
 
-                // Skip if the listener was removed.
-                if (!listener->_isRegistered)
-                    return false;
-
-                const auto event = touchContext.event;
-                auto touch       = touchContext.touch;
-                event->setCurrentTarget(listener->_node);
-
-                bool isClaimed = false;
-                std::vector<Touch*>::iterator removedIter;
-
-                EventTouch::EventCode eventCode = event->getEventCode();
-
-                if (eventCode == EventTouch::EventCode::BEGAN)
-                {
-                    if (listener->onTouchBegan)
-                    {
-                        isClaimed = listener->onTouchBegan(touch, event);
-                        if (isClaimed && listener->_isRegistered)
-                        {
-                            listener->_claimedTouches.emplace_back(touch);
-                        }
-                    }
-                }
-                else if (!listener->_claimedTouches.empty() &&
-                         ((removedIter = std::find(listener->_claimedTouches.begin(), listener->_claimedTouches.end(),
-                                                   touch)) != listener->_claimedTouches.end()))
-                {
-                    isClaimed = true;
-
-                    switch (eventCode)
-                    {
-                    case EventTouch::EventCode::MOVED:
-                        if (listener->onTouchMoved)
-                        {
-                            listener->onTouchMoved(touch, event);
-                        }
-                        break;
-                    case EventTouch::EventCode::ENDED:
-                        if (listener->onTouchEnded)
-                        {
-                            listener->onTouchEnded(touch, event);
-                        }
-                        if (listener->_isRegistered)
-                        {
-                            listener->_claimedTouches.erase(removedIter);
-                        }
-                        break;
-                    case EventTouch::EventCode::CANCELLED:
-                        if (listener->onTouchCancelled)
-                        {
-                            listener->onTouchCancelled(touch, event);
-                        }
-                        if (listener->_isRegistered)
-                        {
-                            listener->_claimedTouches.erase(removedIter);
-                        }
-                        break;
-                    default:
-                        AXASSERT(false, "The eventcode is invalid.");
-                        break;
-                    }
-                }
-
-                // If the event was stopped, return directly.
-                if (event->isStopped())
-                {
-                    updateListeners(event);
-                    return true;
-                }
-
-                AXASSERT(touch->getID() == (*touchContext.touchesIter)->getID(),
-                         "touches ID should be equal to mutableTouchesIter's ID.");
-
-                if (isClaimed && listener->_isRegistered && listener->_needSwallow)
-                {
-                    if (touchContext.isNeedsMutableSet)
-                    {
-                        touchContext.touchesIter = touchContext.mutableTouches.erase(touchContext.touchesIter);
-                        touchContext.isSwallowed = true;
-                    }
-                    return true;
-                }
-
-                return false;
-            };
-
-            //
-            dispatchTouchEventToListeners(oneByOneListeners, onTouchEvent);
+            // Handle forced stops from user logic
             if (event->isStopped())
-            {
-                return;
-            }
-
-            if (!touchContext.isSwallowed)
-                ++touchContext.touchesIter;
-        }
-    }
-
-    //
-    // process standard handlers 2nd
-    //
-    if (allAtOnceListeners && !touchContext.pTouches->empty())
-    {
-        auto onTouchesEvent = [this, &touchContext](EventListener* l) -> bool {
-            EventListenerTouchAllAtOnce* listener = static_cast<EventListenerTouchAllAtOnce*>(l);
-            // Skip if the listener was removed.
-            if (!listener->_isRegistered)
-                return false;
-
-            auto& remainingTouches = *touchContext.pTouches;
-            const auto event       = touchContext.event;
-
-            event->setCurrentTarget(listener->_node);
-
-            switch (event->getEventCode())
-            {
-            case EventTouch::EventCode::BEGAN:
-                if (listener->onTouchesBegan)
-                {
-                    listener->onTouchesBegan(remainingTouches, event);
-                }
-                break;
-            case EventTouch::EventCode::MOVED:
-                if (listener->onTouchesMoved)
-                {
-                    listener->onTouchesMoved(remainingTouches, event);
-                }
-                break;
-            case EventTouch::EventCode::ENDED:
-                if (listener->onTouchesEnded)
-                {
-                    listener->onTouchesEnded(remainingTouches, event);
-                }
-                break;
-            case EventTouch::EventCode::CANCELLED:
-                if (listener->onTouchesCancelled)
-                {
-                    listener->onTouchesCancelled(remainingTouches, event);
-                }
-                break;
-            default:
-                AXASSERT(false, "The eventcode is invalid.");
-                break;
-            }
-
-            // If the event was stopped, return directly.
-            if (event->isStopped())
-            {
                 updateListeners(event);
-                return true;
-            }
-
-            return false;
-        };
-
-        dispatchTouchEventToListeners(allAtOnceListeners, onTouchesEvent);
-        if (event->isStopped())
-        {
-            return;
         }
+
+        // Release the implicit capture contract when the interaction ends
+        if (phase == InputPhase::PointerUp || phase == InputPhase::PointerCancel)
+        {
+            _capturedPointerListeners.erase(capturedIter);
+        }
+
+        // FAST PATH COMPLETE: Exit immediately to skip the O(N) tree traversal below
+        return; 
     }
 
-    updateListeners(event);
-}
-
-void EventDispatcher::dispatchMouseEvent(EventMouse* event)
-{
-    sortEventListeners(EventListenerMouse::LISTENER_ID);
-
-    auto listeners = getListeners(EventListenerMouse::LISTENER_ID);
-
-    // If there aren't any mouse listeners, return directly.
-    if (nullptr == listeners)
+    // ============================================================================
+    // TRACK B: SLOW PATH (O(N) Scene Graph Traversal for Free/Uncaptured Pointers)
+    // Applies to: PointerDown, free Hovering (Move), and scrolling.
+    // ============================================================================
+    sortEventListeners(PointerEventListener::LISTENER_ID);
+    
+    auto listeners = getListeners(PointerEventListener::LISTENER_ID);
+    if (!listeners) 
         return;
 
-    auto onMouseEvent = [this, event](EventListener* l) -> bool {  // Return true to break
-        EventListenerMouse* listener = static_cast<EventListenerMouse*>(l);
-
-        // Skip if the listener was removed.
-        if (!listener->_isRegistered)
-            return false;
+    // Lambda used to dispatch the event to each listener sequentially based on Z-Order
+    auto onPointerEvent = [this, event, pointerId](EventListener* l) -> bool {
+        auto listener = static_cast<PointerEventListener*>(l);
+        if (!listener->_isRegistered) return false;
 
         event->setCurrentTarget(listener->_node);
-
         bool isClaimed = false;
 
-        switch (event->getMouseEventType())
+        switch (event->getPhase())
         {
-        case EventMouse::MouseEventType::MOUSE_UP:
-            if (listener->onMouseUp)
-            {
-                isClaimed = listener->onMouseUp(event);
+        case InputPhase::PointerDown:
+            if (listener->onPointerDown)
+                isClaimed = listener->onPointerDown(event);
+            
+            // Contract: If swallowed, this listener becomes the owner of this pointerId
+            if (isClaimed && listener->_isRegistered)
+                _capturedPointerListeners[pointerId] = listener;
+            break;
+
+        case InputPhase::PointerMove:
+            // Rule: Always deliver to listeners that have the callback,
+            // regardless of whether they 'Down'ed or not (supports Hover).
+            if (listener->onPointerMove)
+                isClaimed = listener->onPointerMove(event);
+            break;
+
+        case InputPhase::PointerUp:
+        case InputPhase::PointerCancel:
+            // Rule: Only deliver if this listener is the current owner (the one who 'Down'ed)
+            if (_capturedPointerListeners.count(pointerId) && _capturedPointerListeners[pointerId] == listener) {
+                if (event->getPhase() == InputPhase::PointerUp && listener->onPointerUp)
+                    listener->onPointerUp(event);
+                else if (event->getPhase() == InputPhase::PointerCancel && listener->onPointerCancel)
+                    listener->onPointerCancel(event);
             }
             break;
-        case EventMouse::MouseEventType::MOUSE_DOWN:
-            if (listener->onMouseDown)
-            {
-                isClaimed = listener->onMouseDown(event);
-            }
+
+        case InputPhase::PointerScroll:
+            if (listener->onPointerScroll)
+                isClaimed = listener->onPointerScroll(event);
             break;
-        case EventMouse::MouseEventType::MOUSE_MOVE:
-            if (listener->onMouseMove)
-            {
-                isClaimed = listener->onMouseMove(event);
-            }
-            break;
-        case EventMouse::MouseEventType::MOUSE_SCROLL:
-            if (listener->onMouseScroll)
-            {
-                isClaimed = listener->onMouseScroll(event);
-            }
-            break;
-        case EventMouse::MouseEventType::MOUSE_NONE:
-            break;
-        default:
-            AXASSERT(false, "The type is invalid.");
-            break;
+        default:;
         }
 
-        // If the event was stopped, return directly.
-        if (event->isStopped())
-        {
-            updateListeners(event);
-            return true;
-        }
-
-        if (isClaimed && listener->_isRegistered && listener->_needSwallow)
-        {
-            return true;
-        }
+        if (event->isStopped()) return true;
+        if (isClaimed && listener->_needSwallow) return true;
 
         return false;
     };
 
-    //
-    dispatchTouchEventToListeners(listeners, onMouseEvent);
-    if (event->isStopped())
-    {
-        return;
-    }
+    // Execute the traversal
+    dispatchPointerEventToListeners(listeners, onPointerEvent);
 
+    if (event->isStopped()) 
+        return;
+        
     updateListeners(event);
 }
 
@@ -1387,10 +1193,9 @@ void EventDispatcher::updateListeners(Event* event)
         }
     };
 
-    if (event->getType() == Event::Type::TOUCH)
+    if (event->getType() == Event::Type::POINTER)
     {
-        onUpdateListeners(EventListenerTouchOneByOne::LISTENER_ID);
-        onUpdateListeners(EventListenerTouchAllAtOnce::LISTENER_ID);
+        onUpdateListeners(PointerEventListener::LISTENER_ID);
     }
     else
     {
@@ -1632,17 +1437,9 @@ void EventDispatcher::removeEventListenersForListenerID(std::string_view listene
 
 void EventDispatcher::removeEventListenersForType(EventListener::Type listenerType)
 {
-    if (listenerType == EventListener::Type::TOUCH_ONE_BY_ONE)
+    if (listenerType == EventListener::Type::POINTER)
     {
-        removeEventListenersForListenerID(EventListenerTouchOneByOne::LISTENER_ID);
-    }
-    else if (listenerType == EventListener::Type::TOUCH_ALL_AT_ONCE)
-    {
-        removeEventListenersForListenerID(EventListenerTouchAllAtOnce::LISTENER_ID);
-    }
-    else if (listenerType == EventListener::Type::MOUSE)
-    {
-        removeEventListenersForListenerID(EventListenerMouse::LISTENER_ID);
+        removeEventListenersForListenerID(PointerEventListener::LISTENER_ID);
     }
     else if (listenerType == EventListener::Type::ACCELERATION)
     {
@@ -1650,7 +1447,7 @@ void EventDispatcher::removeEventListenersForType(EventListener::Type listenerTy
     }
     else if (listenerType == EventListener::Type::KEYBOARD)
     {
-        removeEventListenersForListenerID(EventListenerKeyboard::LISTENER_ID);
+        removeEventListenersForListenerID(KeyboardEventListener::LISTENER_ID);
     }
     else
     {

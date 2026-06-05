@@ -44,7 +44,7 @@ namespace ax
 {
 
 class GridBase;
-class Touch;
+class PointerEvent;
 class Action;
 class LabelProtocol;
 class Scheduler;
@@ -1147,6 +1147,13 @@ public:
      */
     virtual Rect getBoundingBox() const;
 
+    /**
+     * Returns an AABB (axis-aligned bounding-box) in its world's coordinate system.
+     *
+     * @return An AABB (axis-aligned bounding-box) in its world's coordinate system
+     */
+    virtual Rect getWorldBoundingBox() const;
+
     /** Set event dispatcher for scene.
      *
      * @param dispatcher The event dispatcher of scene.
@@ -1586,7 +1593,7 @@ public:
      * @param touch A given touch.
      * @return A point in world space coordinates.
      */
-    Vec2 convertTouchToNodeSpace(Touch* touch) const;
+    Vec2 convertPointerToNodeSpace(PointerEvent* event) const;
 
     /**
      * converts a Touch (world coordinates) into a local coordinate. This method is AR (Anchor Relative).
@@ -1594,7 +1601,7 @@ public:
      * @param touch A given touch.
      * @return A point in world space coordinates, anchor relative.
      */
-    Vec2 convertTouchToNodeSpaceAR(Touch* touch) const;
+    Vec2 convertPointerToNodeSpaceAR(PointerEvent* event) const;
 
     /**
      * Gets position of node in world space.
@@ -2050,23 +2057,6 @@ inline _Ty* Component::getComponent() const
 {
     return _owner ? _owner->template getComponent<_Ty>() : nullptr;
 }
-
-/**
- * This is a helper function, checks a GL screen point is in content rectangle space.
- *
- * The content rectangle defined by origin(0,0) and content size.
- * This function convert GL screen point to near and far planes as points Pn and Pf,
- * then calculate the intersect point P which the line PnPf intersect with content rectangle.
- * If P in content rectangle means this node be hit.
- *
- * @param pt        The point in GL screen space.
- * @param camera    Which camera used to unproject pt to near/far planes.
- * @param w2l       World to local transform matrix, used to convert Pn and Pf to rectangle space.
- * @param rect      The test rectangle in local space.
- * @parma p         Point to a Vec3 for store the intersect point, if don't need them set to nullptr.
- * @return true if the point is in content rectangle, false otherwise.
- */
-bool AX_DLL isScreenPointInRect(const Vec2& pt, const Camera* camera, const Mat4& w2l, const Rect& rect, Vec3* p);
 
 // end of _2d group
 /// @}

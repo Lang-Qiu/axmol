@@ -262,7 +262,7 @@ function NavMeshBasicTestDemo:registerTouchEvent()
         local physicsWorld = self:getPhysicsWorld3D()
         if #touches > 0 then
             local touch = touches[1]
-            local location = touch:getLocationInView()
+            local location = touch:getScreenLocation()
             local nearP = ax.vec3(location.x, location.y, 0.0)
             local farP  = ax.vec3(location.x, location.y, 1.0)
 
@@ -348,7 +348,7 @@ function NavMeshAdvanceTestDemo:registerTouchEvent()
         local physicsWorld = self:getPhysicsWorld3D()
         if #touches > 0 then
             local touch = touches[1]
-            local location = touch:getLocationInView()
+            local location = touch:getScreenLocation()
             local nearP = ax.vec3(location.x, location.y, 0.0)
             local farP  = ax.vec3(location.x, location.y, 1.0)
 

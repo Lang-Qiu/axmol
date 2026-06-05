@@ -150,7 +150,7 @@ bool DBCCSprite::_checkVisibility(const ax::Mat4& transform, const ax::Size& siz
     ax::Vec3 v3p(hSizeX, hSizeY, 0);
 
     transform.transformPoint(&v3p);
-    ax::Vec2 v2p = ax::Camera::getVisitingCamera()->projectGL(v3p);
+    ax::Vec2 v2p = ax::Camera::getVisitingCamera()->projectWorldToCanvas(v3p);
 
     // convert content size to world coordinates
     float wshw = std::max(fabsf(hSizeX * transform.m[0] + hSizeY * transform.m[4]),

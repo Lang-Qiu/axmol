@@ -147,7 +147,7 @@ public:
     ~UIButtonTestZoomScale();
 
     virtual bool init() override;
-    void sliderEvent(ax::Object* sender, ax::ui::Slider::EventType type);
+    void sliderEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
 protected:
     ax::ui::Text* _displayValueLabel;

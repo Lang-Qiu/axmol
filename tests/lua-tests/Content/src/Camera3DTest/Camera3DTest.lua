@@ -219,7 +219,7 @@ function Camera3DTestDemo:onEnter()
     listener:registerScriptHandler(function(touches, event)
         for i,v in ipairs(touches) do
             local touch = v
-            local location = touch:getLocationInView()
+            local location = touch:getScreenLocation()
             if self._camera ~= nil and self._sprite3D ~= nil and self._cameraType == CameraType.ThirdCamera then
                 local nearP = ax.vec3(location.x, location.y, -1.0)
                 local farP  = ax.vec3(location.x, location.y, 1.0)
@@ -624,8 +624,8 @@ function FogTestDemo:setEventListener()
     listener:registerScriptHandler(function(touches, event)
         if #touches == 1 then
             local touch = touches[1]
-            local prelocation = touch:getPreviousLocationInView()
-            local location = touch:getLocationInView()
+            local prelocation = touch:getPreviousScreenLocation()
+            local location = touch:getScreenLocation()
             local newPos = ax.p(prelocation.x - location.x, prelocation.y - location.y)
             if self._cameraType == CameraType.FreeCamera then
 
@@ -887,8 +887,8 @@ function CameraArcBallDemo:setEventListener()
         if #touchs ~= 0 then
             if self._operate == OperateCamType.RotateCamera then
                 local visibleSize = ax.Director:getInstance():getVisibleSize()
-                local prelocation = touchs[1]:getPreviousLocationInView()
-                local location = touchs[1]:getLocationInView()
+                local prelocation = touchs[1]:getPreviousScreenLocation()
+                local location = touchs[1]:getScreenLocation()
                 location.x = 2.0 * (location.x) / (visibleSize.width) - 1.0
                 location.y = 2.0 * (visibleSize.height - location.y) / (visibleSize.height) - 1.0
                 prelocation.x = 2.0 * (prelocation.x) / (visibleSize.width) - 1.0

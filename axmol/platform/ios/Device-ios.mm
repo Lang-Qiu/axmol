@@ -995,4 +995,40 @@ Device::Orientation Device::resolveOrientation()
     return resolvedOrientation;
 }
 
+void Device::getClipboardText(std::function<void(std::string_view)> callback)
+{
+    if (!callback)
+        return;
+#if TARGET_OS_IOS
+    @autoreleasepool
+    {
+        NSString* text = [UIPasteboard generalPasteboard].string;
+        if (text)
+            callback(std::string_view([text UTF8String]));
+        else
+            callback(std::string_view{});
+    }
+#endif
+}
+
+void Device::setClipboardText(std::string_view text)
+{
+#if TARGET_OS_IOS
+    @autoreleasepool
+    {
+        NSString* s = [[NSString alloc] initWithBytes:text.data() length:text.length() encoding:NSUTF8StringEncoding];
+        if (!s)
+            s = @"";
+        [UIPasteboard generalPasteboard].string = s;
+    }
+#endif
+}
+
+void Device::clearClipboard()
+{
+#if TARGET_OS_IOS
+    [UIPasteboard generalPasteboard].string = nil;
+#endif
+}
+
 }  // namespace ax

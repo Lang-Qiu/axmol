@@ -411,8 +411,8 @@ void Material_parsePerformance::onEnter()
     slider->setPercent(50);
 
     slider->setPosition(Vec2(screenSize.width / 2.0f, screenSize.height / 3.0f));
-    slider->addEventListener([&](Object* sender, ui::Slider::EventType type) {
-        if (type == ui::Slider::EventType::ON_SLIDEBALL_UP)
+    slider->addEventListener([&](Object* sender, ui::WidgetEvent type) {
+        if (type == ui::WidgetEvent::SliderBallUp)
         {
             ui::Slider* slider = dynamic_cast<ui::Slider*>(sender);
             float p            = slider->getPercent() / 100.0f;

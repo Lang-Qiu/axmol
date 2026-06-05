@@ -278,12 +278,14 @@ void ControlStepper::updateLayoutUsingTouchLocation(Vec2 location)
     }
 }
 
-bool ControlStepper::onTouchBegan(Touch* pTouch, Event* /*pEvent*/)
+bool ControlStepper::onPointerDown(PointerEvent* pTouch)
 {
     if (!isTouchInside(pTouch) || !isEnabled() || !isVisible())
     {
         return false;
     }
+
+    _isPressed = true;
 
     Vec2 location = this->getTouchLocation(pTouch);
     this->updateLayoutUsingTouchLocation(location);
@@ -298,8 +300,11 @@ bool ControlStepper::onTouchBegan(Touch* pTouch, Event* /*pEvent*/)
     return true;
 }
 
-void ControlStepper::onTouchMoved(Touch* pTouch, Event* /*pEvent*/)
+bool ControlStepper::onPointerMove(PointerEvent* pTouch)
 {
+    if (!_isPressed)
+        return false;
+
     if (this->isTouchInside(pTouch))
     {
         Vec2 location = this->getTouchLocation(pTouch);
@@ -314,6 +319,7 @@ void ControlStepper::onTouchMoved(Touch* pTouch, Event* /*pEvent*/)
                 this->startAutorepeat();
             }
         }
+        return true;
     }
     else
     {
@@ -328,10 +334,12 @@ void ControlStepper::onTouchMoved(Touch* pTouch, Event* /*pEvent*/)
         {
             this->stopAutorepeat();
         }
+
+        return false;
     }
 }
 
-void ControlStepper::onTouchEnded(Touch* pTouch, Event* /*pEvent*/)
+void ControlStepper::onPointerUp(PointerEvent* pTouch)
 {
     _minusSprite->setColor(Color32::WHITE);
     _plusSprite->setColor(Color32::WHITE);
@@ -348,6 +356,8 @@ void ControlStepper::onTouchEnded(Touch* pTouch, Event* /*pEvent*/)
         this->setValue(_value +
                        ((location.x < _minusSprite->getContentSize().width) ? (0.0 - _stepValue) : _stepValue));
     }
+
+    _isPressed = false;
 }
 
 NS_AX_EXT_END

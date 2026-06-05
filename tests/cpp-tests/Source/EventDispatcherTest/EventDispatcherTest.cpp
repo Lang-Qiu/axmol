@@ -76,19 +76,19 @@ public:
 private:
     TextButton() : _onTriggered(nullptr), _enabled(true)
     {
-        auto listener = EventListenerTouchOneByOne::create();
-        listener->setSwallowTouches(true);
+        auto listener = PointerEventListener::create();
+        listener->setSwallowEvents(true);
 
-        listener->onTouchBegan     = AX_CALLBACK_2(TextButton::onTouchBegan, this);
-        listener->onTouchEnded     = AX_CALLBACK_2(TextButton::onTouchEnded, this);
-        listener->onTouchCancelled = AX_CALLBACK_2(TextButton::onTouchCancelled, this);
+        listener->onPointerDown     = AX_CALLBACK_1(TextButton::onPointerDown, this);
+        listener->onPointerUp     = AX_CALLBACK_1(TextButton::onPointerUp, this);
+        listener->onPointerCancel = AX_CALLBACK_1(TextButton::onPointerCancel, this);
 
         _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
     }
 
-    bool touchHits(Touch* touch)
+    bool touchHits(PointerEvent* event)
     {
-        auto hitPos = this->convertToNodeSpace(touch->getLocation());
+        auto hitPos = this->convertToNodeSpace(event->getLocation());
         if (hitPos.x >= 0 && hitPos.y >= 0 && hitPos.x <= _contentSize.width && hitPos.y <= _contentSize.height)
         {
             return true;
@@ -96,9 +96,9 @@ private:
         return false;
     }
 
-    bool onTouchBegan(Touch* touch, Event* event)
+    bool onPointerDown(PointerEvent* event)
     {
-        auto hits = touchHits(touch);
+        auto hits = touchHits(event);
         if (hits)
         {
             scaleButtonTo(0.95f);
@@ -106,11 +106,11 @@ private:
         return hits;
     }
 
-    void onTouchEnded(Touch* touch, Event* event)
+    void onPointerUp(PointerEvent* event)
     {
         if (_enabled)
         {
-            auto hits = touchHits(touch);
+            auto hits = touchHits(event);
             if (hits && _onTriggered)
             {
                 _onTriggered(this);
@@ -120,7 +120,7 @@ private:
         scaleButtonTo(1);
     }
 
-    void onTouchCancelled(Touch* touch, Event* event) { scaleButtonTo(1); }
+    void onPointerCancel(PointerEvent* event) { scaleButtonTo(1); }
 
     void scaleButtonTo(float scale)
     {
@@ -189,13 +189,13 @@ void TouchableSpriteTest::onEnter()
     sprite2->addChild(sprite3, 1);
 
     // Make sprite1 touchable
-    auto listener1 = EventListenerTouchOneByOne::create();
-    listener1->setSwallowTouches(true);
+    auto listener1 = PointerEventListener::create();
+    listener1->setSwallowEvents(true);
 
-    listener1->onTouchBegan = [](Touch* touch, Event* event) {
+    listener1->onPointerDown = [](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
 
-        Vec2 locationInNode = target->convertToNodeSpace(touch->getLocation());
+        Vec2 locationInNode = target->convertToNodeSpace(event->getLocation());
         Size s              = target->getContentSize();
         Rect rect           = Rect(0, 0, s.width, s.height);
 
@@ -208,14 +208,15 @@ void TouchableSpriteTest::onEnter()
         return false;
     };
 
-    listener1->onTouchMoved = [](Touch* touch, Event* event) {
+    listener1->onPointerMove = [](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
-        target->setPosition(target->getPosition() + touch->getDelta());
+        target->setPosition(target->getPosition() + event->getDelta());
+        return true;
     };
 
-    listener1->onTouchEnded = [=](Touch* touch, Event* event) {
+    listener1->onPointerUp = [=](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
-        AXLOGD("sprite onTouchesEnded.. ");
+        AXLOGD("sprite onPointerUp.. ");
         target->setOpacity(255);
         if (target == sprite2)
         {
@@ -235,7 +236,7 @@ void TouchableSpriteTest::onEnter()
         auto senderItem = static_cast<MenuItemFont*>(sender);
         senderItem->setString("Only Next item could be clicked");
 
-        _eventDispatcher->removeEventListenersForType(EventListener::Type::TOUCH_ONE_BY_ONE);
+        _eventDispatcher->removeEventListenersForType(EventListener::Type::POINTER);
 
         auto nextItem = MenuItemFont::create("Next", [this](Object* sender) { getTestSuite()->enterNextTest(); });
 
@@ -294,25 +295,25 @@ protected:
         if (!Sprite::init())
             return false;
 
-        auto listener = EventListenerTouchOneByOne::create();
-        listener->setSwallowTouches(true);
+        auto listener = PointerEventListener::create();
+        listener->setSwallowEvents(true);
 
-        listener->onTouchBegan = [this](Touch* touch, Event* event) {
-            Vec2 locationInNode = this->convertToNodeSpace(touch->getLocation());
+        listener->onPointerDown = [this](PointerEvent* event) {
+            Vec2 locationInNode = this->convertToNodeSpace(event->getLocation());
             Size s              = this->getContentSize();
             Rect rect           = Rect(0, 0, s.width, s.height);
 
             if (rect.containsPoint(locationInNode))
             {
-                AXLOGD("TouchableSprite: onTouchBegan ...");
+                AXLOGD("TouchableSprite: onPointerDown ...");
                 this->setColor(Color32::RED);
                 return true;
             }
             return false;
         };
 
-        listener->onTouchEnded = [this](Touch* touch, Event* event) {
-            AXLOGD("TouchableSprite: onTouchEnded ...");
+        listener->onPointerUp = [this](PointerEvent* event) {
+            AXLOGD("TouchableSprite: onPointerUp ...");
             this->setColor(Color32::WHITE);
 
             if (_removeListenerOnTouchEnded)
@@ -402,14 +403,14 @@ void RemoveListenerWhenDispatching::onEnter()
     addChild(sprite1, 10);
 
     // Make sprite1 touchable
-    auto listener1 = EventListenerTouchOneByOne::create();
-    listener1->setSwallowTouches(true);
+    auto listener1 = PointerEventListener::create();
+    listener1->setSwallowEvents(true);
     setUserObject(listener1);
 
     std::shared_ptr<bool> firstClick(new bool(true));
 
-    listener1->onTouchBegan = [=](Touch* touch, Event* event) {
-        Vec2 locationInNode = sprite1->convertToNodeSpace(touch->getLocation());
+    listener1->onPointerDown = [=](PointerEvent* event) {
+        Vec2 locationInNode = sprite1->convertToNodeSpace(event->getLocation());
         Size s              = sprite1->getContentSize();
         Rect rect           = Rect(0, 0, s.width, s.height);
 
@@ -421,7 +422,7 @@ void RemoveListenerWhenDispatching::onEnter()
         return false;
     };
 
-    listener1->onTouchEnded = [=](Touch* touch, Event* event) { sprite1->setColor(Color32::WHITE); };
+    listener1->onPointerUp = [=](PointerEvent* event) { sprite1->setColor(Color32::WHITE); };
 
     _eventDispatcher->addEventListenerWithSceneGraphPriority(listener1, sprite1);
 
@@ -559,8 +560,8 @@ void LabelKeyboardEventTest::onEnter()
     statusLabel->setPosition(origin + Vec2(size.width / 2, size.height / 2));
     addChild(statusLabel);
 
-    auto listener          = EventListenerKeyboard::create();
-    listener->onKeyPressed = [](EventKeyboard::KeyCode keyCode, Event* event) {
+    auto listener          = KeyboardEventListener::create();
+    listener->onKeyPressed = [](KeyboardEvent::KeyCode keyCode, Event* event) {
         char buf[100];
         auto infoStr = fmt::format_to_z(buf, "Key {} was pressed!", (int)keyCode);
         auto label   = static_cast<Label*>(event->getCurrentTarget());
@@ -568,31 +569,31 @@ void LabelKeyboardEventTest::onEnter()
 
         switch (keyCode)
         {
-        case EventKeyboard::KeyCode::KEY_1:
+        case KeyboardEvent::KeyCode::KEY_1:
             Director::getInstance()->setStatsAnchor(AnchorPreset::BOTTOM_LEFT);
             break;
-        case EventKeyboard::KeyCode::KEY_4:
+        case KeyboardEvent::KeyCode::KEY_4:
             Director::getInstance()->setStatsAnchor(AnchorPreset::CENTER_LEFT);
             break;
-        case EventKeyboard::KeyCode::KEY_7:
+        case KeyboardEvent::KeyCode::KEY_7:
             Director::getInstance()->setStatsAnchor(AnchorPreset::TOP_LEFT);
             break;
-        case EventKeyboard::KeyCode::KEY_8:
+        case KeyboardEvent::KeyCode::KEY_8:
             Director::getInstance()->setStatsAnchor(AnchorPreset::TOP_CENTER);
             break;
-        case EventKeyboard::KeyCode::KEY_9:
+        case KeyboardEvent::KeyCode::KEY_9:
             Director::getInstance()->setStatsAnchor(AnchorPreset::TOP_RIGHT);
             break;
-        case EventKeyboard::KeyCode::KEY_6:
+        case KeyboardEvent::KeyCode::KEY_6:
             Director::getInstance()->setStatsAnchor(AnchorPreset::CENTER_RIGHT);
             break;
-        case EventKeyboard::KeyCode::KEY_3:
+        case KeyboardEvent::KeyCode::KEY_3:
             Director::getInstance()->setStatsAnchor(AnchorPreset::BOTTOM_RIGHT);
             break;
-        case EventKeyboard::KeyCode::KEY_2:
+        case KeyboardEvent::KeyCode::KEY_2:
             Director::getInstance()->setStatsAnchor(AnchorPreset::BOTTOM_CENTER);
             break;
-        case EventKeyboard::KeyCode::KEY_5:
+        case KeyboardEvent::KeyCode::KEY_5:
             Director::getInstance()->setStatsAnchor(AnchorPreset::CENTER);
             break;
         default:
@@ -600,7 +601,7 @@ void LabelKeyboardEventTest::onEnter()
         }
     };
 
-    listener->onKeyReleased = [](EventKeyboard::KeyCode keyCode, Event* event) {
+    listener->onKeyReleased = [](KeyboardEvent::KeyCode keyCode, Event* event) {
         char buf[100];
         auto infoStr = fmt::format_to_z(buf, "Key {} was released!", (int)keyCode);
         auto label   = static_cast<Label*>(event->getCurrentTarget());
@@ -720,13 +721,13 @@ void RemoveAndRetainNodeTest::onEnter()
     addChild(_sprite, 10);
 
     // Make sprite1 touchable
-    auto listener1 = EventListenerTouchOneByOne::create();
-    listener1->setSwallowTouches(true);
+    auto listener1 = PointerEventListener::create();
+    listener1->setSwallowEvents(true);
 
-    listener1->onTouchBegan = [](Touch* touch, Event* event) {
+    listener1->onPointerDown = [](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
 
-        Vec2 locationInNode = target->convertToNodeSpace(touch->getLocation());
+        Vec2 locationInNode = target->convertToNodeSpace(event->getLocation());
         Size s              = target->getContentSize();
         Rect rect           = Rect(0, 0, s.width, s.height);
 
@@ -739,14 +740,15 @@ void RemoveAndRetainNodeTest::onEnter()
         return false;
     };
 
-    listener1->onTouchMoved = [](Touch* touch, Event* event) {
+    listener1->onPointerMove = [](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
-        target->setPosition(target->getPosition() + touch->getDelta());
+        target->setPosition(target->getPosition() + event->getDelta());
+        return true;
     };
 
-    listener1->onTouchEnded = [=](Touch* touch, Event* event) {
+    listener1->onPointerUp = [=](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
-        AXLOGD("sprite onTouchesEnded.. ");
+        AXLOGD("sprite onPointerUp.. ");
         target->setOpacity(255);
     };
 
@@ -790,8 +792,8 @@ void RemoveListenerAfterAddingTest::onEnter()
     EventDispatcherTestDemo::onEnter();
 
     auto item1 = MenuItemFont::create("Click Me 1", [this](Object* sender) {
-        auto listener          = EventListenerTouchOneByOne::create();
-        listener->onTouchBegan = [](Touch* touch, Event* event) -> bool {
+        auto listener          = PointerEventListener::create();
+        listener->onPointerDown = [](PointerEvent* event) -> bool {
             AXASSERT(false, "Should not come here!");
             return true;
         };
@@ -814,14 +816,14 @@ void RemoveListenerAfterAddingTest::onEnter()
     };
 
     auto item2 = MenuItemFont::create("Click Me 2", [this, addNextButton](Object* sender) {
-        auto listener          = EventListenerTouchOneByOne::create();
-        listener->onTouchBegan = [](Touch* touch, Event* event) -> bool {
+        auto listener          = PointerEventListener::create();
+        listener->onPointerDown = [](PointerEvent* event) -> bool {
             AXASSERT(false, "Should not come here!");
             return true;
         };
 
         _eventDispatcher->addEventListenerWithFixedPriority(listener, -1);
-        _eventDispatcher->removeEventListenersForType(EventListener::Type::TOUCH_ONE_BY_ONE);
+        _eventDispatcher->removeEventListenersForType(EventListener::Type::POINTER);
 
         addNextButton();
     });
@@ -829,8 +831,8 @@ void RemoveListenerAfterAddingTest::onEnter()
     item2->setPosition(VisibleRect::center() + Vec2(0.0f, 40.0f));
 
     auto item3 = MenuItemFont::create("Click Me 3", [this, addNextButton](Object* /*sender*/) {
-        auto listener          = EventListenerTouchOneByOne::create();
-        listener->onTouchBegan = [](Touch* touch, Event* event) -> bool {
+        auto listener          = PointerEventListener::create();
+        listener->onPointerDown = [](PointerEvent* event) -> bool {
             AXASSERT(false, "Should not come here!");
             return true;
         };
@@ -983,13 +985,13 @@ std::string DirectorEventTest::subtitle() const
 GlobalZTouchTest::GlobalZTouchTest() : _sprite(nullptr), _accum(0)
 {
 
-    auto listener = EventListenerTouchOneByOne::create();
-    listener->setSwallowTouches(true);
+    auto listener = PointerEventListener::create();
+    listener->setSwallowEvents(true);
 
-    listener->onTouchBegan = [](Touch* touch, Event* event) {
+    listener->onPointerDown = [](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
 
-        Vec2 locationInNode = target->convertToNodeSpace(touch->getLocation());
+        Vec2 locationInNode = target->convertToNodeSpace(event->getLocation());
         Size s              = target->getContentSize();
         Rect rect           = Rect(0, 0, s.width, s.height);
 
@@ -1002,14 +1004,15 @@ GlobalZTouchTest::GlobalZTouchTest() : _sprite(nullptr), _accum(0)
         return false;
     };
 
-    listener->onTouchMoved = [](Touch* touch, Event* event) {
+    listener->onPointerMove = [](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
-        target->setPosition(target->getPosition() + touch->getDelta());
+        target->setPosition(target->getPosition() + event->getDelta());
+        return true;
     };
 
-    listener->onTouchEnded = [=](Touch* touch, Event* event) {
+    listener->onPointerUp = [=](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
-        AXLOGD("sprite onTouchesEnded.. ");
+        AXLOGD("sprite onPointerUp.. ");
         target->setOpacity(255);
     };
 
@@ -1067,18 +1070,18 @@ StopPropagationTest::StopPropagationTest()
     static const int TAG_BLUE_SPRITE  = 101;
     static const int TAG_BLUE_SPRITE2 = 102;
 
-    auto touchOneByOneListener = EventListenerTouchOneByOne::create();
-    touchOneByOneListener->setSwallowTouches(true);
+    auto touchOneByOneListener = PointerEventListener::create();
+    touchOneByOneListener->setSwallowEvents(true);
 
-    touchOneByOneListener->onTouchBegan = [this](Touch* touch, Event* event) {
+    touchOneByOneListener->onPointerDown = [this](PointerEvent* event) {
         // Skip if don't touch top half screen.
-        if (!this->isPointInTopHalfAreaOfScreen(touch->getLocation()))
+        if (!this->isPointInTopHalfAreaOfScreen(event->getLocation()))
             return false;
 
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
         AXASSERT(target->getTag() == TAG_BLUE_SPRITE, "Yellow blocks shouldn't response event.");
 
-        if (this->isPointInNode(touch->getLocation(), target))
+        if (this->isPointInNode(event->getLocation(), target))
         {
             target->setOpacity(180);
             return true;
@@ -1089,37 +1092,39 @@ StopPropagationTest::StopPropagationTest()
         return false;
     };
 
-    touchOneByOneListener->onTouchEnded = [=](Touch* touch, Event* event) {
+    touchOneByOneListener->onPointerUp = [=](PointerEvent* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
         target->setOpacity(255);
     };
 
-    auto touchAllAtOnceListener            = EventListenerTouchAllAtOnce::create();
-    touchAllAtOnceListener->onTouchesBegan = [this](const std::vector<Touch*>& touches, Event* event) {
+    auto touchAllAtOnceListener            = PointerEventListener::create();
+    touchAllAtOnceListener->onPointerDown = [this](PointerEvent* event) {
         // Skip if don't touch top half screen.
-        if (this->isPointInTopHalfAreaOfScreen(touches[0]->getLocation()))
-            return;
+        if (this->isPointInTopHalfAreaOfScreen(event->getLocation()))
+            return false;
 
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
         AXASSERT(target->getTag() == TAG_BLUE_SPRITE2, "Yellow blocks shouldn't response event.");
 
-        if (this->isPointInNode(touches[0]->getLocation(), target))
+        if (this->isPointInNode(event->getLocation(), target))
         {
             target->setOpacity(180);
         }
         // Stop propagation, so yellow blocks will not be able to receive event.
         event->stopPropagation();
+
+        return true;
     };
 
-    touchAllAtOnceListener->onTouchesEnded = [this](const std::vector<Touch*>& touches, Event* event) {
+    touchAllAtOnceListener->onPointerUp = [this](PointerEvent* event) {
         // Skip if don't touch top half screen.
-        if (this->isPointInTopHalfAreaOfScreen(touches[0]->getLocation()))
+        if (this->isPointInTopHalfAreaOfScreen(event->getLocation()))
             return;
 
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
         AXASSERT(target->getTag() == TAG_BLUE_SPRITE2, "Yellow blocks shouldn't response event.");
 
-        if (this->isPointInNode(touches[0]->getLocation(), target))
+        if (this->isPointInNode(event->getLocation(), target))
         {
             target->setOpacity(255);
         }
@@ -1127,8 +1132,8 @@ StopPropagationTest::StopPropagationTest()
         event->stopPropagation();
     };
 
-    auto keyboardEventListener          = EventListenerKeyboard::create();
-    keyboardEventListener->onKeyPressed = [](EventKeyboard::KeyCode /*key*/, Event* event) {
+    auto keyboardEventListener          = KeyboardEventListener::create();
+    keyboardEventListener->onKeyPressed = [](KeyboardEvent::KeyCode /*key*/, Event* event) {
         auto target = static_cast<Sprite*>(event->getCurrentTarget());
         AX_UNUSED_PARAM(target);
         AXASSERT(target->getTag() == TAG_BLUE_SPRITE || target->getTag() == TAG_BLUE_SPRITE2,
@@ -1373,25 +1378,25 @@ PauseResumeTargetTest3::PauseResumeTargetTest3()
         MenuItemFont* senderItem = static_cast<MenuItemFont*>(sender);
         senderItem->setEnabled(false);
 
-        auto listener = EventListenerTouchOneByOne::create();
-        listener->setSwallowTouches(true);
+        auto listener = PointerEventListener::create();
+        listener->setSwallowEvents(true);
 
-        listener->onTouchBegan = [this](Touch* touch, Event* event) {
-            Vec2 locationInNode = _touchableSprite->convertToNodeSpace(touch->getLocation());
+        listener->onPointerDown = [this](PointerEvent* event) {
+            Vec2 locationInNode = _touchableSprite->convertToNodeSpace(event->getLocation());
             Size s              = _touchableSprite->getContentSize();
             Rect rect           = Rect(0, 0, s.width, s.height);
 
             if (rect.containsPoint(locationInNode))
             {
-                AXLOGD("TouchableSprite: onTouchBegan ...");
+                AXLOGD("TouchableSprite: onPointerDown ...");
                 _touchableSprite->setColor(Color32::RED);
                 return true;
             }
             return false;
         };
 
-        listener->onTouchEnded = [this](Touch* touch, Event* event) {
-            AXLOGD("TouchableSprite: onTouchEnded ...");
+        listener->onPointerUp = [this](PointerEvent* event) {
+            AXLOGD("TouchableSprite: onPointerUp ...");
             _touchableSprite->setColor(Color32::WHITE);
         };
 
@@ -1552,15 +1557,15 @@ public:
     {
         Sprite::onEnter();
 
-        _eventListener = EventListenerTouchOneByOne::create();
-        _eventListener->setSwallowTouches(false);
+        _eventListener = PointerEventListener::create();
+        _eventListener->setSwallowEvents(false);
 
-        _eventListener->onTouchBegan = [this](Touch* touch, Event* event) -> bool {
+        _eventListener->onPointerDown = [this](PointerEvent* event) -> bool {
             _tappedCallback(this);
             return false;  // Don't claim the touch so it can propagate
         };
 
-        _eventListener->onTouchEnded = [](Touch* touch, Event* event) {
+        _eventListener->onPointerUp = [](PointerEvent* event) {
             // Do nothing
         };
 
@@ -1575,7 +1580,7 @@ public:
     }
 
 private:
-    EventListenerTouchOneByOne* _eventListener;
+    PointerEventListener* _eventListener;
     TappedCallback _tappedCallback;
 };
 
@@ -1681,13 +1686,13 @@ WindowEventsTest::WindowEventsTest()
 #if (AX_TARGET_PLATFORM == AX_PLATFORM_WIN32) || (AX_TARGET_PLATFORM == AX_PLATFORM_LINUX) || \
     (AX_TARGET_PLATFORM == AX_PLATFORM_MAC)
     auto dispatcher = Director::getInstance()->getEventDispatcher();
-    dispatcher->addCustomEventListener(RenderViewImpl::EVENT_WINDOW_RESIZED, [](EventCustom* event) {
+    dispatcher->addCustomEventListener(RenderView::EVENT_WINDOW_RESIZED, [](EventCustom* event) {
         // TODO: need to create resizeable window
         AXLOGD("<<< WINDOW RESIZED! >>> ");
     });
-    dispatcher->addCustomEventListener(RenderViewImpl::EVENT_WINDOW_FOCUSED,
+    dispatcher->addCustomEventListener(RenderView::EVENT_WINDOW_FOCUSED,
                                        [](EventCustom* event) { AXLOGD("<<< WINDOW FOCUSED! >>> "); });
-    dispatcher->addCustomEventListener(RenderViewImpl::EVENT_WINDOW_UNFOCUSED,
+    dispatcher->addCustomEventListener(RenderView::EVENT_WINDOW_UNFOCUSED,
                                        [](EventCustom* event) { AXLOGD("<<< WINDOW BLURRED! >>> "); });
 #endif
 }

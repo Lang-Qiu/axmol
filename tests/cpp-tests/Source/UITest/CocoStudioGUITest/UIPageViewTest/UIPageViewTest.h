@@ -39,7 +39,7 @@ public:
     ~UIPageViewTest();
     virtual bool init() override;
 
-    void pageViewEvent(ax::Object* sender, ax::ui::PageView::EventType type);
+    void pageViewEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
 protected:
     ax::ui::Text* _displayValueLabel;
@@ -54,7 +54,7 @@ public:
     ~UIPageViewButtonTest();
     virtual bool init() override;
 
-    void pageViewEvent(ax::Object* sender, ax::ui::PageView::EventType type);
+    void pageViewEvent(ax::Object* sender, ax::ui::WidgetEvent type);
     void onButtonClicked(ax::Object* sender, ax::ui::Widget::TouchEventType type);
 
 protected:
@@ -70,7 +70,7 @@ public:
     ~UIPageViewTouchPropagationTest();
     virtual bool init() override;
 
-    void pageViewEvent(ax::Object* sender, ax::ui::PageView::EventType type);
+    void pageViewEvent(ax::Object* sender, ax::ui::WidgetEvent type);
     void onButtonClicked(ax::Object* sender, ax::ui::Widget::TouchEventType type);
 
 protected:
@@ -86,7 +86,7 @@ public:
     ~UIPageViewDynamicAddAndRemoveTest();
     virtual bool init() override;
 
-    void pageViewEvent(ax::Object* sender, ax::ui::PageView::EventType type);
+    void pageViewEvent(ax::Object* sender, ax::ui::WidgetEvent type);
     void onButtonClicked(ax::Object* sender, ax::ui::Widget::TouchEventType type);
 
 protected:
@@ -115,7 +115,7 @@ public:
     ~UIPageViewVerticalTest();
     virtual bool init() override;
 
-    void pageViewEvent(ax::Object* sender, ax::ui::PageView::EventType type);
+    void pageViewEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
 protected:
     ax::ui::Text* _displayValueLabel;
@@ -143,7 +143,7 @@ public:
     ~UIPageViewChildSizeTest();
     virtual bool init() override;
 
-    void pageViewEvent(ax::Object* sender, ax::ui::PageView::EventType type);
+    void pageViewEvent(ax::Object* sender, ax::ui::WidgetEvent type);
 
 protected:
     ax::ui::Text* _displayValueLabel;

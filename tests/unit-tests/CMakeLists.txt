@@ -47,7 +47,7 @@ set(GAME_SOURCE
 
     Source/axmol/platform/FileUtilsTests.cpp
 
-    Source/axmol/ui/UIHelperTests.cpp
+    Source/axmol/ui/HelperTests.cpp
     Source/axmol/tlx/ContainerTests.cpp
     Source/axmol/tlx/SplitTests.cpp
 )

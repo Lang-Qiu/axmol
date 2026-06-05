@@ -393,11 +393,11 @@ int lua_ax_base_Touch_getLocationInView(lua_State* tolua_S)
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Touch_getLocationInView'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getLocationInView();
+        auto&& ret = obj->getScreenLocation();
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Touch:getLocationInView",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Touch:getScreenLocation",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -440,11 +440,11 @@ int lua_ax_base_Touch_getPreviousLocationInView(lua_State* tolua_S)
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Touch_getPreviousLocationInView'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getPreviousLocationInView();
+        auto&& ret = obj->getPreviousScreenLocation();
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Touch:getPreviousLocationInView",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Touch:getPreviousScreenLocation",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -487,11 +487,11 @@ int lua_ax_base_Touch_getStartLocationInView(lua_State* tolua_S)
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Touch_getStartLocationInView'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getStartLocationInView();
+        auto&& ret = obj->getStartScreenLocation();
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Touch:getStartLocationInView",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Touch:getStartScreenLocation",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -775,9 +775,9 @@ int lua_register_ax_base_Touch(lua_State* tolua_S)
         tolua_function(tolua_S,"getPreviousLocation",lua_ax_base_Touch_getPreviousLocation);
         tolua_function(tolua_S,"getStartLocation",lua_ax_base_Touch_getStartLocation);
         tolua_function(tolua_S,"getDelta",lua_ax_base_Touch_getDelta);
-        tolua_function(tolua_S,"getLocationInView",lua_ax_base_Touch_getLocationInView);
-        tolua_function(tolua_S,"getPreviousLocationInView",lua_ax_base_Touch_getPreviousLocationInView);
-        tolua_function(tolua_S,"getStartLocationInView",lua_ax_base_Touch_getStartLocationInView);
+        tolua_function(tolua_S,"getScreenLocation",lua_ax_base_Touch_getLocationInView);
+        tolua_function(tolua_S,"getPreviousScreenLocation",lua_ax_base_Touch_getPreviousLocationInView);
+        tolua_function(tolua_S,"getStartScreenLocation",lua_ax_base_Touch_getStartLocationInView);
         tolua_function(tolua_S,"setTouchInfo",lua_ax_base_Touch_setTouchInfo);
         tolua_function(tolua_S,"getId",lua_ax_base_Touch_getID);
         tolua_function(tolua_S,"getCurrentForce",lua_ax_base_Touch_getCurrentForce);
@@ -1200,7 +1200,7 @@ int lua_register_ax_base_EventTouch(lua_State* tolua_S)
 int lua_ax_base_EventKeyboard_isRepeat(lua_State* tolua_S)
 {
     int argc = 0;
-    ax::EventKeyboard* obj = nullptr;
+    ax::KeyboardEvent* obj = nullptr;
     bool ok  = true;
 
 #if _AX_DEBUG >= 1
@@ -1209,10 +1209,10 @@ int lua_ax_base_EventKeyboard_isRepeat(lua_State* tolua_S)
 
 
 #if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"ax.EventKeyboard",0,&tolua_err)) goto tolua_lerror;
+    if (!tolua_isusertype(tolua_S,1,"ax.KeyboardEvent",0,&tolua_err)) goto tolua_lerror;
 #endif
 
-    obj = (ax::EventKeyboard*)tolua_tousertype(tolua_S,1,0);
+    obj = (ax::KeyboardEvent*)tolua_tousertype(tolua_S,1,0);
 
 #if _AX_DEBUG >= 1
     if (!obj)
@@ -1234,7 +1234,7 @@ int lua_ax_base_EventKeyboard_isRepeat(lua_State* tolua_S)
         tolua_pushboolean(tolua_S,(bool)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventKeyboard:isRepeat",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.KeyboardEvent:isRepeat",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -1247,7 +1247,7 @@ int lua_ax_base_EventKeyboard_isRepeat(lua_State* tolua_S)
 int lua_ax_base_EventKeyboard_constructor(lua_State* tolua_S)
 {
     int argc = 0;
-    ax::EventKeyboard* obj = nullptr;
+    ax::KeyboardEvent* obj = nullptr;
     bool ok  = true;
 
 #if _AX_DEBUG >= 1
@@ -1259,48 +1259,48 @@ int lua_ax_base_EventKeyboard_constructor(lua_State* tolua_S)
     argc = lua_gettop(tolua_S)-1;
     if (argc == 2)
     {
-        ax::EventKeyboard::KeyCode arg0;
+        ax::KeyboardEvent::KeyCode arg0;
         bool arg1;
 
-        ok &= luaval_to_int(tolua_S, 2, &arg0, "ax.EventKeyboard:EventKeyboard");
+        ok &= luaval_to_int(tolua_S, 2, &arg0, "ax.KeyboardEvent:KeyboardEvent");
 
-        ok &= luaval_to_boolean(tolua_S, 3, &arg1, "ax.EventKeyboard:EventKeyboard");
+        ok &= luaval_to_boolean(tolua_S, 3, &arg1, "ax.KeyboardEvent:KeyboardEvent");
         if(!ok)
         {
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_EventKeyboard_constructor'", nullptr);
             return 0;
         }
-        obj = new ax::EventKeyboard(arg0, arg1);
+        obj = new ax::KeyboardEvent(arg0, arg1);
         obj->autorelease();
         int ID =  (int)obj->_ID ;
         int* luaID =  &obj->_luaID ;
-        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)obj,"ax.EventKeyboard");
+        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)obj,"ax.KeyboardEvent");
         return 1;
     }
     if (argc == 3)
     {
-        ax::EventKeyboard::KeyCode arg0;
+        ax::KeyboardEvent::KeyCode arg0;
         bool arg1;
         bool arg2;
 
-        ok &= luaval_to_int(tolua_S, 2, &arg0, "ax.EventKeyboard:EventKeyboard");
+        ok &= luaval_to_int(tolua_S, 2, &arg0, "ax.KeyboardEvent:KeyboardEvent");
 
-        ok &= luaval_to_boolean(tolua_S, 3, &arg1, "ax.EventKeyboard:EventKeyboard");
+        ok &= luaval_to_boolean(tolua_S, 3, &arg1, "ax.KeyboardEvent:KeyboardEvent");
 
-        ok &= luaval_to_boolean(tolua_S, 4, &arg2, "ax.EventKeyboard:EventKeyboard");
+        ok &= luaval_to_boolean(tolua_S, 4, &arg2, "ax.KeyboardEvent:KeyboardEvent");
         if(!ok)
         {
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_EventKeyboard_constructor'", nullptr);
             return 0;
         }
-        obj = new ax::EventKeyboard(arg0, arg1, arg2);
+        obj = new ax::KeyboardEvent(arg0, arg1, arg2);
         obj->autorelease();
         int ID =  (int)obj->_ID ;
         int* luaID =  &obj->_luaID ;
-        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)obj,"ax.EventKeyboard");
+        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)obj,"ax.KeyboardEvent");
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventKeyboard:EventKeyboard",argc, 2);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.KeyboardEvent:KeyboardEvent",argc, 2);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -1312,22 +1312,22 @@ int lua_ax_base_EventKeyboard_constructor(lua_State* tolua_S)
 
 static int lua_ax_base_EventKeyboard_finalize(lua_State* tolua_S)
 {
-    AXLOGV("luabindings: finalizing LUA object (EventKeyboard)");
+    AXLOGV("luabindings: finalizing LUA object (KeyboardEvent)");
     return 0;
 }
 
 int lua_register_ax_base_EventKeyboard(lua_State* tolua_S)
 {
-    tolua_usertype(tolua_S,"ax.EventKeyboard");
-    tolua_cclass(tolua_S,"EventKeyboard","ax.EventKeyboard","ax.Event",nullptr);
+    tolua_usertype(tolua_S,"ax.KeyboardEvent");
+    tolua_cclass(tolua_S,"KeyboardEvent","ax.KeyboardEvent","ax.Event",nullptr);
 
-    tolua_beginmodule(tolua_S,"EventKeyboard");
+    tolua_beginmodule(tolua_S,"KeyboardEvent");
         tolua_function(tolua_S,"new",lua_ax_base_EventKeyboard_constructor);
         tolua_function(tolua_S,"isRepeat",lua_ax_base_EventKeyboard_isRepeat);
     tolua_endmodule(tolua_S);
-    auto typeName = typeid(ax::EventKeyboard).name(); // rtti is literal storage
-    g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "ax.EventKeyboard";
-    g_typeCast[typeName] = "ax.EventKeyboard";
+    auto typeName = typeid(ax::KeyboardEvent).name(); // rtti is literal storage
+    g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "ax.KeyboardEvent";
+    g_typeCast[typeName] = "ax.KeyboardEvent";
     return 1;
 }
 
@@ -10712,7 +10712,7 @@ int lua_ax_base_Node_convertToWorldSpaceAR(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_base_Node_convertTouchToNodeSpace(lua_State* tolua_S)
+int lua_ax_base_Node_convertPointerToNodeSpace(lua_State* tolua_S)
 {
     int argc = 0;
     ax::Node* obj = nullptr;
@@ -10732,7 +10732,7 @@ int lua_ax_base_Node_convertTouchToNodeSpace(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Node_convertTouchToNodeSpace'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Node_convertPointerToNodeSpace'", nullptr);
         return 0;
     }
 #endif
@@ -10742,27 +10742,27 @@ int lua_ax_base_Node_convertTouchToNodeSpace(lua_State* tolua_S)
     {
         ax::Touch* arg0;
 
-        ok &= luaval_to_object<ax::Touch>(tolua_S, 2, "ax.Touch",&arg0, "ax.Node:convertTouchToNodeSpace");
+        ok &= luaval_to_object<ax::Touch>(tolua_S, 2, "ax.Touch",&arg0, "ax.Node:convertPointerToNodeSpace");
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Node_convertTouchToNodeSpace'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Node_convertPointerToNodeSpace'", nullptr);
             return 0;
         }
-        auto&& ret = obj->convertTouchToNodeSpace(arg0);
+        auto&& ret = obj->convertPointerToNodeSpace(arg0);
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Node:convertTouchToNodeSpace",argc, 1);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Node:convertPointerToNodeSpace",argc, 1);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Node_convertTouchToNodeSpace'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Node_convertPointerToNodeSpace'.",&tolua_err);
 #endif
 
     return 0;
 }
-int lua_ax_base_Node_convertTouchToNodeSpaceAR(lua_State* tolua_S)
+int lua_ax_base_Node_convertPointerToNodeSpaceAR(lua_State* tolua_S)
 {
     int argc = 0;
     ax::Node* obj = nullptr;
@@ -10782,7 +10782,7 @@ int lua_ax_base_Node_convertTouchToNodeSpaceAR(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Node_convertTouchToNodeSpaceAR'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Node_convertPointerToNodeSpaceAR'", nullptr);
         return 0;
     }
 #endif
@@ -10792,22 +10792,22 @@ int lua_ax_base_Node_convertTouchToNodeSpaceAR(lua_State* tolua_S)
     {
         ax::Touch* arg0;
 
-        ok &= luaval_to_object<ax::Touch>(tolua_S, 2, "ax.Touch",&arg0, "ax.Node:convertTouchToNodeSpaceAR");
+        ok &= luaval_to_object<ax::Touch>(tolua_S, 2, "ax.Touch",&arg0, "ax.Node:convertPointerToNodeSpaceAR");
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Node_convertTouchToNodeSpaceAR'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Node_convertPointerToNodeSpaceAR'", nullptr);
             return 0;
         }
-        auto&& ret = obj->convertTouchToNodeSpaceAR(arg0);
+        auto&& ret = obj->convertPointerToNodeSpaceAR(arg0);
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Node:convertTouchToNodeSpaceAR",argc, 1);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Node:convertPointerToNodeSpaceAR",argc, 1);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Node_convertTouchToNodeSpaceAR'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Node_convertPointerToNodeSpaceAR'.",&tolua_err);
 #endif
 
     return 0;
@@ -12953,8 +12953,8 @@ int lua_register_ax_base_Node(lua_State* tolua_S)
         tolua_function(tolua_S,"convertToWorldSpace",lua_ax_base_Node_convertToWorldSpace);
         tolua_function(tolua_S,"convertToNodeSpaceAR",lua_ax_base_Node_convertToNodeSpaceAR);
         tolua_function(tolua_S,"convertToWorldSpaceAR",lua_ax_base_Node_convertToWorldSpaceAR);
-        tolua_function(tolua_S,"convertTouchToNodeSpace",lua_ax_base_Node_convertTouchToNodeSpace);
-        tolua_function(tolua_S,"convertTouchToNodeSpaceAR",lua_ax_base_Node_convertTouchToNodeSpaceAR);
+        tolua_function(tolua_S,"convertPointerToNodeSpace",lua_ax_base_Node_convertPointerToNodeSpace);
+        tolua_function(tolua_S,"convertPointerToNodeSpaceAR",lua_ax_base_Node_convertPointerToNodeSpaceAR);
         tolua_function(tolua_S,"getWorldPosition",lua_ax_base_Node_getWorldPosition);
         tolua_function(tolua_S,"setWorldPosition",lua_ax_base_Node_setWorldPosition);
         tolua_function(tolua_S,"getComponent",lua_ax_base_Node_getComponent);
@@ -24849,6 +24849,53 @@ int lua_ax_base_RenderView_getScaleY(lua_State* tolua_S)
 
     return 0;
 }
+int lua_ax_base_RenderView_getScale(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::RenderView* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"ax.RenderView",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::RenderView*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_RenderView_getScale'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 0)
+    {
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_RenderView_getScale'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->getScale();
+        vec2_to_luaval(tolua_S, ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.RenderView:getScale",argc, 0);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_RenderView_getScale'.",&tolua_err);
+#endif
+
+    return 0;
+}
 int lua_ax_base_RenderView_getResolutionPolicy(lua_State* tolua_S)
 {
     int argc = 0;
@@ -25183,6 +25230,7 @@ int lua_register_ax_base_RenderView(lua_State* tolua_S)
         tolua_function(tolua_S,"getViewportRect",lua_ax_base_RenderView_getViewportRect);
         tolua_function(tolua_S,"getScaleX",lua_ax_base_RenderView_getScaleX);
         tolua_function(tolua_S,"getScaleY",lua_ax_base_RenderView_getScaleY);
+        tolua_function(tolua_S,"getScale",lua_ax_base_RenderView_getScale);
         tolua_function(tolua_S,"getResolutionPolicy",lua_ax_base_RenderView_getResolutionPolicy);
         tolua_function(tolua_S,"getNativeWindow",lua_ax_base_RenderView_getNativeWindow);
         tolua_function(tolua_S,"getNativeDisplay",lua_ax_base_RenderView_getNativeDisplay);
@@ -35336,7 +35384,7 @@ int lua_register_ax_base_EventListenerFocus(lua_State* tolua_S)
 int lua_ax_base_EventListenerKeyboard_init(lua_State* tolua_S)
 {
     int argc = 0;
-    ax::EventListenerKeyboard* obj = nullptr;
+    ax::KeyboardEventListener* obj = nullptr;
     bool ok  = true;
 
 #if _AX_DEBUG >= 1
@@ -35345,10 +35393,10 @@ int lua_ax_base_EventListenerKeyboard_init(lua_State* tolua_S)
 
 
 #if _AX_DEBUG >= 1
-    if (!tolua_isusertype(tolua_S,1,"ax.EventListenerKeyboard",0,&tolua_err)) goto tolua_lerror;
+    if (!tolua_isusertype(tolua_S,1,"ax.KeyboardEventListener",0,&tolua_err)) goto tolua_lerror;
 #endif
 
-    obj = (ax::EventListenerKeyboard*)tolua_tousertype(tolua_S,1,0);
+    obj = (ax::KeyboardEventListener*)tolua_tousertype(tolua_S,1,0);
 
 #if _AX_DEBUG >= 1
     if (!obj)
@@ -35370,7 +35418,7 @@ int lua_ax_base_EventListenerKeyboard_init(lua_State* tolua_S)
         tolua_pushboolean(tolua_S,(bool)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventListenerKeyboard:init",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.KeyboardEventListener:init",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -35383,7 +35431,7 @@ int lua_ax_base_EventListenerKeyboard_init(lua_State* tolua_S)
 int lua_ax_base_EventListenerKeyboard_constructor(lua_State* tolua_S)
 {
     int argc = 0;
-    ax::EventListenerKeyboard* obj = nullptr;
+    ax::KeyboardEventListener* obj = nullptr;
     bool ok  = true;
 
 #if _AX_DEBUG >= 1
@@ -35400,14 +35448,14 @@ int lua_ax_base_EventListenerKeyboard_constructor(lua_State* tolua_S)
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_EventListenerKeyboard_constructor'", nullptr);
             return 0;
         }
-        obj = new ax::EventListenerKeyboard();
+        obj = new ax::KeyboardEventListener();
         obj->autorelease();
         int ID =  (int)obj->_ID ;
         int* luaID =  &obj->_luaID ;
-        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)obj,"ax.EventListenerKeyboard");
+        toluafix_pushusertype_object(tolua_S, ID, luaID, (void*)obj,"ax.KeyboardEventListener");
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventListenerKeyboard:EventListenerKeyboard",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.KeyboardEventListener:KeyboardEventListener",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -35419,22 +35467,22 @@ int lua_ax_base_EventListenerKeyboard_constructor(lua_State* tolua_S)
 
 static int lua_ax_base_EventListenerKeyboard_finalize(lua_State* tolua_S)
 {
-    AXLOGV("luabindings: finalizing LUA object (EventListenerKeyboard)");
+    AXLOGV("luabindings: finalizing LUA object (KeyboardEventListener)");
     return 0;
 }
 
 int lua_register_ax_base_EventListenerKeyboard(lua_State* tolua_S)
 {
-    tolua_usertype(tolua_S,"ax.EventListenerKeyboard");
-    tolua_cclass(tolua_S,"EventListenerKeyboard","ax.EventListenerKeyboard","ax.EventListener",nullptr);
+    tolua_usertype(tolua_S,"ax.KeyboardEventListener");
+    tolua_cclass(tolua_S,"KeyboardEventListener","ax.KeyboardEventListener","ax.EventListener",nullptr);
 
-    tolua_beginmodule(tolua_S,"EventListenerKeyboard");
+    tolua_beginmodule(tolua_S,"KeyboardEventListener");
         tolua_function(tolua_S,"new",lua_ax_base_EventListenerKeyboard_constructor);
         tolua_function(tolua_S,"init",lua_ax_base_EventListenerKeyboard_init);
     tolua_endmodule(tolua_S);
-    auto typeName = typeid(ax::EventListenerKeyboard).name(); // rtti is literal storage
-    g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "ax.EventListenerKeyboard";
-    g_typeCast[typeName] = "ax.EventListenerKeyboard";
+    auto typeName = typeid(ax::KeyboardEventListener).name(); // rtti is literal storage
+    g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "ax.KeyboardEventListener";
+    g_typeCast[typeName] = "ax.KeyboardEventListener";
     return 1;
 }
 
@@ -35950,11 +35998,11 @@ int lua_ax_base_EventMouse_getLocationInView(lua_State* tolua_S)
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_EventMouse_getLocationInView'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getLocationInView();
+        auto&& ret = obj->getScreenLocation();
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventMouse:getLocationInView",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventMouse:getScreenLocation",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -35997,11 +36045,11 @@ int lua_ax_base_EventMouse_getPreviousLocationInView(lua_State* tolua_S)
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_EventMouse_getPreviousLocationInView'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getPreviousLocationInView();
+        auto&& ret = obj->getPreviousScreenLocation();
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventMouse:getPreviousLocationInView",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventMouse:getPreviousScreenLocation",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -36044,11 +36092,11 @@ int lua_ax_base_EventMouse_getStartLocationInView(lua_State* tolua_S)
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_EventMouse_getStartLocationInView'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getStartLocationInView();
+        auto&& ret = obj->getStartScreenLocation();
         vec2_to_luaval(tolua_S, ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventMouse:getStartLocationInView",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.EventMouse:getStartScreenLocation",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
@@ -36118,9 +36166,9 @@ int lua_register_ax_base_EventMouse(lua_State* tolua_S)
         tolua_function(tolua_S,"getPreviousLocation",lua_ax_base_EventMouse_getPreviousLocation);
         tolua_function(tolua_S,"getStartLocation",lua_ax_base_EventMouse_getStartLocation);
         tolua_function(tolua_S,"getDelta",lua_ax_base_EventMouse_getDelta);
-        tolua_function(tolua_S,"getLocationInView",lua_ax_base_EventMouse_getLocationInView);
-        tolua_function(tolua_S,"getPreviousLocationInView",lua_ax_base_EventMouse_getPreviousLocationInView);
-        tolua_function(tolua_S,"getStartLocationInView",lua_ax_base_EventMouse_getStartLocationInView);
+        tolua_function(tolua_S,"getScreenLocation",lua_ax_base_EventMouse_getLocationInView);
+        tolua_function(tolua_S,"getPreviousScreenLocation",lua_ax_base_EventMouse_getPreviousLocationInView);
+        tolua_function(tolua_S,"getStartScreenLocation",lua_ax_base_EventMouse_getStartLocationInView);
     tolua_endmodule(tolua_S);
     auto typeName = typeid(ax::EventMouse).name(); // rtti is literal storage
     g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "ax.EventMouse";
@@ -54632,6 +54680,59 @@ int lua_register_ax_base_DrawNode(lua_State* tolua_S)
     return 1;
 }
 
+int lua_ax_base_Label_setFontInfo(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::Label* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"ax.Label",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::Label*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Label_setFontInfo'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 2)
+    {
+        std::string_view arg0;
+        double arg1;
+
+        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.Label:setFontInfo");
+
+        ok &= luaval_to_number(tolua_S, 3, &arg1, "ax.Label:setFontInfo");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Label_setFontInfo'", nullptr);
+            return 0;
+        }
+        obj->setFontInfo(arg0, arg1);
+        lua_settop(tolua_S, 1);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Label:setFontInfo",argc, 2);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Label_setFontInfo'.",&tolua_err);
+#endif
+
+    return 0;
+}
 int lua_ax_base_Label_setTTFConfig(lua_State* tolua_S)
 {
     int argc = 0;
@@ -55344,7 +55445,7 @@ int lua_ax_base_Label_getString(lua_State* tolua_S)
 
     return 0;
 }
-int lua_ax_base_Label_getStringNumLines(lua_State* tolua_S)
+int lua_ax_base_Label_getLineCount(lua_State* tolua_S)
 {
     int argc = 0;
     ax::Label* obj = nullptr;
@@ -55364,7 +55465,7 @@ int lua_ax_base_Label_getStringNumLines(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Label_getStringNumLines'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Label_getLineCount'", nullptr);
         return 0;
     }
 #endif
@@ -55374,24 +55475,24 @@ int lua_ax_base_Label_getStringNumLines(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Label_getStringNumLines'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Label_getLineCount'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getStringNumLines();
+        auto&& ret = obj->getLineCount();
         tolua_pushnumber(tolua_S,(lua_Number)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Label:getStringNumLines",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Label:getLineCount",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Label_getStringNumLines'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Label_getLineCount'.",&tolua_err);
 #endif
 
     return 0;
 }
-int lua_ax_base_Label_getStringLength(lua_State* tolua_S)
+int lua_ax_base_Label_getCharCount(lua_State* tolua_S)
 {
     int argc = 0;
     ax::Label* obj = nullptr;
@@ -55411,7 +55512,7 @@ int lua_ax_base_Label_getStringLength(lua_State* tolua_S)
 #if _AX_DEBUG >= 1
     if (!obj)
     {
-        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Label_getStringLength'", nullptr);
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Label_getCharCount'", nullptr);
         return 0;
     }
 #endif
@@ -55421,19 +55522,66 @@ int lua_ax_base_Label_getStringLength(lua_State* tolua_S)
     {
         if(!ok)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Label_getStringLength'", nullptr);
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Label_getCharCount'", nullptr);
             return 0;
         }
-        auto&& ret = obj->getStringLength();
+        auto&& ret = obj->getCharCount();
         tolua_pushnumber(tolua_S,(lua_Number)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Label:getStringLength",argc, 0);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Label:getCharCount",argc, 0);
     return 0;
 
 #if _AX_DEBUG >= 1
     tolua_lerror:
-    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Label_getStringLength'.",&tolua_err);
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Label_getCharCount'.",&tolua_err);
+#endif
+
+    return 0;
+}
+int lua_ax_base_Label_isEmpty(lua_State* tolua_S)
+{
+    int argc = 0;
+    ax::Label* obj = nullptr;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertype(tolua_S,1,"ax.Label",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    obj = (ax::Label*)tolua_tousertype(tolua_S,1,0);
+
+#if _AX_DEBUG >= 1
+    if (!obj)
+    {
+        tolua_error(tolua_S,"invalid 'obj' in function 'lua_ax_base_Label_isEmpty'", nullptr);
+        return 0;
+    }
+#endif
+
+    argc = lua_gettop(tolua_S)-1;
+    if (argc == 0)
+    {
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Label_isEmpty'", nullptr);
+            return 0;
+        }
+        auto&& ret = obj->isEmpty();
+        tolua_pushboolean(tolua_S,(bool)ret);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d \n", "ax.Label:isEmpty",argc, 0);
+    return 0;
+
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Label_isEmpty'.",&tolua_err);
 #endif
 
     return 0;
@@ -58483,7 +58631,6 @@ int lua_ax_base_Label_create(lua_State* tolua_S)
 {
     int argc = 0;
     bool ok  = true;
-
 #if _AX_DEBUG >= 1
     tolua_Error tolua_err;
 #endif
@@ -58492,20 +58639,36 @@ int lua_ax_base_Label_create(lua_State* tolua_S)
     if (!tolua_isusertable(tolua_S,1,"ax.Label",0,&tolua_err)) goto tolua_lerror;
 #endif
 
-    argc = lua_gettop(tolua_S) - 1;
+    argc = lua_gettop(tolua_S)-1;
 
-    if (argc == 0)
-    {
-        if(!ok)
+    do {
+        if (argc == 3)
         {
-            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Label_create'", nullptr);
-            return 0;
+            std::string_view arg0;
+            ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.Label:create");
+            if (!ok) { break; }
+            std::string_view arg1;
+            ok &= luaval_to_std_string_view(tolua_S, 3,&arg1, "ax.Label:create");
+            if (!ok) { break; }
+            double arg2;
+            ok &= luaval_to_number(tolua_S, 4, &arg2, "ax.Label:create");
+            if (!ok) { break; }
+            ax::Label* ret = ax::Label::create(arg0, arg1, arg2);
+            object_to_luaval<ax::Label>(tolua_S, "ax.Label",(ax::Label*)ret);
+            return 1;
         }
-        auto&& ret = ax::Label::create();
-        object_to_luaval<ax::Label>(tolua_S, "ax.Label",(ax::Label*)ret);
-        return 1;
-    }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.Label:create",argc, 0);
+    } while (0);
+    ok  = true;
+    do {
+        if (argc == 0)
+        {
+            ax::Label* ret = ax::Label::create();
+            object_to_luaval<ax::Label>(tolua_S, "ax.Label",(ax::Label*)ret);
+            return 1;
+        }
+    } while (0);
+    ok  = true;
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d", "ax.Label:create",argc, 0);
     return 0;
 #if _AX_DEBUG >= 1
     tolua_lerror:
@@ -58831,6 +58994,7 @@ int lua_register_ax_base_Label(lua_State* tolua_S)
     tolua_cclass(tolua_S,"Label","ax.Label","ax.Node",nullptr);
 
     tolua_beginmodule(tolua_S,"Label");
+        tolua_function(tolua_S,"setFontInfo",lua_ax_base_Label_setFontInfo);
         tolua_function(tolua_S,"setTTFConfig",lua_ax_base_Label_setTTFConfig);
         tolua_function(tolua_S,"getTTFConfig",lua_ax_base_Label_getTTFConfig);
         tolua_function(tolua_S,"setBMFontFilePath",lua_ax_base_Label_setBMFontFilePath);
@@ -58843,8 +59007,9 @@ int lua_register_ax_base_Label(lua_State* tolua_S)
         tolua_function(tolua_S,"requestSystemFontRefresh",lua_ax_base_Label_requestSystemFontRefresh);
         tolua_function(tolua_S,"setString",lua_ax_base_Label_setString);
         tolua_function(tolua_S,"getString",lua_ax_base_Label_getString);
-        tolua_function(tolua_S,"getStringNumLines",lua_ax_base_Label_getStringNumLines);
-        tolua_function(tolua_S,"getStringLength",lua_ax_base_Label_getStringLength);
+        tolua_function(tolua_S,"getLineCount",lua_ax_base_Label_getLineCount);
+        tolua_function(tolua_S,"getCharCount",lua_ax_base_Label_getCharCount);
+        tolua_function(tolua_S,"isEmpty",lua_ax_base_Label_isEmpty);
         tolua_function(tolua_S,"setTextColor",lua_ax_base_Label_setTextColor);
         tolua_function(tolua_S,"getTextColor",lua_ax_base_Label_getTextColor);
         tolua_function(tolua_S,"enableShadow",lua_ax_base_Label_enableShadow);
@@ -104094,6 +104259,116 @@ int lua_register_ax_base_TextureCache(lua_State* tolua_S)
     return 1;
 }
 
+int lua_ax_base_Device_getClipboardText(lua_State* tolua_S)
+{
+    int argc = 0;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertable(tolua_S,1,"ax.Device",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    argc = lua_gettop(tolua_S) - 1;
+
+    if (argc == 1)
+    {
+        std::function<void (std::string_view)> arg0;
+        do {
+        	// Lambda binding for lua is not supported.
+            assert(false);
+        } while(0)
+        ;
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Device_getClipboardText'", nullptr);
+            return 0;
+        }
+        ax::Device::getClipboardText(arg0);
+        lua_settop(tolua_S, 1);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.Device:getClipboardText",argc, 1);
+    return 0;
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Device_getClipboardText'.",&tolua_err);
+#endif
+    return 0;
+}
+int lua_ax_base_Device_setClipboardText(lua_State* tolua_S)
+{
+    int argc = 0;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertable(tolua_S,1,"ax.Device",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    argc = lua_gettop(tolua_S) - 1;
+
+    if (argc == 1)
+    {
+        std::string_view arg0;
+        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.Device:setClipboardText");
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Device_setClipboardText'", nullptr);
+            return 0;
+        }
+        ax::Device::setClipboardText(arg0);
+        lua_settop(tolua_S, 1);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.Device:setClipboardText",argc, 1);
+    return 0;
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Device_setClipboardText'.",&tolua_err);
+#endif
+    return 0;
+}
+int lua_ax_base_Device_clearClipboard(lua_State* tolua_S)
+{
+    int argc = 0;
+    bool ok  = true;
+
+#if _AX_DEBUG >= 1
+    tolua_Error tolua_err;
+#endif
+
+#if _AX_DEBUG >= 1
+    if (!tolua_isusertable(tolua_S,1,"ax.Device",0,&tolua_err)) goto tolua_lerror;
+#endif
+
+    argc = lua_gettop(tolua_S) - 1;
+
+    if (argc == 0)
+    {
+        if(!ok)
+        {
+            tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_Device_clearClipboard'", nullptr);
+            return 0;
+        }
+        ax::Device::clearClipboard();
+        lua_settop(tolua_S, 1);
+        return 1;
+    }
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.Device:clearClipboard",argc, 0);
+    return 0;
+#if _AX_DEBUG >= 1
+    tolua_lerror:
+    tolua_error(tolua_S,"#ferror in function 'lua_ax_base_Device_clearClipboard'.",&tolua_err);
+#endif
+    return 0;
+}
 int lua_ax_base_Device_getDPI(lua_State* tolua_S)
 {
     int argc = 0;
@@ -104768,6 +105043,9 @@ int lua_register_ax_base_Device(lua_State* tolua_S)
     tolua_cclass(tolua_S,"Device","ax.Device","",nullptr);
 
     tolua_beginmodule(tolua_S,"Device");
+        tolua_function(tolua_S,"getClipboardText", lua_ax_base_Device_getClipboardText);
+        tolua_function(tolua_S,"setClipboardText", lua_ax_base_Device_setClipboardText);
+        tolua_function(tolua_S,"clearClipboard", lua_ax_base_Device_clearClipboard);
         tolua_function(tolua_S,"getDPI", lua_ax_base_Device_getDPI);
         tolua_function(tolua_S,"getPixelRatio", lua_ax_base_Device_getPixelRatio);
         tolua_function(tolua_S,"setAccelerometerEnabled", lua_ax_base_Device_setAccelerometerEnabled);
@@ -105152,7 +105430,7 @@ int lua_ax_base_RenderViewImpl_create(lua_State* tolua_S)
 #endif
 
 #if _AX_DEBUG >= 1
-    if (!tolua_isusertable(tolua_S,1,"ax.RenderViewImpl",0,&tolua_err)) goto tolua_lerror;
+    if (!tolua_isusertable(tolua_S,1,"ax.RenderView",0,&tolua_err)) goto tolua_lerror;
 #endif
 
     argc = lua_gettop(tolua_S) - 1;
@@ -105160,17 +105438,17 @@ int lua_ax_base_RenderViewImpl_create(lua_State* tolua_S)
     if (argc == 1)
     {
         std::string_view arg0;
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderViewImpl:create");
+        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderView:create");
         if(!ok)
         {
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_RenderViewImpl_create'", nullptr);
             return 0;
         }
-        auto&& ret = ax::RenderViewImpl::create(arg0);
-        object_to_luaval<ax::RenderViewImpl>(tolua_S, "ax.RenderViewImpl",(ax::RenderViewImpl*)ret);
+        auto&& ret = ax::RenderView::create(arg0);
+        object_to_luaval<ax::RenderView>(tolua_S, "ax.RenderView",(ax::RenderView*)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.RenderViewImpl:create",argc, 1);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.RenderView:create",argc, 1);
     return 0;
 #if _AX_DEBUG >= 1
     tolua_lerror:
@@ -105188,7 +105466,7 @@ int lua_ax_base_RenderViewImpl_createWithRect(lua_State* tolua_S)
 #endif
 
 #if _AX_DEBUG >= 1
-    if (!tolua_isusertable(tolua_S,1,"ax.RenderViewImpl",0,&tolua_err)) goto tolua_lerror;
+    if (!tolua_isusertable(tolua_S,1,"ax.RenderView",0,&tolua_err)) goto tolua_lerror;
 #endif
 
     argc = lua_gettop(tolua_S) - 1;
@@ -105197,15 +105475,15 @@ int lua_ax_base_RenderViewImpl_createWithRect(lua_State* tolua_S)
     {
         std::string_view arg0;
         ax::Rect arg1;
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderViewImpl:createWithRect");
-        ok &= luaval_to_rect(tolua_S, 3, &arg1, "ax.RenderViewImpl:createWithRect");
+        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderView:createWithRect");
+        ok &= luaval_to_rect(tolua_S, 3, &arg1, "ax.RenderView:createWithRect");
         if(!ok)
         {
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_RenderViewImpl_createWithRect'", nullptr);
             return 0;
         }
-        auto&& ret = ax::RenderViewImpl::createWithRect(arg0, arg1);
-        object_to_luaval<ax::RenderViewImpl>(tolua_S, "ax.RenderViewImpl",(ax::RenderViewImpl*)ret);
+        auto&& ret = ax::RenderView::createWithRect(arg0, arg1);
+        object_to_luaval<ax::RenderView>(tolua_S, "ax.RenderView",(ax::RenderView*)ret);
         return 1;
     }
     if (argc == 3)
@@ -105213,16 +105491,16 @@ int lua_ax_base_RenderViewImpl_createWithRect(lua_State* tolua_S)
         std::string_view arg0;
         ax::Rect arg1;
         double arg2;
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderViewImpl:createWithRect");
-        ok &= luaval_to_rect(tolua_S, 3, &arg1, "ax.RenderViewImpl:createWithRect");
-        ok &= luaval_to_number(tolua_S, 4, &arg2, "ax.RenderViewImpl:createWithRect");
+        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderView:createWithRect");
+        ok &= luaval_to_rect(tolua_S, 3, &arg1, "ax.RenderView:createWithRect");
+        ok &= luaval_to_number(tolua_S, 4, &arg2, "ax.RenderView:createWithRect");
         if(!ok)
         {
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_RenderViewImpl_createWithRect'", nullptr);
             return 0;
         }
-        auto&& ret = ax::RenderViewImpl::createWithRect(arg0, arg1, arg2);
-        object_to_luaval<ax::RenderViewImpl>(tolua_S, "ax.RenderViewImpl",(ax::RenderViewImpl*)ret);
+        auto&& ret = ax::RenderView::createWithRect(arg0, arg1, arg2);
+        object_to_luaval<ax::RenderView>(tolua_S, "ax.RenderView",(ax::RenderView*)ret);
         return 1;
     }
     if (argc == 4)
@@ -105231,20 +105509,20 @@ int lua_ax_base_RenderViewImpl_createWithRect(lua_State* tolua_S)
         ax::Rect arg1;
         double arg2;
         bool arg3;
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderViewImpl:createWithRect");
-        ok &= luaval_to_rect(tolua_S, 3, &arg1, "ax.RenderViewImpl:createWithRect");
-        ok &= luaval_to_number(tolua_S, 4, &arg2, "ax.RenderViewImpl:createWithRect");
-        ok &= luaval_to_boolean(tolua_S, 5, &arg3, "ax.RenderViewImpl:createWithRect");
+        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderView:createWithRect");
+        ok &= luaval_to_rect(tolua_S, 3, &arg1, "ax.RenderView:createWithRect");
+        ok &= luaval_to_number(tolua_S, 4, &arg2, "ax.RenderView:createWithRect");
+        ok &= luaval_to_boolean(tolua_S, 5, &arg3, "ax.RenderView:createWithRect");
         if(!ok)
         {
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_RenderViewImpl_createWithRect'", nullptr);
             return 0;
         }
-        auto&& ret = ax::RenderViewImpl::createWithRect(arg0, arg1, arg2, arg3);
-        object_to_luaval<ax::RenderViewImpl>(tolua_S, "ax.RenderViewImpl",(ax::RenderViewImpl*)ret);
+        auto&& ret = ax::RenderView::createWithRect(arg0, arg1, arg2, arg3);
+        object_to_luaval<ax::RenderView>(tolua_S, "ax.RenderView",(ax::RenderView*)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.RenderViewImpl:createWithRect",argc, 2);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.RenderView:createWithRect",argc, 2);
     return 0;
 #if _AX_DEBUG >= 1
     tolua_lerror:
@@ -105262,7 +105540,7 @@ int lua_ax_base_RenderViewImpl_createWithFullscreen(lua_State* tolua_S)
 #endif
 
 #if _AX_DEBUG >= 1
-    if (!tolua_isusertable(tolua_S,1,"ax.RenderViewImpl",0,&tolua_err)) goto tolua_lerror;
+    if (!tolua_isusertable(tolua_S,1,"ax.RenderView",0,&tolua_err)) goto tolua_lerror;
 #endif
 
     argc = lua_gettop(tolua_S) - 1;
@@ -105270,17 +105548,17 @@ int lua_ax_base_RenderViewImpl_createWithFullscreen(lua_State* tolua_S)
     if (argc == 1)
     {
         std::string_view arg0;
-        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderViewImpl:createWithFullscreen");
+        ok &= luaval_to_std_string_view(tolua_S, 2,&arg0, "ax.RenderView:createWithFullscreen");
         if(!ok)
         {
             tolua_error(tolua_S,"invalid arguments in function 'lua_ax_base_RenderViewImpl_createWithFullscreen'", nullptr);
             return 0;
         }
-        auto&& ret = ax::RenderViewImpl::createWithFullscreen(arg0);
-        object_to_luaval<ax::RenderViewImpl>(tolua_S, "ax.RenderViewImpl",(ax::RenderViewImpl*)ret);
+        auto&& ret = ax::RenderView::createWithFullscreen(arg0);
+        object_to_luaval<ax::RenderView>(tolua_S, "ax.RenderView",(ax::RenderView*)ret);
         return 1;
     }
-    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.RenderViewImpl:createWithFullscreen",argc, 1);
+    luaL_error(tolua_S, "%s has wrong number of arguments: %d, was expecting %d\n ", "ax.RenderView:createWithFullscreen",argc, 1);
     return 0;
 #if _AX_DEBUG >= 1
     tolua_lerror:
@@ -105290,23 +105568,23 @@ int lua_ax_base_RenderViewImpl_createWithFullscreen(lua_State* tolua_S)
 }
 static int lua_ax_base_RenderViewImpl_finalize(lua_State* tolua_S)
 {
-    AXLOGV("luabindings: finalizing LUA object (RenderViewImpl)");
+    AXLOGV("luabindings: finalizing LUA object (RenderView)");
     return 0;
 }
 
 int lua_register_ax_base_RenderViewImpl(lua_State* tolua_S)
 {
-    tolua_usertype(tolua_S,"ax.RenderViewImpl");
-    tolua_cclass(tolua_S,"RenderViewImpl","ax.RenderViewImpl","ax.RenderView",nullptr);
+    tolua_usertype(tolua_S,"ax.RenderView");
+    tolua_cclass(tolua_S,"RenderView","ax.RenderView","ax.RenderView",nullptr);
 
-    tolua_beginmodule(tolua_S,"RenderViewImpl");
+    tolua_beginmodule(tolua_S,"RenderView");
         tolua_function(tolua_S,"create", lua_ax_base_RenderViewImpl_create);
         tolua_function(tolua_S,"createWithRect", lua_ax_base_RenderViewImpl_createWithRect);
         tolua_function(tolua_S,"createWithFullscreen", lua_ax_base_RenderViewImpl_createWithFullscreen);
     tolua_endmodule(tolua_S);
-    auto typeName = typeid(ax::RenderViewImpl).name(); // rtti is literal storage
-    g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "ax.RenderViewImpl";
-    g_typeCast[typeName] = "ax.RenderViewImpl";
+    auto typeName = typeid(ax::RenderView).name(); // rtti is literal storage
+    g_luaType[reinterpret_cast<uintptr_t>(typeName)] = "ax.RenderView";
+    g_typeCast[typeName] = "ax.RenderView";
     return 1;
 }
 

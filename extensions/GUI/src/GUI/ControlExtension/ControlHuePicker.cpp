@@ -158,7 +158,7 @@ bool ControlHuePicker::checkSliderPosition(Vec2 location)
     return false;
 }
 
-bool ControlHuePicker::onTouchBegan(Touch* touch, Event* /*event*/)
+bool ControlHuePicker::onPointerDown(PointerEvent* event)
 {
     if (!isEnabled() || !isVisible())
     {
@@ -166,22 +166,25 @@ bool ControlHuePicker::onTouchBegan(Touch* touch, Event* /*event*/)
     }
 
     // Get the touch location
-    Vec2 touchLocation = getTouchLocation(touch);
+    Vec2 touchLocation = getTouchLocation(event);
 
     // Check the touch position on the slider
-    return checkSliderPosition(touchLocation);
+    _isPressed = checkSliderPosition(touchLocation);
+    return _isPressed;
 }
 
-void ControlHuePicker::onTouchMoved(Touch* touch, Event* /*event*/)
+bool ControlHuePicker::onPointerMove(PointerEvent* event)
 {
+    if(!_isPressed) return false;
+
     // Get the touch location
-    Vec2 touchLocation = getTouchLocation(touch);
+    Vec2 touchLocation = getTouchLocation(event);
 
     // small modification: this allows changing of the colour, even if the touch leaves the bounding area
     //     updateSliderPosition(touchLocation);
     //     sendActionsForControlEvents(Control::EventType::VALUE_CHANGED);
     // Check the touch position on the slider
-    checkSliderPosition(touchLocation);
+    return checkSliderPosition(touchLocation);
 }
 
 NS_AX_EXT_END

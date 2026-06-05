@@ -120,7 +120,6 @@ class Slider;
 class LoadingBar;
 
 class Text;
-class TextField;
 class TextAtlas;
 class TextBMFont;
 
@@ -158,7 +157,6 @@ SCNEXT_API extern ax::ui::CheckBox* (*aCheckBox)();
 SCNEXT_API extern ax::ui::Slider* (*aSlider)();
 SCNEXT_API extern ax::ui::LoadingBar* (*aLoadingBar)();
 SCNEXT_API extern ax::ui::Text* (*aText)();
-SCNEXT_API extern ax::ui::TextField* (*aTextField)();
 SCNEXT_API extern ax::ui::TextAtlas* (*aTextAtlas)();
 SCNEXT_API extern ax::ui::TextBMFont* (*aTextBMFont)();
 SCNEXT_API extern ax::ui::Layout* (*aLayout)();

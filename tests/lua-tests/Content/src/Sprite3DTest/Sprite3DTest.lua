@@ -681,7 +681,7 @@ function Sprite3DWithOBBPerfromanceTest:ctor()
     local listener = ax.EventListenerTouchAllAtOnce:create()
     listener:registerScriptHandler(function (touches, event)
         for i,touch in ipairs(touches) do
-            local location = touch:getLocationInView()
+            local location = touch:getScreenLocation()
             if nil ~= self._obb and #self._obb > 0 then
                 self._intersetList = {}
                 local ray = ax.Ray:new()

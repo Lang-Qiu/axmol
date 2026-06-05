@@ -78,8 +78,8 @@ class Scene3DTestScene : public TestCase
 public:
     CREATE_FUNC(Scene3DTestScene);
 
-    bool onTouchBegan(Touch* touch, ax::Event* event) { return true; }
-    void onTouchEnd(Touch*, ax::Event*);
+    bool onPointerDown(ax::PointerEvent* event) { return true; }
+    void onPointerUp(ax::PointerEvent*);
 
 private:
     Scene3DTestScene();
@@ -358,9 +358,9 @@ bool Scene3DTestScene::init()
 
         ////////////////////////////////////////////////////////////////////////
         // add touch event callback
-        auto listener          = EventListenerTouchOneByOne::create();
-        listener->onTouchBegan = AX_CALLBACK_2(Scene3DTestScene::onTouchBegan, this);
-        listener->onTouchEnded = AX_CALLBACK_2(Scene3DTestScene::onTouchEnd, this);
+        auto listener          = PointerEventListener::create();
+        listener->onPointerDown = AX_CALLBACK_1(Scene3DTestScene::onPointerDown, this);
+        listener->onPointerUp = AX_CALLBACK_1(Scene3DTestScene::onPointerUp, this);
         _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
 
         scheduleUpdate();
@@ -499,8 +499,8 @@ void Scene3DTestScene::createUI()
     audioCheckbox->setName("Audio");
     audioCheckbox->setAnchorPoint(Vec2::ANCHOR_BOTTOM_RIGHT);
     audioCheckbox->setScale(0.8f);
-    audioCheckbox->addEventListener([this](ax::Object* sender, ax::ui::CheckBox::EventType eventType) {
-        if (eventType == ui::CheckBox::EventType::UNSELECTED)
+    audioCheckbox->addEventListener([this](ax::Object* sender, ax::ui::WidgetEvent eventType) {
+        if (eventType == ui::WidgetEvent::Unselected)
         {
             AudioEngine::pause(_audioId);
         }
@@ -651,7 +651,7 @@ void Scene3DTestScene::createPlayerDlg()
     slider->setScale9Enabled(true);
     slider->setPosition(Vec2(bgSize.width / 2, margin));
     slider->setContentSize(Size(bgSize.width - margin, slider->getContentSize().height));
-    slider->addEventListener([girl, slider](Object* sender, ui::Slider::EventType type) {
+    slider->addEventListener([girl, slider](Object* sender, ui::WidgetEvent type) {
         girl->setRotation3D(Vec3(0, 360 * slider->getPercent() / 100, 0));
     });
     slider->setName("Slider");
@@ -872,33 +872,30 @@ void Scene3DTestScene::createDescDlg()
     }
 }
 
-void Scene3DTestScene::onTouchEnd(Touch* touch, ax::Event* event)
+void Scene3DTestScene::onPointerUp(ax::PointerEvent* event)
 {
-    auto location = touch->getLocation();
+    // 1. Get the 2D world coordinate on the Z=0 plane directly from the rectified Touch API
+    auto screenLocation = event->getScreenLocation();
     auto camera   = _gameCameras[CAMERA_WORLD_3D_SCENE];
-    if (camera != Camera::getVisitingCamera())
+    if (!camera || !camera->isVisible())
     {
         return;
     }
 
     if (_player)
     {
-        Vec3 nearP(location.x, location.y, 0.0f), farP(location.x, location.y, 1.0f);
-        // convert screen touch location to the world location on near and far plane
-        auto size = Director::getInstance()->getCanvasSize();
-        camera->unprojectGL(size, &nearP, &nearP);
-        camera->unprojectGL(size, &farP, &farP);
-        Vec3 dir = farP - nearP;
-        dir.normalize();
+        auto ray = camera->screenToRay(screenLocation);
+
+        // 4. Perform the pure 3D ray-terrain intersection check (unchanged)
         Vec3 collisionPoint;
-        bool isInTerrain = _terrain->getIntersectionPoint(Ray(nearP, dir), collisionPoint);
+        bool isInTerrain = _terrain->getIntersectionPoint(ray, collisionPoint);
         if (!isInTerrain)
         {
             _player->idle();
         }
         else
         {
-            dir   = collisionPoint - _player->getPosition3D();
+            auto dir   = collisionPoint - _player->getPosition3D();
             dir.y = 0;
             dir.normalize();
             _player->_headingAngle = -1 * acos(dir.dot(Vec3(0, 0, -1)));
